@@ -59,13 +59,13 @@
     },
     {
       "route": "/writing/",
-      "html_bytes": 36804,
+      "html_bytes": 45428,
       "first_party_request_count": 27,
       "referenced_asset_bytes": 215005,
-      "total_static_bytes": 251809,
+      "total_static_bytes": 260433,
       "largest_referenced_asset": "static/vendor/atlas-interface/v0.2.0/fonts/dm-serif-display-400.woff2",
       "largest_referenced_asset_bytes": 24744
     }
   ],
-  "sha256": "dea5d42892815f921e202792922d92df1286fb10b63a1d2deb50ee95e9036336"
+  "sha256": "ba6a8ea7a42b59b2d669bf9feda885583f48d9757fe99d889ba22c52904cf2f1"
 }
