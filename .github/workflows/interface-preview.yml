@@ -60,7 +60,7 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.0.0, Node 24
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.0.0, Node 24
         with:
           node-version: "22"
       - name: Plan route-derived browser evidence
@@ -251,7 +251,7 @@ jobs:
             scripts/smoke_spectral_forge_preview.mjs
             sitemap.xml
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.0.0, Node 24
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.0.0, Node 24
         with:
           node-version: "22"
       - name: Install pinned browser and accessibility tooling
