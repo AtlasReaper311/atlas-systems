@@ -86,6 +86,17 @@ confirmation, and corpus refresh. This proves that merged source revision's
 website rollout path. It does not prove model deployment or model runtime
 state.
 
+The Phase 4.6 closure change ([PR #310](https://github.com/AtlasReaper311/atlas-systems/pull/310))
+was merged as `19072453e9f43b71a50d9dbcee38d45500fd0701`.
+Its [exact-head static CI](https://github.com/AtlasReaper311/atlas-systems/actions/runs/35750793101)
+and [approved browser evidence](https://github.com/AtlasReaper311/atlas-systems/actions/runs/35810000641)
+passed for head `22a064e4bf97cdecd8c9623937f14d9d4cc5934a`.
+The [production deployment](https://github.com/AtlasReaper311/atlas-systems/actions/runs/35814088676)
+succeeded for that merge revision, including the custom-domain commit identity
+check. This is historical website deployment evidence, not current model
+runtime evidence. The custom-domain check verifies the site revision; it does
+not independently record a request to the Observatory route itself.
+
 ## Evidence state and residual gaps
 
 The source, pull request, merge, deployment, and live layers remain separate:
@@ -93,10 +104,10 @@ The source, pull request, merge, deployment, and live layers remain separate:
 | Layer | Closure record |
 | --- | --- |
 | Source | Observatory, comparison, regression, linkage, privacy tests, and this record are committed in the Phase 4.6 source change. |
-| Pull request | The closure change is reviewed through one bounded draft PR for issue #298. |
-| Merge | Not performed by this task. |
-| Website deployment | Not performed by this task for the closure head. Prior #303 and #308 deployment records remain exact-head evidence. |
-| Live verification | Closure-head custom-domain and live verification remain pending until an owner-authorized merge and automatic deployment complete. |
+| Pull request | #310 exact-head static and approved browser evidence passed. |
+| Merge | #310 merged as `19072453e9f43b71a50d9dbcee38d45500fd0701`. |
+| Website deployment | Run `35814088676` succeeded for the merged closure revision. |
+| Live verification | The historical deployment verified the custom-domain commit identity. Independent Observatory-route-specific live verification is not recorded here and remains a closure gate. |
 
 Residual gaps are explicit: the public receipts do not contain runtime model
 identity or live routing evidence; qwen3:14b is not newly promoted; failed and
@@ -104,12 +115,12 @@ unknown regression states remain as published; and future capabilities require
 new accepted public-safe projections. No model evaluation, promotion, routing,
 provider, or runtime mutation is part of Phase 4 closure.
 
-## Tracker recommendation
+## Tracker reconciliation
 
-Issues #296 and #297 are technically satisfied by their merged implementations
-and independently observed rollout evidence, subject to the owner deciding
-whether to close them. Issue #298 is ready for owner merge review only after
-its exact-head checks and any required browser approval are satisfied. Issue
-#299 remains the programme tracker and should not be closed until the closure
-change is merged, its production rollout is observed, and the custom-domain
-route is independently verified.
+Issues #296 and #297 were closed on 7 December 2026 after reconciling their
+merged implementations, browser evidence and historical rollout records.
+Issue #298 has completed source, merge and website-deployment evidence.
+Issue #299 is the overall programme tracker. Keep #298 and #299 open until
+the remaining independent Observatory-route verification is recorded. Do not
+rebuild completed functionality or infer current model routing from website
+evidence.
