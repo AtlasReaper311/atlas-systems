@@ -236,7 +236,9 @@ forms audited.
 native Git integration. The only path to production is now
 `wrangler pages deploy` from inside the validated GitHub Actions
 workflow. A failed validate job means a failed deploy job means
-nothing reaches production.
+nothing reaches production. For the public site, that Wrangler path now
+starts only after Pull request CI has passed on `main`. See
+"2026-12 — Public site publish waits for main checks".
 
 **Why.** The alternative considered was keeping native Git integration
 on and running validation in parallel — a "soft gate" where a broken
@@ -434,3 +436,31 @@ configuration, not GitHub Actions or Cloudflare.
 - A POST with the placeholder secret should return `401 unauthorised`.
 - A real end-to-end deploy test requires the user-held secret and should
   be confirmed by Discord notification plus the GitHub Actions run.
+
+---
+
+## 2026-12 — Public site publish waits for main checks
+
+**Decision.** A push to `main` in this repository runs Pull request CI and
+does not publish production. `deploy.yml` runs from `workflow_run` after
+that workflow completes, and only when the completed run was a successful
+push to `main`. Publish keeps the existing Pages verification, Wrangler
+publish, production verification, and corpus refresh. It does not run a
+second copy of the CI matrix.
+
+**Why.** Publishing from the push itself shipped `main` before the site
+checks had finished. Copying those checks into the deploy workflow would
+run them twice on every push and would still publish from the push.
+`workflow_run` makes the existing check workflow the gate, which is the
+same shape atlas-notify already uses.
+
+**Failure naming.** If the commit that passed checks is not the commit
+this deploy would publish, publish stops and the error names both SHAs.
+If a later publish stage fails, the workflow names that stage. A failed
+check run does not start publish.
+
+**Consequences.**
+- `workflow_dispatch` is not a production publish path.
+- Re-running a successful Pull request CI run on `main` is what starts
+  publish again.
+- The pre-deploy witness still records the push. It does not publish.

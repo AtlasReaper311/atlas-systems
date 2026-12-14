@@ -764,6 +764,28 @@ test("pull request CI also protects direct main pushes", () => {
   assert.match(ci, /on:\n\s+pull_request:\n\s+push:\n\s+branches: \[main\]/);
 });
 
+test("production publish waits for successful main checks", () => {
+  const ci = fs.readFileSync(".github/workflows/ci.yml", "utf8");
+  const deploy = fs.readFileSync(".github/workflows/deploy.yml", "utf8");
+  const trigger = deploy.slice(0, deploy.indexOf("\npermissions:"));
+
+  assert.match(ci, /^name: Pull request CI$/m);
+  assert.match(trigger, /workflow_run:/);
+  assert.match(trigger, /workflows: \["Pull request CI"\]/);
+  assert.match(trigger, /types: \[completed\]/);
+  assert.match(trigger, /branches: \[main\]/);
+  assert.doesNotMatch(trigger, /^\s*push:/m);
+  assert.doesNotMatch(trigger, /workflow_dispatch:/);
+  assert.match(
+    deploy,
+    /github\.event\.workflow_run\.conclusion == 'success' && github\.event\.workflow_run\.event == 'push' && github\.event\.workflow_run\.head_branch == 'main'/,
+  );
+  assert.match(deploy, /github\.event\.workflow_run\.head_sha/);
+  assert.match(deploy, /Production was not published/);
+  assert.match(deploy, /Publish failed during /);
+  assert.match(deploy, /Publish failed: /);
+});
+
 test("deploy webhook secret is documented without exposing a value", () => {
   const workflow = fs.readFileSync(".github/workflows/notify-deploy.yml", "utf8");
   const docs = fs.readFileSync("docs/deployment-secrets.md", "utf8");
