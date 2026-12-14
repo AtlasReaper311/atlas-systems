@@ -13,7 +13,8 @@ test("Blackbox is a first-class public Lab route", () => {
   assert.match(page, /canonical" href="https:\/\/atlas-systems\.uk\/lab\/blackbox\/"/);
   assert.match(page, /id="blackbox-host"/);
   assert.match(page, /id="blackbox-statusline"/);
-  assert.match(page, /human-reviewed postmortems/);
+  assert.match(page, /sealed incident replay/);
+  assert.doesNotMatch(page, /open its postmortem/);
   assert.match(page, /Unknown stays unknown\./);
   assert.match(script, /import "\.\.\/shared\/shell\.js"/);
   assert.match(script, /blackbox-timeline\.js/);

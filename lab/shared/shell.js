@@ -558,7 +558,7 @@ function installBlackboxDirectoryCard() {
   const title = document.createElement("h3");
   title.textContent = "Blackbox";
   const description = document.createElement("p");
-  description.textContent = "Replay the ten-minute evidence window before each sealed failure and open reviewed postmortems.";
+  description.textContent = "Replay the ten-minute evidence window before each sealed failure.";
   const mode = document.createElement("span");
   mode.className = "data-mode";
   mode.textContent = "Recorded replay";

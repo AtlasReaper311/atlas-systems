@@ -16,10 +16,9 @@
  * are NOT interpolated; each carries its own precise timestamp from the
  * ring buffer and appears at exactly that second.
  *
- * Postmortems: an incident that has been reviewed and published (see
- * atlas-blackbox/scripts/publish-postmortem.mjs) carries hasPostmortem
- * on its incident payload. A small badge next to frames/events/sealed
- * opens a lazy-fetched panel with the write-up; unpublished incidents
+ * Postmortems are paused on this deck. The recorder still keeps a
+ * published write-up at its own URL, but the menu does not offer it
+ * while that backlog is off. Unpublished incidents
  * show nothing extra. Panel HTML comes from the estate's own converter,
  * not arbitrary input, so it is trusted the same way gauge/feed HTML
  * already is in this file.
@@ -62,6 +61,39 @@
     var d = new Date(ms);
     function p(n) { return String(n).padStart(2, "0"); }
     return p(d.getUTCHours()) + ":" + p(d.getUTCMinutes()) + ":" + p(d.getUTCSeconds());
+  }
+  var MENU_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function menuWhen(ms) {
+    var d = new Date(ms);
+    function p(n) { return String(n).padStart(2, "0"); }
+    return d.getUTCDate() + " " + MENU_MONTHS[d.getUTCMonth()] + " " + p(d.getUTCHours()) + ":" + p(d.getUTCMinutes());
+  }
+  function incidentTitle(inc) {
+    var title = inc.trigger && inc.trigger.title ? inc.trigger.title : "failure";
+    if (inc.trigger_count > 1) title += " (+" + (inc.trigger_count - 1) + ")";
+    return title;
+  }
+  function renderIncidentMenu(incidents) {
+    if (!incidents.length) {
+      els.menuWrap.hidden = true;
+      els.picker.innerHTML = "";
+      return;
+    }
+    els.menuWrap.hidden = false;
+    els.picker.innerHTML = incidents.map(function (inc) {
+      var sealed = inc.sealed === true;
+      return '<button type="button" class="bbx-incident" role="option" data-incident="' + esc(inc.id) + '"' +
+        ' data-sealed="' + (sealed ? "true" : "false") + '" aria-selected="false">' +
+        '<span class="bbx-incident-when">' + esc(menuWhen(inc.ts)) + " UTC</span>" +
+        '<span class="bbx-incident-title">' + esc(incidentTitle(inc)) + "</span>" +
+        '<span class="bbx-incident-state">' + (sealed ? "sealed" : "open") + "</span>" +
+        "</button>";
+    }).join("");
+  }
+  function selectIncident(id) {
+    els.picker.querySelectorAll("[data-incident]").forEach(function (btn) {
+      btn.setAttribute("aria-selected", btn.getAttribute("data-incident") === id ? "true" : "false");
+    });
   }
   function fetchJson(url) {
     return fetch(url, { headers: { Accept: "application/json" } }).then(function (res) {
@@ -144,7 +176,10 @@
       '.bbx-badge-postmortem{cursor:pointer;border:none;font:inherit}' +
       '</style>' +
       '<div class="bbx-top">' +
-      '  <select class="bbx-picker" aria-label="Choose a recorded incident"></select>' +
+      '  <div class="bbx-menu-wrap" hidden>' +
+      '    <div class="bbx-menu-label">Incidents</div>' +
+      '    <div class="bbx-menu" role="listbox" aria-label="Recorded incidents"></div>' +
+      "  </div>" +
       '  <div class="bbx-badges"></div>' +
       "</div>" +
       '<div class="bbx-postmortem" hidden>' +
@@ -168,7 +203,8 @@
       "</div>" +
       '<div class="bbx-empty" hidden></div>';
  
-    els.picker = host.querySelector(".bbx-picker");
+    els.menuWrap = host.querySelector(".bbx-menu-wrap");
+    els.picker = host.querySelector(".bbx-menu");
     els.badges = host.querySelector(".bbx-badges");
     els.postmortem = host.querySelector(".bbx-postmortem");
     els.postmortemTitle = host.querySelector(".bbx-postmortem-title");
@@ -183,7 +219,11 @@
     els.feed = host.querySelector(".bbx-feed");
     els.empty = host.querySelector(".bbx-empty");
  
-    els.picker.addEventListener("change", function () { loadIncident(els.picker.value); });
+    els.picker.addEventListener("click", function (ev) {
+      var btn = ev.target.closest("[data-incident]");
+      if (!btn) return;
+      loadIncident(btn.getAttribute("data-incident"));
+    });
     els.scrub.addEventListener("input", function () {
       stopReplay();
       setCursor(Number(els.scrub.value));
@@ -365,6 +405,7 @@
   function loadIncident(id) {
     stopReplay();
     resetPostmortemPanel();
+    selectIncident(id);
     fetchJson(BASE + "/incidents/" + encodeURIComponent(id)).then(function (inc) {
       var frames = (inc.frames || []).slice().sort(function (a, b) { return a.ts - b.ts; });
       if (!frames.length) {
@@ -390,11 +431,6 @@
         '<span class="bbx-badge">' + state.current.events.length + " events</span>" +
         '<span class="bbx-badge ' + (state.current.sealed ? "bbx-badge-sealed" : "bbx-badge-open") + '">' +
         (state.current.sealed ? "sealed" : "recording aftermath") + "</span>";
-      if (state.current.hasPostmortem) {
-        els.badges.innerHTML +=
-          '<button type="button" class="bbx-badge bbx-badge-postmortem" data-postmortem="' +
-          esc(inc.id) + '" aria-expanded="false">postmortem \u2192</button>';
-      }
       els.scrub.min = state.current.t0;
       els.scrub.max = state.current.t1;
       els.empty.hidden = true;
@@ -430,17 +466,12 @@
     fetchJson(BASE + "/incidents").then(function (list) {
       state.incidents = list.incidents || [];
       emit("incidents", { incidents: state.incidents });
+      renderIncidentMenu(state.incidents);
       if (!state.incidents.length) {
         els.deck.hidden = true;
         showEmpty("no incidents on the shelf. the estate has not failed on record yet; this deck waits for the first one. (a ground test can stage a drill.)");
         return;
       }
-      els.picker.innerHTML = state.incidents.map(function (inc) {
-        var label = hhmmss(inc.ts) + " \u00B7 " + (inc.trigger && inc.trigger.title ? inc.trigger.title : "failure") +
-          (inc.trigger_count > 1 ? " (+" + (inc.trigger_count - 1) + ")" : "") +
-          (inc.hasPostmortem ? " \u00B7 postmortem" : "");
-        return '<option value="' + esc(inc.id) + '">' + esc(label.slice(0, 72)) + "</option>";
-      }).join("");
       loadIncident(state.incidents[0].id);
     }).catch(function () {
       els.deck.hidden = true;
