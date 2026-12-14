@@ -17,7 +17,7 @@
 ![Cloudflare Pages](https://img.shields.io/badge/cloudflare-pages-4ade80?style=flat-square&labelColor=0a0a0f)
 ![Cost](https://img.shields.io/badge/cost-%C2%A30-aaa9a0?style=flat-square&labelColor=0a0a0f)
 
-Live source for [atlas-systems.uk](https://atlas-systems.uk). Hand-built HTML, CSS, and JavaScript with no framework, validated and deployed to Cloudflare Pages through the reusable `atlas-infra` static-site workflow on every push to `main`.
+Live source for [atlas-systems.uk](https://atlas-systems.uk). Hand-built HTML, CSS, and JavaScript with no framework. A push to `main` runs the existing checks and does not publish production. Production Cloudflare Pages publish runs only after those checks pass, through the reusable `atlas-infra` static-site workflow.
 
 ## Stack
 
@@ -31,16 +31,16 @@ Live source for [atlas-systems.uk](https://atlas-systems.uk). Hand-built HTML, C
 
 | Stage | Workflow | Trigger | Does |
 |---|---|---|---|
-| Sitemap | `deploy.yml` | push to `main`, manual dispatch | Regenerates `sitemap.xml` from real file history |
-| Static validation | `atlas-infra/validate-static.yml` | called by `deploy.yml` | Runs `html-validate` and offline internal-link checks |
-| Deploy | `atlas-infra/validate-static.yml` | validation success | Stages the `.pagesignore`-filtered site artifact, then publishes it to Cloudflare Pages through Wrangler |
-| Notify | `atlas-infra/validate-static.yml` | always | Reports deploy outcome to Discord and the Lab failure log |
-| Corpus refresh | `atlas-corpus/refresh-corpus.yml` | push to `main` | Re-ingests the estate docs into the searchable corpus |
+| Sitemap | `deploy.yml` | after Pull request CI succeeds on `main` | Regenerates `sitemap.xml` from real file history |
+| Static validation | `atlas-infra/validate-static.yml` | called by `deploy.yml` after checks pass | Runs `html-validate` and offline internal-link checks |
+| Deploy | `atlas-infra/validate-static.yml` | successful Pull request CI on `main` | Stages the `.pagesignore`-filtered site artifact, then publishes it to Cloudflare Pages through Wrangler |
+| Notify | `atlas-infra/validate-static.yml` | once publish has started | Reports deploy outcome to Discord and the Lab failure log |
+| Corpus refresh | `atlas-corpus/refresh-corpus.yml` | after production verification | Re-ingests the estate docs into the searchable corpus |
 | Outcome verification | `deploy-watch` | Cloudflare cron | Confirms the actual Pages deployment result from Cloudflare's API |
 | Interface preview | `interface-preview.yml` | same-repository PR changing governed interface paths | Publishes a non-production PR branch and captures deterministic Chromium and Firefox evidence |
 | Branch preview | `preview.yml` | push to `feat/system-symphony-h1-h8-preview` | Validates and publishes a non-production `pages.dev` branch preview |
 
-The push event, validation gate, deploy result, and Cloudflare Pages outcome are separate signals. `deploy.yml` handles the build path; `deploy-watch` independently verifies whether Cloudflare actually produced the expected deployment.
+A push to `main` runs Pull request CI and does not publish production. `deploy.yml` starts only after that workflow succeeds on `main`. The check result, the publish result, and the Cloudflare Pages outcome stay separate signals. If publish fails, the workflow names the stage that failed. `deploy-watch` independently verifies whether Cloudflare actually produced the expected deployment.
 Deployment secret ownership and rotation notes live in [`docs/deployment-secrets.md`](docs/deployment-secrets.md).
 
 ### System SYMPHONY branch preview

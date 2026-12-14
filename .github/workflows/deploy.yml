@@ -1,20 +1,41 @@
 name: Deploy
 
 on:
-  push:
+  workflow_run:
+    workflows: ["Pull request CI"]
+    types: [completed]
     branches: [main]
-  workflow_dispatch:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
-  group: ${{ github.repository }}-deploy-${{ github.ref }}
+  group: ${{ github.repository }}-deploy-${{ github.event.workflow_run.head_branch || github.ref }}
   cancel-in-progress: false
 
 jobs:
+  checks-passed:
+    name: Require successful main checks
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Publish only the commit that passed checks
+        env:
+          CHECKED_SHA: ${{ github.event.workflow_run.head_sha }}
+          PUBLISH_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CHECKED_SHA}" ] || [ "${CHECKED_SHA}" != "${PUBLISH_SHA}" ]; then
+            echo "::error::Publish failed because Pull request CI passed for ${CHECKED_SHA:-unknown}, which is not the commit this workflow would publish (${PUBLISH_SHA}). Production was not published."
+            exit 1
+          fi
+          echo "Pull request CI passed for ${CHECKED_SHA}. Production publish can continue."
+
   verify-pages-output:
     name: Verify Pages output contract
+    needs: [checks-passed]
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -46,6 +67,7 @@ jobs:
           python3 scripts/verify_pages_output.py "${publish_directory}"
 
   deploy:
+    name: Publish to Cloudflare Pages
     needs: [verify-pages-output]
     uses: AtlasReaper311/atlas-infra/.github/workflows/validate-static.yml@ba99bab755d5601204ead565a6b308d60a5c53ad # atlas-infra Pages artifact boundary with pinned Wrangler
     with:
@@ -190,8 +212,86 @@ jobs:
           retention-days: 14
 
   refresh-corpus:
+    name: Refresh corpus
     needs: [deploy, verify-production]
     if: needs.deploy.result == 'success' && needs.verify-production.result == 'success'
     uses: AtlasReaper311/atlas-corpus/.github/workflows/refresh-corpus.yml@410a0ba16c8461b191edbed257d0271d76bd8369 # atlas-corpus main
     secrets:
       CORPUS_SECRET: ${{ secrets.CORPUS_SECRET }}
+
+  report-publish-result:
+    name: Report publish result
+    needs: [checks-passed, verify-pages-output, deploy, verify-production, refresh-corpus]
+    if: ${{ always() && needs.checks-passed.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Name the failed publish stage
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECKS_PASSED: ${{ needs.checks-passed.result }}
+          VERIFY_PAGES: ${{ needs.verify-pages-output.result }}
+          PUBLISH: ${{ needs.deploy.result }}
+          VERIFY_PRODUCTION: ${{ needs.verify-production.result }}
+          REFRESH_CORPUS: ${{ needs.refresh-corpus.result }}
+        run: |
+          set -euo pipefail
+          failed=0
+          name_result() {
+            stage="$1"
+            result="$2"
+            printf '%s: %s\n' "$stage" "$result"
+            case "$result" in
+              success|skipped)
+                ;;
+              *)
+                failed=1
+                ;;
+            esac
+          }
+          name_result "Require successful main checks" "$CHECKS_PASSED"
+          name_result "Verify Pages output contract" "$VERIFY_PAGES"
+          name_result "Publish to Cloudflare Pages" "$PUBLISH"
+          name_result "Verify production custom domain" "$VERIFY_PRODUCTION"
+          name_result "Refresh corpus" "$REFRESH_CORPUS"
+          if [ "$failed" -eq 0 ]; then
+            echo "Production publish completed."
+            exit 0
+          fi
+
+          named=0
+          if command -v gh >/dev/null 2>&1; then
+            if gh api --paginate "/repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/jobs?per_page=100" \
+              --jq '.jobs[] | select(.conclusion == "failure" or .conclusion == "cancelled" or .conclusion == "timed_out") | .name' \
+              > "${RUNNER_TEMP}/failed-jobs.txt"; then
+              while IFS= read -r job_name; do
+                [ -n "${job_name}" ] || continue
+                case "${job_name}" in
+                  "Report publish result"|"Report publish result / "*)
+                    continue
+                    ;;
+                esac
+                echo "::error::Publish failed: ${job_name}"
+                named=1
+              done < "${RUNNER_TEMP}/failed-jobs.txt"
+            fi
+          fi
+          if [ "$named" -eq 0 ]; then
+            name_failure() {
+              stage="$1"
+              result="$2"
+              case "$result" in
+                success|skipped)
+                  ;;
+                *)
+                  echo "::error::Publish failed during ${stage} (${result})."
+                  ;;
+              esac
+            }
+            name_failure "Require successful main checks" "$CHECKS_PASSED"
+            name_failure "Verify Pages output contract" "$VERIFY_PAGES"
+            name_failure "Publish to Cloudflare Pages" "$PUBLISH"
+            name_failure "Verify production custom domain" "$VERIFY_PRODUCTION"
+            name_failure "Refresh corpus" "$REFRESH_CORPUS"
+          fi
+          exit 1

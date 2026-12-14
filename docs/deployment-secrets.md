@@ -8,8 +8,8 @@ chat.
 ## `DISCORD_DEPLOY_WEBHOOK`
 
 `DISCORD_DEPLOY_WEBHOOK` is the Discord incoming webhook URL used by the
-pre-deploy witness workflow to record that a push to `main` was observed before
-the deploy workflow completes.
+pre-deploy witness workflow to record that a push to `main` was observed.
+Checks run on that push. Production publish starts only after those checks pass.
 
 Required scope:
 

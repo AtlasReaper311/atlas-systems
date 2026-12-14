@@ -1,3 +1,4 @@
+# deploy.yml publishes production only after this workflow succeeds on main.
 name: Pull request CI
 
 on:

@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   witness:
-    name: Record publish-triggering push
+    name: Record a main push
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -34,7 +34,7 @@ jobs:
               username: "deploy-log",
               embeds: [{
                 title: "Pre-deploy Witness",
-                description: "A push to main was observed. The deploy pipeline should now validate, publish, and report its own outcome.",
+                description: "A push to main was observed. Checks run on this push. Production publish starts only after those checks pass.",
                 color: 16098851,
                 fields: [
                   {name: "Status", value: "🟠 push observed", inline: true},
