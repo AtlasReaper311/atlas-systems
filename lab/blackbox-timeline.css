@@ -31,20 +31,76 @@
 }
 #blackbox-host > * { position: relative; }
 
-/* ── Top row: picker + badges ─────────────────────────────────────── */
-.bbx-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+/* ── Incident menu + badges ───────────────────────────────────────── */
+.bbx-top { display: flex; flex-direction: column; align-items: stretch; gap: 10px; margin-bottom: 14px; }
 
-.bbx-picker {
+.bbx-menu-label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint, #888894);
+}
+
+.bbx-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 240px;
+  overflow: auto;
+  padding-right: 2px;
+}
+
+.bbx-incident {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
   background: var(--bg-2, #1a1a24);
-  border: 1px solid var(--border-hi, rgba(255,255,255,0.16));
+  border: 1px solid var(--border, rgba(255,255,255,0.08));
   border-radius: 4px;
   color: var(--text, #e8e8e0);
   font-family: inherit;
   font-size: 12px;
-  padding: 6px 8px;
-  max-width: 100%;
+  line-height: 1.35;
+  padding: 8px 10px;
+  cursor: pointer;
 }
-.bbx-picker:focus-visible { outline: none; border-color: var(--accent, #f5a623); }
+.bbx-incident:hover,
+.bbx-incident:focus-visible {
+  outline: none;
+  border-color: var(--border-hi, rgba(255,255,255,0.16));
+}
+.bbx-incident[aria-selected="true"] {
+  border-color: rgba(245, 166, 35, 0.7);
+  background: rgba(245, 166, 35, 0.08);
+}
+.bbx-incident-when {
+  color: var(--text-faint, #888894);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.bbx-incident-title {
+  min-width: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.bbx-incident-state {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint, #888894);
+}
+.bbx-incident[data-sealed="true"] .bbx-incident-state { color: #4ade80; }
+.bbx-incident[data-sealed="false"] .bbx-incident-state { color: var(--accent, #f5a623); }
+
+@media (max-width: 640px) {
+  .bbx-incident { grid-template-columns: minmax(0, 1fr) auto; }
+  .bbx-incident-when { grid-column: 1 / -1; }
+}
 
 .bbx-badges { display: flex; gap: 6px; }
 .bbx-badge {
