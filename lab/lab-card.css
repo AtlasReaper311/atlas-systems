@@ -320,8 +320,9 @@
   border-left: 2px solid var(--accent);
   border-radius: 4px;
   max-height: 300px; overflow-y: auto;
+  overflow-anchor: none;
   font-size: 13.5px; line-height: 1.7;
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 .ramone-hero-answer[hidden] { display: none; }
 .ramone-hero-answer.error { border-left-color: #e24b4a; }
@@ -344,6 +345,7 @@
   display: grid;
   gap: 8px;
   margin-top: 12px;
+  overflow-anchor: none;
 }
 .ramone-mini-sources:empty { display: none; }
 .ramone-mini-sources .src {

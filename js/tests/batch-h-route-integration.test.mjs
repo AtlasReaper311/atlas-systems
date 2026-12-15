@@ -33,9 +33,9 @@ test("System Symphony no longer routes through the dense console", () => {
   assert.ok(labShell.includes('{ label: "System Symphony", href: "/lab/system-symphony/" }'));
 });
 
-test("the preserved console remains an explicit noindex rollback surface", () => {
-  assert.ok(lab.includes('href="/lab/console/"'));
-  assert.ok(lab.includes("no-index technical route"));
+test("the retired Operations console is not linked from the Lab directory", () => {
+  assert.ok(!lab.includes('href="/lab/console/"'));
+  assert.ok(!lab.includes("no-index technical route"));
   assert.match(headers, /\/lab\/console\/\*[\s\S]*X-Robots-Tag: noindex, follow/);
 });
 

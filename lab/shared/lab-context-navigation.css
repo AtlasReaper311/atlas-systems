@@ -33,8 +33,8 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 0.42rem 0.5rem 0.5rem;
+  justify-content: flex-start;
+  padding: 0.22rem 0.5rem 0.28rem;
   border-inline-end: 1px solid var(--border);
 }
 
@@ -44,7 +44,7 @@
 
 .lab-context-group-label {
   display: block;
-  padding: 0 0.4rem 0.18rem;
+  padding: 0 0.4rem 0.08rem;
   color: var(--text-faint);
   font-size: 8px;
   font-weight: 500;
@@ -55,9 +55,10 @@
 
 .lab-context-group-links {
   display: flex;
-  align-items: stretch;
+  align-items: flex-start;
+  align-content: flex-start;
   flex-wrap: wrap;
-  gap: 0.12rem 0.18rem;
+  gap: 0.04rem 0.18rem;
 }
 
 .lab-context-nav .lab-context-group a {

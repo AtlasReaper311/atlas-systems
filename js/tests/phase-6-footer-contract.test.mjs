@@ -167,7 +167,6 @@ test("W-01 through W-07 keep the classic scheduler-owned footer", () => {
 test("Bearing and Operations both resolve into the final shared Lab shell", () => {
   const source = fs.readFileSync("static/js/phase-6-footer.js", "utf8");
   const bearing = fs.readFileSync("lab/bearing/index.html", "utf8");
-  const consolePage = fs.readFileSync("lab/console/index.html", "utf8");
 
   assert.match(bearing, /\/lab\/shared\/shell\.js\?v=20260811-explore-amber/);
   assert.match(bearing, /\/static\/js\/phase-6-footer\.js\?v=20260811-explore-amber/);
@@ -178,6 +177,6 @@ test("Bearing and Operations both resolve into the final shared Lab shell", () =
   assert.match(source, /isSurfaceConvergencePath/);
   assert.doesNotMatch(source, /directory-convergence\.css/);
   assert.doesNotMatch(source, /COMPACT_BEARING_SHELL_MODULE/);
-  assert.match(consolePage, /\/static\/js\/estate-search\/global-search\.js/);
-  assert.equal(resolveFooterVariant("/lab/console/"), "tool");
+  assert.doesNotMatch(source, /\/lab\/console\//);
+  assert.equal(resolveFooterVariant("/lab/bearing/"), "tool");
 });

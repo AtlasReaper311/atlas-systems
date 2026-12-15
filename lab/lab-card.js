@@ -909,7 +909,8 @@ function getRandomMusing() {
     answerText.appendChild(textNode);
     answerText.appendChild(cursor);
 
-    answer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    answer.scrollTop = 0;
+    answer.scrollIntoView({ behavior: "smooth", block: "start" });
 
     const startedAt = performance.now();
     let firstTokenAt = null;
@@ -992,7 +993,7 @@ function getRandomMusing() {
           textNode.data += chunk;
           totalChars += chunk.length;
           i += step;
-          answer.scrollTop = answer.scrollHeight;
+          answer.scrollTop = 0;
           setTimeout(tick, 18 + Math.random() * 30);
         })();
       }
@@ -1044,7 +1045,7 @@ function getRandomMusing() {
               if (firstTokenAt === null) firstTokenAt = performance.now();
               textNode.data += evt.text;
               totalChars += evt.text.length;
-              answer.scrollTop = answer.scrollHeight;
+              answer.scrollTop = 0;
             } else if (evt.type === "sources" && Array.isArray(evt.sources)) {
               renderSources(evt.sources);
             } else if (evt.type === "error") {
@@ -1102,6 +1103,7 @@ function getRandomMusing() {
       tag.setAttribute("aria-label", `source ${i + 1}: ${title}`);
       sourcesEl.appendChild(tag);
     });
+    answer.scrollTop = 0;
   }
 
   function sourceText(value, fallback) {

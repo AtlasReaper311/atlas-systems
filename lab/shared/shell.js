@@ -25,7 +25,6 @@ const LAB_ROUTE_GROUPS = Object.freeze([
       Object.freeze({ label: "System Map", href: "/lab/system-map/" }),
       Object.freeze({ label: "Blackbox", href: "/lab/blackbox/" }),
       Object.freeze({ label: "Observability", href: "/systems/observability/" }),
-      Object.freeze({ label: "Operations", href: "/lab/console/" }),
     ]),
   }),
   Object.freeze({
@@ -78,9 +77,7 @@ const SYSTEM_MAP_CARD_FIELD_MODULE = "/lab/shared/system-map-card-field.js?v=202
 const LEGACY_ROUTE_ALIASES = Object.freeze(new Map([
   ["/lab/reliability/", "/systems/reliability/"],
 ]));
-const ROUTE_TITLE_OVERRIDES = Object.freeze(new Map([
-  ["/lab/console/", "Operations // Atlas Systems"],
-]));
+const ROUTE_TITLE_OVERRIDES = Object.freeze(new Map());
 const IMMERSIVE_ROUTES = Object.freeze(new Set([
   "/lab/almost/",
   "/lab/bearing/",

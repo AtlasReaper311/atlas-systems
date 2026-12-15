@@ -10,6 +10,15 @@ test("Ramone boot room fits the six cold-start lines above the greeting", () => 
   assert.match(labHtml, /lab-card\.js\?v=20260811-boot-on-scroll/);
 });
 
+test("a streaming Ramone answer stays at the top while sources remain below", () => {
+  assert.match(labCard, /answer\.scrollTop = 0/);
+  assert.match(labCard, /scrollIntoView\(\{ behavior: "smooth", block: "start" \}\)/);
+  assert.doesNotMatch(labCard, /answer\.scrollTop = answer\.scrollHeight/);
+  const css = fs.readFileSync("lab/lab-card.css", "utf8");
+  assert.match(css, /\.ramone-hero-answer \{[\s\S]*overflow-anchor: none;/);
+  assert.match(css, /\.ramone-mini-sources \{[\s\S]*overflow-anchor: none;/);
+});
+
 test("Ramone cold-start plays once when the hero is at least 40% visible", () => {
   assert.match(labCard, /let bootStarted = false/);
   assert.match(labCard, /IntersectionObserver/);

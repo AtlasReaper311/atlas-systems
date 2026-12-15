@@ -30,7 +30,6 @@ test("Lab context inventory uses current canonical destinations", () => {
     "/lab/system-map/",
     "/lab/blackbox/",
     "/systems/observability/",
-    "/lab/console/",
     "/lab/proof-chain/",
     "/lab/conformance/",
     "/lab/xray/",
@@ -52,6 +51,8 @@ test("Lab context inventory uses current canonical destinations", () => {
   const labGroupsEnd = shell.indexOf("const LAB_ROUTES");
   assert.ok(labGroupsStart >= 0 && labGroupsEnd > labGroupsStart);
   assert.doesNotMatch(shell.slice(labGroupsStart, labGroupsEnd), /https?:\/\//);
+  assert.doesNotMatch(shell.slice(labGroupsStart, labGroupsEnd), /label: "Operations"/);
+  assert.doesNotMatch(shell.slice(labGroupsStart, labGroupsEnd), /\/lab\/console\//);
 });
 
 test("System Symphony children stay outside the global Lab route groups", () => {

@@ -33,7 +33,6 @@ const CANONICAL_LAB_ROUTES = [
 ];
 
 const NON_INDEXED_LAB_ROUTES = [
-  "/lab/console/",
   "/lab/cascade/",
   "/lab/consensus/",
   "/lab/neon-relay/",
@@ -140,9 +139,8 @@ test("standard and experimental route entrypoints all reach the shared shell", (
     assert.match(fs.readFileSync(path, "utf8"), /\.\.\/shared\/shell\.js/, `${path} shell entrypoint`);
   }
 
-  const consolePage = fs.readFileSync("lab/console/index.html", "utf8");
   const searchRenderer = fs.readFileSync("static/js/estate-search/render.js", "utf8");
-  assert.match(consolePage, /\/static\/js\/estate-search\/global-search\.js/);
+  assert.equal(fs.existsSync("lab/console/index.html"), false);
   assert.match(searchRenderer, /import "\.\.\/phase-6-footer\.js";/);
 });
 
@@ -152,7 +150,7 @@ test("duplicate and guessed route chrome is neutralised by the shared layout", (
   assert.match(layout, /body\[data-lab-route="almost"\] \.lab-context-nav/);
   assert.match(layout, /body\[data-lab-route="console"\] \.page-header/);
   assert.match(shell, /ROUTE_TITLE_OVERRIDES/);
-  assert.match(shell, /\["\/lab\/console\/", "Operations \/\/ Atlas Systems"\]/);
+  assert.doesNotMatch(shell, /\["\/lab\/console\/", "Operations \/\/ Atlas Systems"\]/);
   assert.match(shell, /canonical\.href = productionUrl/);
   assert.match(shell, /ensureMeta\("og:url", productionUrl\)/);
 });

@@ -48,7 +48,6 @@ const CHROME_EXEMPT_ROUTES = new Set([
 const LAB_SHELL_ROUTES = Object.freeze([
   "lab/almost/index.html", "lab/anomaly/index.html", "lab/bearing/index.html",
   "lab/blackbox/index.html", "lab/conformance/index.html", "lab/consensus/index.html",
-  "lab/console/index.html",
   "lab/drift/index.html", "lab/failure-laboratory/index.html", "lab/index.html", "lab/proof-chain/index.html",
   "lab/signal/index.html", "lab/spectral-forge/index.html", "lab/speculum/index.html",
   "lab/system-map/index.html", "lab/atlas-motion/index.html", "lab/system-symphony/build-log/index.html",
@@ -621,19 +620,20 @@ test("every HTML route consumes an accepted repository-local font bundle", () =>
   assert.match(headers, /font-src 'self'/);
 });
 
-test("new directory routes and preserved console exist", () => {
-  for (const path of ["systems/index.html", "lab/index.html", "lab/system-map/index.html", "lab/failure-laboratory/index.html", "lab/console/index.html"]) {
+test("new directory routes exist and the retired Operations page does not", () => {
+  for (const path of ["systems/index.html", "lab/index.html", "lab/system-map/index.html", "lab/failure-laboratory/index.html"]) {
     assert.equal(fs.existsSync(path), true, `${path} must exist`);
   }
+  assert.equal(fs.existsSync("lab/console/index.html"), false);
   const headers = fs.readFileSync("_headers", "utf8");
   assert.match(headers, /\/lab\/console\/\*/);
   assert.match(headers, /X-Robots-Tag: noindex/);
 });
 
-test("Lab route contract uses the dedicated map and operations routes", () => {
+test("Lab route contract uses the dedicated map and keeps Operations out of the menu", () => {
   const shell = fs.readFileSync("lab/shared/shell.js", "utf8");
   assert.match(shell, /System Map", href: "\/lab\/system-map\//);
-  assert.match(shell, /Operations", href: "\/lab\/console\//);
+  assert.doesNotMatch(shell, /Operations", href: "\/lab\/console\//);
   assert.match(shell, /Shape Detector", href: "\/lab\/anomaly\//);
   assert.match(shell, /Almost", href: "\/lab\/almost\//);
   const landing = fs.readFileSync("lab/index.html", "utf8");
