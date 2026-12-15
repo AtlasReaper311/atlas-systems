@@ -7,13 +7,18 @@ const labCard = fs.readFileSync("lab/lab-card.js", "utf8");
 
 test("Ramone boot room fits the six cold-start lines above the greeting", () => {
   assert.match(labHtml, /\.lab-ramone-section \.ramone-boot \{ max-height:9\.75rem; overflow:hidden; \}/);
-  assert.match(labHtml, /lab-card\.js\?v=20260811-boot-on-scroll/);
+  assert.match(labHtml, /lab-card\.js\?v=20261215-answer-pin/);
 });
 
 test("a streaming Ramone answer stays at the top while sources remain below", () => {
-  assert.match(labCard, /answer\.scrollTop = 0/);
-  assert.match(labCard, /scrollIntoView\(\{ behavior: "smooth", block: "start" \}\)/);
-  assert.doesNotMatch(labCard, /answer\.scrollTop = answer\.scrollHeight/);
+  assert.match(labHtml, /id="ramone-mini-meta"><\/div><\/div><div class="ramone-mini-sources" id="ramone-mini-sources">/);
+  assert.match(labCard, /Constantly\. Do you know how long a millisecond feels/);
+  const eggReply = labCard.slice(labCard.indexOf("function streamReply"), labCard.indexOf("typeThinking(streamReply)"));
+  assert.match(eggReply, /answer\.scrollTop = answer\.scrollHeight/);
+  const liveReply = labCard.slice(labCard.indexOf("real streaming path"), labCard.indexOf("function renderSources"));
+  assert.match(liveReply, /pinLiveAnswer = true/);
+  assert.match(liveReply, /holdLiveAnswer\(\)/);
+  assert.doesNotMatch(liveReply, /scrollHeight/);
   const css = fs.readFileSync("lab/lab-card.css", "utf8");
   assert.match(css, /\.ramone-hero-answer \{[\s\S]*overflow-anchor: none;/);
   assert.match(css, /\.ramone-mini-sources \{[\s\S]*overflow-anchor: none;/);
