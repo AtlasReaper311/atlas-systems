@@ -51,6 +51,7 @@ jobs:
     timeout-minutes: 20
     outputs:
       evidence_required: ${{ steps.plan.outputs.evidence_required }}
+      approval_required: ${{ steps.plan.outputs.approval_required }}
       visual_change: ${{ steps.plan.outputs.visual_change }}
       evidence_contract_change: ${{ steps.plan.outputs.evidence_contract_change }}
       changed_routes_json: ${{ steps.plan.outputs.changed_routes_json }}
@@ -133,17 +134,27 @@ jobs:
     timeout-minutes: 5
     env:
       EVIDENCE_REQUIRED: ${{ needs.validate.outputs.evidence_required }}
+      APPROVAL_REQUIRED: ${{ needs.validate.outputs.approval_required }}
       APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'interface-preview-approved') }}
       ROUTE_COUNT: ${{ needs.validate.outputs.route_count }}
     steps:
       - name: Enforce evidence approval
         run: |
           set -euo pipefail
-          if [ "${EVIDENCE_REQUIRED}" = "true" ] && [ "${APPROVED}" != "true" ]; then
-            echo "::error::Evidence approval is required before a visual or evidence-contract pull request can be reviewed as green. Add the interface-preview-approved label to publish the isolated preview and capture deterministic browser evidence."
+          if [ "${APPROVAL_REQUIRED}" != "true" ] && [ "${APPROVAL_REQUIRED}" != "false" ]; then
+            echo "::error::The browser-evidence approval decision was missing. Refusing to treat that as approval."
             exit 1
           fi
-          echo "Evidence approval gate passed for ${ROUTE_COUNT} route(s)."
+          if [ "${APPROVAL_REQUIRED}" = "true" ] && [ "${APPROVED}" != "true" ]; then
+            echo "::error::A larger UI change needs the interface-preview-approved label before this check can pass. Add that label to publish the isolated preview and capture browser evidence. Copy and docs changes do not need the label."
+            exit 1
+          fi
+          if [ "${APPROVED}" = "true" ]; then
+            echo "interface-preview-approved is set. Preview publication can continue for ${ROUTE_COUNT} route(s)."
+          else
+            echo "No interface-preview-approved label. Copy, docs, and other non-presentation changes pass without browser evidence. Add the label to opt a larger UI change into the isolated preview."
+          fi
+          echo "Evidence classification required=${EVIDENCE_REQUIRED}; approval required=${APPROVAL_REQUIRED}."
 
   deploy-preview:
     name: Publish non-production interface preview

@@ -10,6 +10,8 @@ import {
   allEvidenceRoutes,
   buildEvidencePlan,
   classifyChangedFiles,
+  htmlChangeIsCopyOnly,
+  javascriptDiffChangesPresentation,
   parseSitemapRoutes,
 } from "../../scripts/interface-evidence/contract.mjs";
 import {
@@ -120,6 +122,7 @@ test("changed-file classification binds route work and shared assets to evidence
   assert.equal(harness.visual_change, false);
   assert.equal(harness.evidence_contract_change, true);
   assert.equal(harness.evidence_required, true);
+  assert.equal(harness.approval_required, false);
 
   const xray = classifyChangedFiles({
     changedFiles: ["lab/xray/index.html", "lab/xray/xray.css", "lab/xray/src/app.js"],
@@ -142,6 +145,114 @@ test("changed-file classification binds route work and shared assets to evidence
   });
   assert.deepEqual(replay.changed_routes, ["/lab/system-symphony/replay/"]);
   assert.equal(replay.evidence_required, true);
+  assert.equal(replay.approval_required, true);
+});
+
+test("copy, docs, and non-presentation lab session changes do not require the preview label", () => {
+  const homeBefore = '<section><span class="domain-desc">RAG, local models, memory.</span><p>Private memory, retrieval, voice.</p></section>';
+  const homeAfter = '<section><span class="domain-desc">The public site voice answers from published Atlas Systems material.</span><p>The public site voice.</p></section>';
+  const systemsBefore = "<p>A public conversational edge grounded on Atlas Systems documentation, backed by local inference and private memory boundaries.</p>";
+  const systemsAfter = "<p>The public site voice. A conversational edge grounded on published Atlas Systems documentation.</p>";
+  const labBefore = [
+    "try { stored = window.localStorage && window.localStorage.getItem(KEY); } catch (_) { /* storage disabled */ }",
+    'try { window.localStorage && window.localStorage.setItem(KEY, fresh); } catch (_) { /* best-effort only */ }',
+    'showError(evt.reason || "error");',
+  ].join("\n");
+  const labAfter = [
+    "try { window.localStorage && window.localStorage.removeItem(KEY); } catch (_) { /* drop any older long-term id */ }",
+    "try { stored = window.sessionStorage && window.sessionStorage.getItem(KEY); } catch (_) { /* storage disabled */ }",
+    'try { window.sessionStorage && window.sessionStorage.setItem(KEY, fresh); } catch (_) { /* best-effort only */ }',
+    'showError(reason.indexOf("retrieval_failed") === 0 ? "The public corpus is not answering right now. Try again in a moment." : (reason || "error"));',
+  ].join("\n");
+
+  const result = classifyChangedFiles({
+    changedFiles: [
+      "index.html",
+      "systems/index.html",
+      "lab/lab-card.js",
+      "js/tests/public-ramone-voice.test.mjs",
+      "data/performance-baseline.json",
+      "docs/EVIDENCE-CONSOLE.md",
+    ],
+    routes,
+    fileStates: {
+      "index.html": { before: homeBefore, after: homeAfter },
+      "systems/index.html": { before: systemsBefore, after: systemsAfter },
+      "lab/lab-card.js": { before: labBefore, after: labAfter },
+    },
+  });
+  assert.equal(result.visual_change, true);
+  assert.equal(result.approval_required, false);
+
+  const docs = classifyChangedFiles({
+    changedFiles: ["docs/EVIDENCE-CONSOLE.md", "writing/notes.md"],
+    routes,
+  });
+  assert.equal(docs.evidence_required, false);
+  assert.equal(docs.approval_required, false);
+});
+
+test("structural UI still requires the preview label and copy detection stays strict", () => {
+  const copy = classifyChangedFiles({
+    changedFiles: ["lab/bearing/index.html"],
+    routes,
+    fileStates: {
+      "lab/bearing/index.html": {
+        before: '<h1 class="page-title">Bearing</h1>',
+        after: '<h1 class="page-title">Bearing instrument</h1>',
+      },
+    },
+  });
+  assert.equal(copy.approval_required, false);
+
+  const structural = classifyChangedFiles({
+    changedFiles: ["lab/bearing/index.html"],
+    routes,
+    fileStates: {
+      "lab/bearing/index.html": {
+        before: '<h1 class="page-title">Bearing</h1>',
+        after: '<h1 class="page-title page-title-wide">Bearing</h1>',
+      },
+    },
+  });
+  assert.equal(structural.approval_required, true);
+
+  const css = classifyChangedFiles({ changedFiles: ["static/css/estate-shell.css"], routes });
+  assert.equal(css.approval_required, true);
+
+  const presentationJs = classifyChangedFiles({
+    changedFiles: ["lab/lab-card.js"],
+    routes,
+    fileStates: {
+      "lab/lab-card.js": {
+        before: 'card.className = "feature-card";',
+        after: 'card.className = "feature-card is-wide";',
+      },
+    },
+  });
+  assert.equal(presentationJs.approval_required, true);
+
+  const unlabeledHtml = classifyChangedFiles({ changedFiles: ["index.html"], routes });
+  assert.equal(unlabeledHtml.approval_required, true);
+
+  assert.equal(htmlChangeIsCopyOnly(
+    '<p>Hello</p><script>const n = 1;</script>',
+    '<p>Hi</p><script>const n = 1;</script>',
+  ), true);
+  assert.equal(htmlChangeIsCopyOnly(
+    '<p>Hello</p><script>const n = 1;</script>',
+    '<p>Hello</p><script>const n = 2;</script>',
+  ), false);
+  assert.equal(htmlChangeIsCopyOnly(
+    '<button aria-label="Open menu">Menu</button>',
+    '<button aria-label="Open navigation">Menu</button>',
+  ), true);
+  assert.equal(htmlChangeIsCopyOnly(
+    '<a href="/lab/">Lab</a>',
+    '<a href="/systems/">Lab</a>',
+  ), false);
+  assert.equal(javascriptDiffChangesPresentation('+card.innerHTML = "<em>Ramone</em>";'), true);
+  assert.equal(javascriptDiffChangesPresentation('+showError("The public corpus is not answering right now.");'), false);
 });
 
 test("the reporting baseline is pinned to the reviewed Phase 15 evidence", () => {
