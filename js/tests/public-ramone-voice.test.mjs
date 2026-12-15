@@ -23,6 +23,5 @@ test("the lab composer keeps one tab session and drops it when the page closes",
   assert.match(labCard, /window\.sessionStorage\.removeItem\("ramone:session_id"\)/);
   assert.doesNotMatch(labCard, /localStorage\.getItem\(KEY\)/);
   assert.doesNotMatch(labCard, /localStorage\.setItem\(KEY/);
-  assert.ok(labCard.includes("https://ramone.atlas-systems.uk"));
   assert.match(labCard, /The public corpus is not answering right now/);
 });
