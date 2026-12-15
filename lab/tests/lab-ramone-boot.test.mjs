@@ -7,7 +7,7 @@ const labCard = fs.readFileSync("lab/lab-card.js", "utf8");
 
 test("Ramone boot room fits the six cold-start lines above the greeting", () => {
   assert.match(labHtml, /\.lab-ramone-section \.ramone-boot \{ max-height:9\.75rem; overflow:hidden; \}/);
-  assert.match(labHtml, /lab-card\.js\?v=20261215-short-thread/);
+  assert.match(labHtml, /lab-card\.js\?v=20260811-boot-on-scroll/);
 });
 
 test("Ramone cold-start plays once when the hero is at least 40% visible", () => {
