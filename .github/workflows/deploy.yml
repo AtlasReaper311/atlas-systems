@@ -234,9 +234,17 @@ jobs:
           PUBLISH: ${{ needs.deploy.result }}
           VERIFY_PRODUCTION: ${{ needs.verify-production.result }}
           REFRESH_CORPUS: ${{ needs.refresh-corpus.result }}
+          DISCORD_DEPLOY_WEBHOOK: ${{ secrets.DISCORD_DEPLOY_WEBHOOK }}
+          ACTOR: ${{ github.actor }}
         run: |
           set -euo pipefail
           failed=0
+          notes="${RUNNER_TEMP}/publish-failure-notes.txt"
+          : > "$notes"
+          record_failure() {
+            printf '%s\n' "$1" >> "$notes"
+            echo "::error::$1"
+          }
           name_result() {
             stage="$1"
             result="$2"
@@ -271,7 +279,7 @@ jobs:
                     continue
                     ;;
                 esac
-                echo "::error::Publish failed: ${job_name}"
+                record_failure "Publish failed: ${job_name}"
                 named=1
               done < "${RUNNER_TEMP}/failed-jobs.txt"
             fi
@@ -284,7 +292,7 @@ jobs:
                 success|skipped)
                   ;;
                 *)
-                  echo "::error::Publish failed during ${stage} (${result})."
+                  record_failure "Publish failed during ${stage} (${result})."
                   ;;
               esac
             }
@@ -294,4 +302,44 @@ jobs:
             name_failure "Verify production custom domain" "$VERIFY_PRODUCTION"
             name_failure "Refresh corpus" "$REFRESH_CORPUS"
           fi
+
+          # Same deploy-log webhook as the pre-deploy witness. This card stays
+          # on that webhook so a failed publish is not copied to #alerts.
+          if [ -z "${DISCORD_DEPLOY_WEBHOOK:-}" ]; then
+            echo "::error::DISCORD_DEPLOY_WEBHOOK is not set, so the failed publish was not sent to #deploy-log."
+            exit 1
+          fi
+
+          short_sha="${GITHUB_SHA:0:7}"
+          commit_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}"
+          run_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          description="$(cat "$notes")"
+          payload="$(jq -n \
+            --arg title "Publish failed: atlas-systems.uk" \
+            --arg desc "$description" \
+            --argjson color 14830410 \
+            --arg status "🔴 publish failed" \
+            --arg sha "$short_sha" \
+            --arg commit_url "$commit_url" \
+            --arg run_url "$run_url" \
+            --arg actor "$ACTOR" \
+            '{
+              username: "deploy-log",
+              embeds: [{
+                title: $title,
+                description: $desc,
+                color: $color,
+                fields: [
+                  {name: "Status", value: $status, inline: true},
+                  {name: "Commit", value: ("[" + $sha + "](" + $commit_url + ")"), inline: true},
+                  {name: "Actor", value: $actor, inline: true},
+                  {name: "Run", value: ("[logs](" + $run_url + ")"), inline: false}
+                ],
+                footer: {text: "Atlas Systems - Pipeline"}
+              }]
+            }')"
+
+          curl -fsS -X POST "$DISCORD_DEPLOY_WEBHOOK" \
+            -H "Content-Type: application/json" \
+            -d "$payload"
           exit 1

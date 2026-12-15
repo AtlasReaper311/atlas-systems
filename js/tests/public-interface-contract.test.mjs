@@ -786,6 +786,24 @@ test("production publish waits for successful main checks", () => {
   assert.match(deploy, /Publish failed: /);
 });
 
+test("a failed production publish posts a red card to deploy-log", () => {
+  const deploy = fs.readFileSync(".github/workflows/deploy.yml", "utf8");
+  const reportStart = deploy.indexOf("  report-publish-result:");
+  assert.ok(reportStart >= 0, "report-publish-result job is missing");
+  const report = deploy.slice(reportStart);
+
+  assert.match(report, /secrets\.DISCORD_DEPLOY_WEBHOOK/);
+  assert.match(report, /username: "deploy-log"/);
+  assert.match(report, /Publish failed: atlas-systems\.uk/);
+  assert.match(report, /14830410/);
+  assert.match(report, /🔴 publish failed/);
+  assert.doesNotMatch(report, /signal_class/);
+  assert.doesNotMatch(report, /ALERTS_WEBHOOK/);
+  assert.doesNotMatch(report, /dependabot/i);
+  assert.equal(report.includes("/api/webhooks/"), false);
+  assert.equal(report.includes("discord.com/api"), false);
+});
+
 test("deploy webhook secret is documented without exposing a value", () => {
   const workflow = fs.readFileSync(".github/workflows/notify-deploy.yml", "utf8");
   const docs = fs.readFileSync("docs/deployment-secrets.md", "utf8");
