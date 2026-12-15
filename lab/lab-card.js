@@ -555,7 +555,25 @@
 
   let inFlight = false;
   let fallbackSessionId = null;
+  // The box shows one answer. These recent turns go with the next question
+  // so a short follow-up can see what this box just said.
+  const thread = [];
+  const THREAD_TURNS = 6;
+  const THREAD_CHARS = 800;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function shortThread() {
+    return thread.map((turn) => ({ role: turn.role, content: turn.content }));
+  }
+
+  function rememberExchange(questionText, answerText) {
+    const asked = String(questionText || "").replace(/\s+/g, " ").trim();
+    const reply = String(answerText || "").replace(/\s+/g, " ").trim();
+    if (!asked || !reply) return;
+    thread.push({ role: "user", content: asked.slice(0, THREAD_CHARS) });
+    thread.push({ role: "assistant", content: reply.slice(0, THREAD_CHARS) });
+    while (thread.length > THREAD_TURNS) thread.shift();
+  }
 
   function makeRamoneSessionId() {
     const c = window.crypto;
@@ -600,6 +618,7 @@
 
   function resetRamoneSession() {
     fallbackSessionId = null;
+    thread.length = 0;
     try { window.sessionStorage && window.sessionStorage.removeItem("ramone:session_id"); } catch (_) { /* no-op */ }
     try { window.localStorage && window.localStorage.removeItem("ramone:session_id"); } catch (_) { /* no-op */ }
     location.reload();
@@ -987,7 +1006,11 @@ function getRandomMusing() {
       const res = await fetch(`${RAMONE_BASE}/ask`, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ question, session_id: getRamoneSessionId() }),
+        body: JSON.stringify({
+          question,
+          session_id: getRamoneSessionId(),
+          history: shortThread(),
+        }),
       });
 
       if (res.status === 503) {
@@ -1034,6 +1057,7 @@ function getRandomMusing() {
           }
         }
       }
+      rememberExchange(question, textNode.data);
       finish();
     } catch (err) {
       console.error("ramone hero error:", err);

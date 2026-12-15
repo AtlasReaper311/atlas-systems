@@ -24,4 +24,9 @@ test("the lab composer keeps one tab session and drops it when the page closes",
   assert.doesNotMatch(labCard, /localStorage\.getItem\(KEY\)/);
   assert.doesNotMatch(labCard, /localStorage\.setItem\(KEY/);
   assert.match(labCard, /The public corpus is not answering right now/);
+  assert.match(labCard, /history: shortThread\(\)/);
+  assert.match(labCard, /role: "user"/);
+  assert.match(labCard, /role: "assistant"/);
+  assert.match(labCard, /THREAD_TURNS = 6/);
+  assert.doesNotMatch(labCard, /conversation-console|entry-prompt/);
 });
