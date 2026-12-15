@@ -1,37 +1,53 @@
 name: Deploy
 
+# A push or merge to main runs Pull request CI and does not start this
+# workflow. Production publish is this explicit step. It reads completed
+# checks for the selected commit and does not re-run CI.
+
 on:
-  workflow_run:
-    workflows: ["Pull request CI"]
-    types: [completed]
-    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
   actions: read
+  checks: read
+  pull-requests: read
 
 concurrency:
-  group: ${{ github.repository }}-deploy-${{ github.event.workflow_run.head_branch || github.ref }}
+  group: ${{ github.repository }}-deploy-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   checks-passed:
     name: Require successful main checks
-    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      decision: ${{ steps.decide.outputs.decision }}
     steps:
-      - name: Publish only the commit that passed checks
+      - name: Check out publish gate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, Node 24
+        with:
+          repository: AtlasReaper311/atlas-infra
+          ref: c129326d68fcec0481eb475c4b101d6a3ffe7eb7 # atlas-infra production publish gate
+          path: .atlas-publish-gate
+          persist-credentials: false
+
+      - name: Decide whether production can publish
+        id: decide
         env:
-          CHECKED_SHA: ${{ github.event.workflow_run.head_sha }}
-          PUBLISH_SHA: ${{ github.sha }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .atlas-publish-gate/scripts/require_publish_checks.py
+
+      - name: Block a publish whose checks have not passed
+        if: ${{ steps.decide.outputs.decision != 'publish' }}
+        env:
+          DETAIL: ${{ steps.decide.outputs.detail }}
         run: |
           set -euo pipefail
-          if [ -z "${CHECKED_SHA}" ] || [ "${CHECKED_SHA}" != "${PUBLISH_SHA}" ]; then
-            echo "::error::Publish failed because Pull request CI passed for ${CHECKED_SHA:-unknown}, which is not the commit this workflow would publish (${PUBLISH_SHA}). Production was not published."
-            exit 1
-          fi
-          echo "Pull request CI passed for ${CHECKED_SHA}. Production publish can continue."
+          echo "::error::${DETAIL}"
+          echo "Production was not published."
+          exit 1
 
   verify-pages-output:
     name: Verify Pages output contract

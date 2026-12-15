@@ -464,3 +464,16 @@ check run does not start publish.
 - Re-running a successful Pull request CI run on `main` is what starts
   publish again.
 - The pre-deploy witness still records the push. It does not publish.
+
+---
+
+## 2026-12-15: Production publish is an explicit step
+
+**Decision.** A push or merge to `main` still runs Pull request CI. It does not publish production. `deploy.yml` runs only from `workflow_dispatch`. That step reads the completed checks for the selected commit, then keeps the existing Pages verification, Wrangler publish, production verification, and corpus refresh. It does not run a second copy of the CI matrix. Voice-triggered deploy uses this same workflow. A green CI run is not a live publish.
+
+**Why.** Starting publish from `workflow_run` after CI treated a green check workflow as the production publish. Publishing is a separate explicit step.
+
+**Consequences.**
+- Re-running Pull request CI does not publish.
+- The explicit Deploy workflow publishes only when checks for that commit have passed.
+- This supersedes the 2026-12 decision that `workflow_dispatch` is not a production publish path.

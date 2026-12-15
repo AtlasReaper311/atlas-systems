@@ -1,4 +1,5 @@
-# deploy.yml publishes production only after this workflow succeeds on main.
+# Checks for pull requests and for pushes to main.
+# Production publish is the separate Deploy workflow (workflow_dispatch).
 name: Pull request CI
 
 on:
