@@ -583,8 +583,10 @@
 
   function getRamoneSessionId() {
     const KEY = "ramone:session_id";
+    // The id lives for this tab only. A closed page cannot resume it.
+    try { window.localStorage && window.localStorage.removeItem(KEY); } catch (_) { /* drop any older long-term id */ }
     let stored = null;
-    try { stored = window.localStorage && window.localStorage.getItem(KEY); } catch (_) { /* storage disabled */ }
+    try { stored = window.sessionStorage && window.sessionStorage.getItem(KEY); } catch (_) { /* storage disabled */ }
     if (stored) {
       fallbackSessionId = stored;
       return stored;
@@ -592,12 +594,13 @@
     if (fallbackSessionId) return fallbackSessionId;
     const fresh = makeRamoneSessionId();
     fallbackSessionId = fresh;
-    try { window.localStorage && window.localStorage.setItem(KEY, fresh); } catch (_) { /* best-effort only */ }
+    try { window.sessionStorage && window.sessionStorage.setItem(KEY, fresh); } catch (_) { /* best-effort only */ }
     return fresh;
   }
 
   function resetRamoneSession() {
     fallbackSessionId = null;
+    try { window.sessionStorage && window.sessionStorage.removeItem("ramone:session_id"); } catch (_) { /* no-op */ }
     try { window.localStorage && window.localStorage.removeItem("ramone:session_id"); } catch (_) { /* no-op */ }
     location.reload();
   }
@@ -1022,7 +1025,10 @@ function getRandomMusing() {
             } else if (evt.type === "sources" && Array.isArray(evt.sources)) {
               renderSources(evt.sources);
             } else if (evt.type === "error") {
-              showError(evt.reason || "error");
+              const reason = typeof evt.reason === "string" ? evt.reason : "";
+              showError(reason.indexOf("retrieval_failed") === 0
+                ? "The public corpus is not answering right now. Try again in a moment."
+                : (reason || "error"));
               return;
             }
           }
