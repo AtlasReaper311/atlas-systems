@@ -244,6 +244,26 @@ test("structural UI still requires the preview label and copy detection stays st
     '<p>Hello</p><script>const n = 2;</script>',
   ), false);
   assert.equal(htmlChangeIsCopyOnly(
+    '<p>Hello</p><script type="text/javascript">const n = 1;</script >',
+    '<p>Hi</p><script type="text/javascript">const n = 1;</script >',
+  ), true);
+  assert.equal(htmlChangeIsCopyOnly(
+    '<p>Hello</p><script>const n = 1;</script >',
+    '<p>Hello</p><script>const n = 2;</script >',
+  ), false);
+  assert.equal(htmlChangeIsCopyOnly(
+    '<p>Hello</p><script>const n = 1;</script/>',
+    '<p>Hello</p><script>const n = 2;</script/>',
+  ), false);
+  assert.equal(htmlChangeIsCopyOnly(
+    '<p>Hello</p><script>const n = 1;</script foo="x">',
+    '<p>Hello</p><script>const n = 2;</script foo="x">',
+  ), false);
+  assert.equal(htmlChangeIsCopyOnly(
+    '<p>Hello <scripting>one</scripting></p>',
+    '<p>Hello <scripting>two</scripting></p>',
+  ), true);
+  assert.equal(htmlChangeIsCopyOnly(
     '<button aria-label="Open menu">Menu</button>',
     '<button aria-label="Open navigation">Menu</button>',
   ), true);

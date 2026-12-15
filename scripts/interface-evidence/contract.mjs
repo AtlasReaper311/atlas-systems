@@ -243,16 +243,68 @@ function normalizeNewlines(value) {
   return value.replace(/\r\n/g, "\n");
 }
 
+function isIdentChar(char) {
+  return typeof char === "string" && /[A-Za-z0-9]/.test(char);
+}
+
+function tagEnd(source, from) {
+  const end = source.indexOf(">", from);
+  return end === -1 ? -1 : end + 1;
+}
+
+function findEmbeddedTag(source, lower, name, from) {
+  const openNeedle = `<${name}`;
+  const closeNeedle = `</${name}`;
+  let search = from;
+  while (search < source.length) {
+    const start = lower.indexOf(openNeedle, search);
+    if (start === -1) return null;
+    const afterOpen = start + openNeedle.length;
+    if (isIdentChar(lower[afterOpen])) {
+      search = afterOpen;
+      continue;
+    }
+    const openEnd = tagEnd(source, afterOpen);
+    if (openEnd === -1) return null;
+    let closeSearch = openEnd;
+    while (closeSearch < source.length) {
+      const closeAt = lower.indexOf(closeNeedle, closeSearch);
+      if (closeAt === -1) return null;
+      const afterClose = closeAt + closeNeedle.length;
+      if (isIdentChar(lower[afterClose])) {
+        closeSearch = afterClose;
+        continue;
+      }
+      const closeEnd = tagEnd(source, afterClose);
+      if (closeEnd === -1) return null;
+      return { start, end: closeEnd };
+    }
+    return null;
+  }
+  return null;
+}
+
+function earlierTag(left, right) {
+  if (!left) return right;
+  if (!right) return left;
+  return left.start <= right.start ? left : right;
+}
+
 function embeddedParts(source) {
   const parts = [];
-  const pattern = /<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>/gi;
-  let last = 0;
-  for (const match of source.matchAll(pattern)) {
-    parts.push({ kind: "html", text: source.slice(last, match.index) });
-    parts.push({ kind: "embedded", text: match[0] });
-    last = match.index + match[0].length;
+  const lower = source.toLowerCase();
+  let cursor = 0;
+  while (cursor < source.length) {
+    const block = earlierTag(
+      findEmbeddedTag(source, lower, "script", cursor),
+      findEmbeddedTag(source, lower, "style", cursor),
+    );
+    if (!block) break;
+    parts.push({ kind: "html", text: source.slice(cursor, block.start) });
+    parts.push({ kind: "embedded", text: source.slice(block.start, block.end) });
+    cursor = block.end;
   }
-  parts.push({ kind: "html", text: source.slice(last) });
+  parts.push({ kind: "html", text: source.slice(cursor) });
   return parts;
 }
 
