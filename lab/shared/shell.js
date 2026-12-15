@@ -25,6 +25,7 @@ const LAB_ROUTE_GROUPS = Object.freeze([
       Object.freeze({ label: "System Map", href: "/lab/system-map/" }),
       Object.freeze({ label: "Blackbox", href: "/lab/blackbox/" }),
       Object.freeze({ label: "Observability", href: "/systems/observability/" }),
+      Object.freeze({ label: "Evidence", href: "/systems/evidence/" }),
     ]),
   }),
   Object.freeze({
@@ -35,7 +36,6 @@ const LAB_ROUTE_GROUPS = Object.freeze([
       Object.freeze({ label: "Estate Conformance", href: "/lab/conformance/" }),
       Object.freeze({ label: "X-Ray", href: "/lab/xray/" }),
       Object.freeze({ label: "Reliability", href: "/systems/reliability/" }),
-      Object.freeze({ label: "Evidence", href: "/systems/evidence/" }),
     ]),
   }),
   Object.freeze({

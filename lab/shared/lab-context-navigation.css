@@ -29,14 +29,8 @@
   gap: 0;
 }
 
-/* The open directory is a see-through sticky rail. Headings share the
+/* The open directory keeps the solid sticky bar. Headings share the
    first link's left edge, and the groups stay clear of the dividers. */
-.lab-context-nav--directory {
-  background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
 .lab-context-nav--directory .lab-context-group {
   padding: 16px 14px 0.35rem;
 }
