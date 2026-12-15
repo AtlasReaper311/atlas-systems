@@ -7,9 +7,11 @@ chat.
 
 ## `DISCORD_DEPLOY_WEBHOOK`
 
-`DISCORD_DEPLOY_WEBHOOK` is the Discord incoming webhook URL used by the
-pre-deploy witness workflow to record that a push to `main` was observed.
-Checks run on that push. Production publish starts only after those checks pass.
+`DISCORD_DEPLOY_WEBHOOK` is the Discord incoming webhook URL for the
+deploy-log channel. The pre-deploy witness uses it to record that a push to
+`main` was observed. Checks run on that push. Production publish starts only
+after those checks pass. When the publish workflow names a failed stage, it
+uses the same webhook to post one red card to the deploy-log channel.
 
 Required scope:
 
@@ -26,5 +28,6 @@ Rotation checklist:
 
 Failure mode:
 
-If this secret is missing or invalid, the witness workflow fails, but the deploy
-workflow still owns validation, publishing, and production verification.
+If this secret is missing or invalid, the witness workflow fails. Validation,
+publishing, and production verification still run. A failed publish is named
+in the Actions log, and the deploy-log card is not sent.

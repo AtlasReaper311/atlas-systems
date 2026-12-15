@@ -237,15 +237,178 @@ function visualPath(filePath) {
   return VISUAL_EXTENSIONS.has(path.extname(filePath));
 }
 
-export function classifyChangedFiles({ changedFiles, routes, changedRouteHints = {} }) {
+const PRESENTATION_JS = /<\s*\/?[A-Za-z]|className\b|classList\b|\.style\b|cssText\b|innerHTML\b|outerHTML\b|insertAdjacentHTML\b|createElement\s*\(|insertAdjacentElement\b|setAttribute\s*\(\s*["'](?:class|style|hidden)["']/;
+
+function normalizeNewlines(value) {
+  return value.replace(/\r\n/g, "\n");
+}
+
+function isIdentChar(char) {
+  return typeof char === "string" && /[A-Za-z0-9]/.test(char);
+}
+
+function tagEnd(source, from) {
+  const end = source.indexOf(">", from);
+  return end === -1 ? -1 : end + 1;
+}
+
+function findEmbeddedTag(source, lower, name, from) {
+  const openNeedle = `<${name}`;
+  const closeNeedle = `</${name}`;
+  let search = from;
+  while (search < source.length) {
+    const start = lower.indexOf(openNeedle, search);
+    if (start === -1) return null;
+    const afterOpen = start + openNeedle.length;
+    if (isIdentChar(lower[afterOpen])) {
+      search = afterOpen;
+      continue;
+    }
+    const openEnd = tagEnd(source, afterOpen);
+    if (openEnd === -1) return null;
+    let closeSearch = openEnd;
+    while (closeSearch < source.length) {
+      const closeAt = lower.indexOf(closeNeedle, closeSearch);
+      if (closeAt === -1) return null;
+      const afterClose = closeAt + closeNeedle.length;
+      if (isIdentChar(lower[afterClose])) {
+        closeSearch = afterClose;
+        continue;
+      }
+      const closeEnd = tagEnd(source, afterClose);
+      if (closeEnd === -1) return null;
+      return { start, end: closeEnd };
+    }
+    return null;
+  }
+  return null;
+}
+
+function earlierTag(left, right) {
+  if (!left) return right;
+  if (!right) return left;
+  return left.start <= right.start ? left : right;
+}
+
+function embeddedParts(source) {
+  const parts = [];
+  const lower = source.toLowerCase();
+  let cursor = 0;
+  while (cursor < source.length) {
+    const block = earlierTag(
+      findEmbeddedTag(source, lower, "script", cursor),
+      findEmbeddedTag(source, lower, "style", cursor),
+    );
+    if (!block) break;
+    parts.push({ kind: "html", text: source.slice(cursor, block.start) });
+    parts.push({ kind: "embedded", text: source.slice(block.start, block.end) });
+    cursor = block.end;
+  }
+  parts.push({ kind: "html", text: source.slice(cursor) });
+  return parts;
+}
+
+function markupSkeleton(source) {
+  const withoutText = source.replace(/>([^<]*)</g, "><");
+  return withoutText.replace(
+    /(\s(?:alt|title|aria-label|aria-description|placeholder|content)\s*=\s*)(?:"[^"]*"|'[^']*')/gi,
+    '$1""',
+  );
+}
+
+export function htmlChangeIsCopyOnly(before, after) {
+  if (typeof before !== "string" || typeof after !== "string") return false;
+  const left = embeddedParts(normalizeNewlines(before));
+  const right = embeddedParts(normalizeNewlines(after));
+  if (left.length !== right.length) return false;
+  for (let index = 0; index < left.length; index += 1) {
+    if (left[index].kind !== right[index].kind) return false;
+    if (left[index].kind === "embedded") {
+      if (left[index].text !== right[index].text) return false;
+      continue;
+    }
+    if (markupSkeleton(left[index].text) !== markupSkeleton(right[index].text)) return false;
+  }
+  return true;
+}
+
+function changedDiffLines(diffText) {
+  return diffText.split(/\r?\n/)
+    .filter((line) => (line.startsWith("+") || line.startsWith("-"))
+      && !line.startsWith("+++")
+      && !line.startsWith("---"))
+    .map((line) => line.slice(1));
+}
+
+function naiveUnifiedDiff(before, after) {
+  const beforeLines = before.split(/\n/);
+  const afterLines = after.split(/\n/);
+  const afterSet = new Set(afterLines);
+  const beforeSet = new Set(beforeLines);
+  const lines = [];
+  for (const line of beforeLines) {
+    if (!afterSet.has(line)) lines.push(`-${line}`);
+  }
+  for (const line of afterLines) {
+    if (!beforeSet.has(line)) lines.push(`+${line}`);
+  }
+  return lines.join("\n");
+}
+
+export function javascriptDiffChangesPresentation(diffText) {
+  if (typeof diffText !== "string") return true;
+  return changedDiffLines(diffText).some((line) => PRESENTATION_JS.test(line));
+}
+
+function javascriptChangeDiff(state) {
+  if (!state) return null;
+  if (typeof state.diff === "string") return state.diff;
+  if (typeof state.before === "string" && typeof state.after === "string") {
+    return naiveUnifiedDiff(normalizeNewlines(state.before), normalizeNewlines(state.after));
+  }
+  return null;
+}
+
+function sharedPresentationPath(filePath) {
+  return filePath.startsWith("static/vendor/atlas-interface/")
+    || filePath.startsWith("lab/shared/")
+    || filePath.startsWith("static/js/")
+    || filePath.startsWith("static/css/");
+}
+
+// The preview label stays an opt-in for a larger UI change. Copy-only HTML,
+// documentation, and JavaScript that does not change markup, classes, or
+// inline style do not require it. Missing file text fails closed.
+function presentationChangeRequiresApproval(filePath, state) {
+  if (!visualPath(filePath)) return false;
+  if (sharedPresentationPath(filePath)) return true;
+  const extension = path.extname(filePath);
+  if (extension === ".css" || extension === ".svg") return true;
+  if (extension === ".html") {
+    if (!state || typeof state.before !== "string" || typeof state.after !== "string") return true;
+    return !htmlChangeIsCopyOnly(state.before, state.after);
+  }
+  if (extension === ".js") {
+    const diff = javascriptChangeDiff(state);
+    if (diff == null) return true;
+    return javascriptDiffChangesPresentation(diff);
+  }
+  return true;
+}
+
+export function classifyChangedFiles({ changedFiles, routes, changedRouteHints = {}, fileStates = {} }) {
   const allRoutes = unique(routes);
   const routeSet = new Set(allRoutes);
   const changedRoutes = new Set();
   let globalVisualChange = false;
   let visualChange = false;
   let evidenceContractChange = false;
+  let approvalRequired = false;
 
   for (const filePath of changedFiles.map((value) => value.trim()).filter(Boolean)) {
+    if (presentationChangeRequiresApproval(filePath, fileStates[filePath])) {
+      approvalRequired = true;
+    }
     if (EVIDENCE_CONTRACT_PATHS.includes(filePath) || filePath.startsWith("scripts/interface-evidence/")) {
       evidenceContractChange = true;
     }
@@ -315,6 +478,7 @@ export function classifyChangedFiles({ changedFiles, routes, changedRouteHints =
     visual_change: visualChange,
     evidence_contract_change: evidenceContractChange,
     evidence_required: visualChange || evidenceContractChange,
+    approval_required: approvalRequired,
     changed_routes: [...changedRoutes],
   });
 }
