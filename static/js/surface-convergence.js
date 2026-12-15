@@ -9,7 +9,6 @@ const SURFACE_ROUTES = Object.freeze({
   "/lab/system-map/": Object.freeze({ surface: "lab", mode: "standard", eyebrow: "LAB / OBSERVE / ARCHITECTURE EVIDENCE" }),
   "/lab/atlas-motion/": Object.freeze({ surface: "lab", mode: "standard", eyebrow: "LAB / EXPERIENCE / RELEASED MOTION" }),
   "/lab/blackbox/": Object.freeze({ surface: "lab", mode: "standard", eyebrow: "LAB / OBSERVE / INCIDENT REPLAY" }),
-  "/lab/console/": Object.freeze({ surface: "lab", mode: "standard", eyebrow: "LAB / OBSERVE / OPERATIONS EVIDENCE" }),
   "/lab/proof-chain/": Object.freeze({ surface: "lab", mode: "standard", eyebrow: "LAB / VERIFY / TRACE EVIDENCE" }),
   "/lab/conformance/": Object.freeze({ surface: "lab", mode: "standard", eyebrow: "LAB / VERIFY / POLICY EVIDENCE" }),
   "/lab/anomaly/": Object.freeze({ surface: "lab", mode: "standard", eyebrow: "LAB / EXPLORE / TELEMETRY ANALYSIS", accent: "punctuation" }),
@@ -104,11 +103,6 @@ function createSecondaryDirectoryRoutes(documentNode) {
   const content = documentNode.createElement("div");
   content.className = "lab-directory-secondary__links";
   for (const route of [
-    {
-      href: "/lab/console/",
-      title: "Detailed Console",
-      detail: "Protected noindex compatibility and operator route.",
-    },
     {
       href: "https://api.atlas-systems.uk/v1/docs",
       title: "API Docs",

@@ -36,14 +36,6 @@ test("TRACE cache identity advances the complete changed asset chain", () => {
   );
   assert.ok(!replay.includes("/lab/shared/shell.js"));
 
-  const consolePage = read("lab/console/index.html");
-  assert.ok(
-    consolePage.includes("/static/css/system-symphony.css?v=" + boardKey),
-  );
-  assert.ok(
-    consolePage.includes("/static/js/sonify/ui.js?v=" + boardKey),
-  );
-
   const shell = read("lab/shared/shell.js");
   assert.ok(
     shell.includes(
@@ -74,7 +66,6 @@ test("TRACE cache identity advances the complete changed asset chain", () => {
 
 test("TRACE entrypoints no longer expose displaced cache identities", () => {
   const paths = [
-    "lab/console/index.html",
     "lab/shared/shell.js",
     "lab/system-symphony/index.html",
     "lab/system-symphony/build-log/index.html",

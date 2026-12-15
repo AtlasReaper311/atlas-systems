@@ -30,7 +30,6 @@ test("the accepted standard, immersive, product, and directory modes are explici
     "/lab/system-map/",
     "/lab/atlas-motion/",
     "/lab/blackbox/",
-    "/lab/console/",
     "/lab/proof-chain/",
     "/lab/conformance/",
     "/lab/anomaly/",

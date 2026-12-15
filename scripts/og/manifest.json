@@ -131,17 +131,6 @@
       "tagline": "Declared architecture plus bounded live registry evidence."
     },
     {
-      "file": "console",
-      "html": "lab/console/index.html",
-      "route": "/lab/console/",
-      "canonical": "https://atlas-systems.uk/lab/",
-      "kicker": "Lab / Console",
-      "title": [
-        "Live [systems.]"
-      ],
-      "tagline": "The estate's services and status, at the terminal."
-    },
-    {
       "file": "blackbox",
       "html": "lab/blackbox/index.html",
       "route": "/lab/blackbox/",

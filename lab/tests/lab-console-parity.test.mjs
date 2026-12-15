@@ -40,7 +40,7 @@ test("console inventory preserves the noindex route until parity evidence exists
   assert.match(inventory, /Retirement state: not eligible for removal/);
   assert.match(inventory, /protected by the `_headers` noindex rule/);
   assert.match(headers, /\/lab\/console\/\*[\s\S]*X-Robots-Tag: noindex, follow/);
-  assert.match(labDirectory, /href="\/lab\/console\/"/);
+  assert.doesNotMatch(labDirectory, /href="\/lab\/console\/"/);
 });
 
 test("console inventory names focused routes and still-unique panels", () => {

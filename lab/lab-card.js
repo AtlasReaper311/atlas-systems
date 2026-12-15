@@ -547,6 +547,20 @@
   const answerText  = document.getElementById("ramone-mini-answer-text");
   const sourcesEl   = document.getElementById("ramone-mini-sources");
   const metaEl      = document.getElementById("ramone-mini-meta");
+  let pinLiveAnswer = false;
+  let pinnedWindowY = 0;
+  let holdingLiveAnswer = false;
+
+  function holdLiveAnswer() {
+    if (!pinLiveAnswer || holdingLiveAnswer) return;
+    holdingLiveAnswer = true;
+    if (answer.scrollTop !== 0) answer.scrollTop = 0;
+    if (Math.abs(window.scrollY - pinnedWindowY) > 1) window.scrollTo(0, pinnedWindowY);
+    holdingLiveAnswer = false;
+  }
+
+  answer.addEventListener("scroll", holdLiveAnswer);
+  window.addEventListener("scroll", holdLiveAnswer);
   const resetBtn    = document.getElementById("ramone-mini-reset");
   const suggestions = document.getElementById("ramone-hero-suggestions");
   const bootEl      = document.getElementById("ramone-boot");
@@ -909,8 +923,6 @@ function getRandomMusing() {
     answerText.appendChild(textNode);
     answerText.appendChild(cursor);
 
-    answer.scrollIntoView({ behavior: "smooth", block: "nearest" });
-
     const startedAt = performance.now();
     let firstTokenAt = null;
     let totalChars = 0;
@@ -938,6 +950,7 @@ function getRandomMusing() {
       }
     }
     function cleanup() {
+      pinLiveAnswer = false;
       inFlight = false;
       input.value = "";
       updateCharCount();
@@ -948,6 +961,7 @@ function getRandomMusing() {
     /* ----- Easter egg intercept (skips the backend entirely) ----- */
     const egg = findEasterEgg(question);
     if (egg) {
+      answer.scrollIntoView({ behavior: "smooth", block: "nearest" });
       const reply = pickReply(egg);
       const thinkLine = pickThinking(egg);
 
@@ -1002,6 +1016,14 @@ function getRandomMusing() {
     }
 
     /* ----- real streaming path (unchanged from your original) ----- */
+    const root = document.documentElement;
+    const previousScroll = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    answer.scrollIntoView({ block: "start", behavior: "instant" });
+    root.style.scrollBehavior = previousScroll;
+    pinLiveAnswer = true;
+    pinnedWindowY = window.scrollY;
+    answer.scrollTop = 0;
     try {
       const res = await fetch(`${RAMONE_BASE}/ask`, {
         method: "POST",
@@ -1044,7 +1066,7 @@ function getRandomMusing() {
               if (firstTokenAt === null) firstTokenAt = performance.now();
               textNode.data += evt.text;
               totalChars += evt.text.length;
-              answer.scrollTop = answer.scrollHeight;
+              holdLiveAnswer();
             } else if (evt.type === "sources" && Array.isArray(evt.sources)) {
               renderSources(evt.sources);
             } else if (evt.type === "error") {
@@ -1102,6 +1124,7 @@ function getRandomMusing() {
       tag.setAttribute("aria-label", `source ${i + 1}: ${title}`);
       sourcesEl.appendChild(tag);
     });
+    holdLiveAnswer();
   }
 
   function sourceText(value, fallback) {
