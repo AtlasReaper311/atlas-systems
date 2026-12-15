@@ -73,7 +73,8 @@ test("shared diagnostics record console, request, resource, and accessibility ev
 
 test("the preview workflow enforces approval before evidence deployment", () => {
   assert.ok(workflow.includes("approval-gate:"));
-  assert.ok(workflow.includes("Evidence approval is required"));
+  assert.ok(workflow.includes("A larger UI change needs the interface-preview-approved label"));
+  assert.ok(workflow.includes("Copy and docs changes do not need the label"));
   assert.ok(workflow.includes("needs: [validate, approval-gate]"));
   assert.ok(workflow.includes("node scripts/plan_interface_evidence.mjs"));
   assert.ok(workflow.includes("CHANGED_ROUTES_JSON"));
