@@ -842,6 +842,79 @@
         </div>
       </article>
 
+      <!-- P-09: Scoring a Live Estate as Four Chip-Music Movements -->
+      <article class="project-entry" id="system-symphony-chip-score" data-project-id="system-symphony-chip-score" data-project-section="all" data-tags="audio generative">
+        <div class="project-media">
+          <div class="gallery" id="system-symphony-chip-score-gallery" onclick="openLightbox(getCurrentGalleryImg('system-symphony-chip-score-gallery'),'system-symphony-chip-score-gallery')">
+            <img class="gallery-img active" src="https://res.cloudinary.com/dqebqmyf7/image/upload/v1797368816/copy_of_screenshot_2026-12-15_at_210333_o5krqz.png" alt="System Symphony on the lab page, the opening screenshot from 21:03 on 15 December 2026">
+            <img class="gallery-img" src="https://res.cloudinary.com/dqebqmyf7/image/upload/v1797368753/Screenshot_2026-12-15_at_21.04.19_u8hdox.png" alt="System Symphony, a second view from the same session at 21:04 on 15 December 2026">
+            <img class="gallery-img" src="https://res.cloudinary.com/dqebqmyf7/image/upload/v1797368753/Screenshot_2026-12-15_at_21.04.51_ocktbh.png" alt="System Symphony, a third view from the same session at 21:04 on 15 December 2026">
+            <img class="gallery-img" src="https://res.cloudinary.com/dqebqmyf7/image/upload/v1797368754/Screenshot_2026-12-15_at_21.05.12_bwjfxp.png" alt="System Symphony, a fourth view from the same session at 21:05 on 15 December 2026">
+            <div class="gallery-nav" onclick="event.stopPropagation()">
+              <div class="gallery-arrows">
+                <button type="button" class="gallery-arrow" onclick="galleryPrev('system-symphony-chip-score-gallery')">← prev</button>
+                <button type="button" class="gallery-arrow" onclick="galleryNext('system-symphony-chip-score-gallery')">next →</button>
+              </div>
+              <div class="gallery-dots" id="system-symphony-chip-score-gallery-dots">
+                <button type="button" class="gallery-dot active" onclick="galleryGoto('system-symphony-chip-score-gallery',0)" aria-label="View image 1"></button>
+                <button type="button" class="gallery-dot" onclick="galleryGoto('system-symphony-chip-score-gallery',1)" aria-label="View image 2"></button>
+                <button type="button" class="gallery-dot" onclick="galleryGoto('system-symphony-chip-score-gallery',2)" aria-label="View image 3"></button>
+                <button type="button" class="gallery-dot" onclick="galleryGoto('system-symphony-chip-score-gallery',3)" aria-label="View image 4"></button>
+              </div>
+              <span class="gallery-counter" id="system-symphony-chip-score-gallery-counter">1 / 4</span>
+            </div>
+          </div>
+        </div>
+        <div class="project-info">
+          <div class="project-meta">
+            <span class="project-index">P-09</span>
+            <div class="project-tags">
+              <span class="tag highlight">Audio Systems</span>
+              <span class="tag">Generative Audio</span>
+              <span class="tag">DSP</span>
+            </div>
+          </div>
+          <h2 class="project-title">System Symphony — Telemetry Sonification and Chip Synthesis</h2>
+          <div class="project-role">Composer &amp; Systems Engineer</div>
+          <p class="project-desc">A browser instrument that plays Atlas Systems as chip music, with a different tune for a healthy estate, a pressured one, a failing one, and one we cannot yet measure.
+</p>
+          <div class="project-result">
+            <span class="project-result-label">Result</span>
+            <p>Four estate states get four different chip arrangements, all at 100 BPM</p>
+          </div>
+          <details class="project-disclosure">
+            <summary><span>Technical detail</span><span aria-hidden="true">expand</span></summary>
+            <div class="project-disclosure-body">
+              <div class="spec-grid">
+            <div class="spec-cell"><div class="spec-label">RUNTIME</div><div class="spec-value">Browser, Tone.js</div></div>
+            <div class="spec-cell"><div class="spec-label">TEMPO</div><div class="spec-value">100 BPM locked</div></div>
+            <div class="spec-cell"><div class="spec-label">FRAME</div><div class="spec-value">21 fixed services</div></div>
+            <div class="spec-cell"><div class="spec-label">CHIP</div><div class="spec-value">Fictional 8-bit APU</div></div>
+              </div>
+              <div class="tech-stack">
+            <span class="tech-pill">JavaScript</span>
+            <span class="tech-pill">Tone.js</span>
+            <span class="tech-pill">Web Audio API</span>
+            <span class="tech-pill">Cloudflare Workers</span>
+              </div>
+              <div class="achievements">
+                <div class="achievement">Unknown services stay out of the health average instead of being scored as fine</div>
+                <div class="achievement">A failed read drops the movement to Unknown Drift rather than holding the last healthy tune</div>
+                <div class="achievement">The score is generated from pulse, triangle, saw and noise, with no sampled orchestra</div>
+              </div>
+            </div>
+          </details>
+          <div class="project-links">
+            <a href="/writing/system-symphony-chip-score/" class="proj-link primary">
+              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Case Study
+            </a>
+            <a href="https://atlas-systems.uk/lab/system-symphony/" class="proj-link" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>Open the instrument
+            </a>
+          </div>
+        </div>
+      </article>
+
       <!-- WORK_CARDS_INSERT_POINT -->
 
       </div>
