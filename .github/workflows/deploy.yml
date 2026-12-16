@@ -1,8 +1,10 @@
 name: Deploy
 
 # A push or merge to main runs Pull request CI and does not start this
-# workflow. Production publish is this explicit step. It reads completed
-# checks for the selected commit and does not re-run CI.
+# workflow. Production publish is this explicit step. When that commit's
+# required CI is still running, the check gate waits up to 30 minutes,
+# then reads the completed checks. It does not re-run CI. A failed,
+# skipped, missing, or unreadable result still does not publish.
 
 on:
   workflow_dispatch:
@@ -21,7 +23,7 @@ jobs:
   checks-passed:
     name: Require successful main checks
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 35
     outputs:
       decision: ${{ steps.decide.outputs.decision }}
     steps:
@@ -29,7 +31,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1, Node 24
         with:
           repository: AtlasReaper311/atlas-infra
-          ref: c129326d68fcec0481eb475c4b101d6a3ffe7eb7 # atlas-infra production publish gate
+          ref: d1b1b308301c1413788a201bbcc128e117495f8d # atlas-infra production publish gate; waits for in-progress CI
           path: .atlas-publish-gate
           persist-credentials: false
 
@@ -37,6 +39,8 @@ jobs:
         id: decide
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          ATLAS_PUBLISH_WAIT_SECONDS: "1800"
+          ATLAS_PUBLISH_POLL_SECONDS: "15"
         run: python3 .atlas-publish-gate/scripts/require_publish_checks.py
 
       - name: Block a publish whose checks have not passed
