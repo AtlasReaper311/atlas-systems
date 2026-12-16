@@ -112,14 +112,15 @@ function assertPreviewBoundary(evidence) {
   assert.equal(evidence.metricState, "Healthy");
 }
 
-async function openEvidencePage({ browser, pageUrl, diagnostics, openPages }) {
+export async function openEvidencePage({ browser, pageUrl, diagnostics, openPages }) {
   const page = await browser.newPage({
     viewport: { width: 1440, height: 1800 },
     reducedMotion: "reduce",
   });
   openPages.add(page);
   attachDiagnostics(page, diagnostics);
-  const response = await page.goto(pageUrl, { waitUntil: "networkidle", timeout: 60_000 });
+  // Live polling keeps a connection open, so networkidle does not settle.
+  const response = await page.goto(pageUrl, { waitUntil: "domcontentloaded", timeout: 60_000 });
   assert.equal(response?.ok(), true, `production deterministic route answered ${response?.status()}`);
   await page.waitForSelector('[data-apu-root][data-ready="true"]', { timeout: 30_000 });
   const evidence = await collectEvidence(page);
