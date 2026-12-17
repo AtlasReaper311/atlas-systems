@@ -127,7 +127,10 @@ test("the bed changes at the failure itself and rings out after the last frame",
   assert.equal(critical.endMs, score.durationMs + Math.round(END_TAIL_SECONDS * 1000));
 });
 
-test("the unknown tone is soft: a sine, quieter than the healthy tone's neighbours", () => {
+test("the unknown tone is a soft sine that laptop speakers can still play", () => {
   assert.equal(BED_VOICES.unknown.type, "sine");
-  assert.ok(BED_VOICES.unknown.level <= 0.02);
+  /* Audible on laptop speakers: sine fundamentals below ~120 Hz vanish. */
+  assert.ok(BED_VOICES.unknown.frequency >= 120);
+  assert.ok(BED_VOICES.unknown.level >= 0.04);
+  assert.ok(BED_VOICES.critical.level >= 0.04);
 });

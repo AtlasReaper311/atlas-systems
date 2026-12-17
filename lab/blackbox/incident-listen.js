@@ -36,13 +36,13 @@ export const ROLE_VOICES = Object.freeze({
 });
 
 export const BED_VOICES = Object.freeze({
-  healthy: Object.freeze({ type: "triangle", frequency: 110, level: 0.025 }),
-  warning: Object.freeze({ type: "triangle", frequency: 116.54, level: 0.03 }),
-  critical: Object.freeze({ type: "sawtooth", frequency: 55, level: 0.03 }),
+  healthy: Object.freeze({ type: "triangle", frequency: 110, level: 0.035 }),
+  warning: Object.freeze({ type: "triangle", frequency: 116.54, level: 0.04 }),
+  critical: Object.freeze({ type: "sawtooth", frequency: 82.41, level: 0.05 }),
   /* Unknown is heard as unknown: a soft, hollow low tone, never silence
      and never the healthy tone. A sine, not a square: half a recording can
      be unmeasured, and that stretch must be easy to sit through. */
-  unknown: Object.freeze({ type: "sine", frequency: 73.42, level: 0.02 }),
+  unknown: Object.freeze({ type: "sine", frequency: 155.56, level: 0.06 }),
 });
 
 /* Bed changes cross-fade over this long, so a change of state is a
