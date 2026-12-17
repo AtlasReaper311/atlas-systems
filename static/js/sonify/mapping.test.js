@@ -86,9 +86,18 @@ test("warning state uses F Phrygian for degraded service or sub-0.95 health", ()
 
 test("critical state uses F Phrygian dominant and persistent rhythm", () => {
   const cases = [
-    payload({ estate: { overall_health: 1, active_incidents: 1 } }),
     payload({ services: [service("atlas-api-index", { status: "down" })] }),
     payload({ estate: { overall_health: 0.49, active_incidents: 0 } }),
+    payload({
+      services: [
+        service("a", { status: "down" }),
+        service("b", { status: "down" }),
+        service("c"),
+        service("d"),
+        service("e"),
+        service("f"),
+      ],
+    }),
   ];
   for (const input of cases) {
     const frame = computeFrame(input);
@@ -97,6 +106,24 @@ test("critical state uses F Phrygian dominant and persistent rhythm", () => {
     assert.equal(frame.persistentRhythm, true);
     assert.ok(frame.transitionSeconds <= 1);
   }
+});
+
+test("one or a few down services are a warning, not the estate failing", () => {
+  const names = Array.from({ length: 22 }, (_, index) => `svc-${index}`);
+  const withDown = (count) => payload({
+    estate: { overall_health: 0.96, active_incidents: count },
+    services: names.map((name, index) =>
+      service(name, { status: index < count ? "down" : "healthy" })),
+  });
+  assert.equal(deriveScoreState(withDown(1)), "warning");
+  assert.equal(deriveScoreState(withDown(3)), "warning");
+  assert.equal(deriveScoreState(withDown(7)), "warning");
+  assert.equal(deriveScoreState(withDown(8)), "critical");
+  assert.equal(deriveScoreState(withDown(0)), "healthy");
+  assert.equal(
+    deriveScoreState(payload({ estate: { overall_health: 1, active_incidents: 1 } })),
+    "warning",
+  );
 });
 
 test("unknown has its own sparse score for stale or wholly unknown data", () => {

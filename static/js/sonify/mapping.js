@@ -411,6 +411,9 @@ export function applyDemoProfileToServices(services = [], profileName) {
   }));
 }
 
+/** Fraction of known services down at which the estate counts as failing. */
+export const ESTATE_FAILING_DOWN_FRACTION = 1 / 3;
+
 export function deriveScoreState(payload = {}) {
   const services = Array.isArray(payload?.services) ? payload.services : [];
   const known = services.filter(
@@ -428,14 +431,19 @@ export function deriveScoreState(payload = {}) {
     ? clamp(payload.estate.known_service_ratio, 0, 1)
     : null;
 
+  const down = known.filter((service) => canonicalStatus(service.status) === "down");
+  // Critical means the estate as a whole is failing, not that one component
+  // is red. A few services down (for example the Core-dependent ones while
+  // SPECULAR-CORE is off or asleep) scores as a warning.
   if (
-    incidents > 0 ||
-    known.some((service) => canonicalStatus(service.status) === "down") ||
-    (health !== null && health < 0.5)
+    (health !== null && health < 0.5) ||
+    down.length / known.length >= ESTATE_FAILING_DOWN_FRACTION
   ) {
     return "critical";
   }
   if (
+    down.length > 0 ||
+    incidents > 0 ||
     known.some((service) => canonicalStatus(service.status) === "degraded") ||
     (health !== null && health < 0.95)
   ) {
