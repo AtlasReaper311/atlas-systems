@@ -21,7 +21,7 @@
 import {
   buildIncidentScore,
   incidentScoreStateAt,
-} from "../../static/js/sonify/atlas-apu-incident-score.js?v=20261217-arc-iii-incident-score-v1";
+} from "../../static/js/sonify/atlas-apu-incident-score.js?v=20261217-arc-iii-incident-score-v2";
 
 export const LISTEN_MASTER_GAIN = 0.18;
 
@@ -193,9 +193,27 @@ export function buildBedRuns(score) {
   for (const cue of score.cues) {
     if (cue.scoreState && cue.atMs < score.durationMs) points.add(cue.atMs);
   }
+  /* The deck shows "offline" for the whole stretch between a frame and its
+     neighbour when either one holds no current data, so the sound does too. */
+  const unmeasuredAt = (atMs) => {
+    let index = 0;
+    score.bed.forEach((segment, i) => { if (segment.atMs <= atMs) index = i; });
+    const here = score.bed[index];
+    const next = score.bed[index + 1];
+    return !here.measured || (next ? !next.measured : false);
+  };
+  const stateAt = (atMs) => {
+    if (unmeasuredAt(atMs)) return "unknown";
+    let cueState = null;
+    for (const cue of score.cues) {
+      if (cue.atMs > atMs) break;
+      if (cue.scoreState) cueState = cue.scoreState;
+    }
+    return cueState || "healthy";
+  };
   const runs = [];
-  for (const atMs of [...points].sort((a, b) => a - b)) {
-    const state = incidentScoreStateAt(score, atMs);
+  for (const atMs of [...points].sort((a, c) => a - c)) {
+    const state = stateAt(atMs);
     const last = runs[runs.length - 1];
     if (last && last.state === state) continue;
     runs.push({ atMs, state });

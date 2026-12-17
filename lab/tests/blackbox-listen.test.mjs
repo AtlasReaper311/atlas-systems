@@ -134,3 +134,26 @@ test("the unknown tone is a soft sine that laptop speakers can still play", () =
   assert.ok(BED_VOICES.unknown.level >= 0.04);
   assert.ok(BED_VOICES.critical.level >= 0.04);
 });
+
+test("a trigger that no frame repeats still gets its own cue, once", () => {
+  const base = Date.parse("2026-12-17T11:00:00.000Z");
+  const failure = { ts: new Date(base + 90_000).toISOString(), level: "failure", dialect: "drill", event: "test-incident", title: "Drill" };
+  const frame = (offset) => ({ ts: base + offset, telemetry: { fetched_ok: true, online: true }, events: [] });
+  const detail = { id: "inc-20261217-110000", triggers: [failure], frames: [frame(0), frame(60_000), frame(120_000)] };
+  const cues = buildIncidentScore(detail).cues;
+  assert.equal(cues.filter((cue) => cue.class === "drill-trigger").length, 1);
+  const again = buildIncidentScore({ ...detail, frames: detail.frames.map((f, i) => (i === 1 ? { ...f, events: [failure] } : f)) });
+  assert.equal(again.cues.filter((cue) => cue.class === "drill-trigger").length, 1);
+});
+
+test("the bed goes unknown for the whole stretch the deck shows offline", () => {
+  const base = Date.parse("2026-12-17T11:00:00.000Z");
+  const frame = (offset, online) => ({ ts: base + offset, telemetry: { fetched_ok: true, online }, events: [] });
+  const detail = {
+    id: "inc-20261217-110000",
+    triggers: [],
+    frames: [frame(0, true), frame(60_000, true), frame(120_000, false), frame(180_000, true), frame(240_000, true)],
+  };
+  const runs = buildBedRuns(buildIncidentScore(detail));
+  assert.deepEqual(runs.map((run) => [run.state, run.atMs]), [["healthy", 0], ["unknown", 2000], ["healthy", 6000]]);
+});

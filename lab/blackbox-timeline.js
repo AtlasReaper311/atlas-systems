@@ -388,8 +388,12 @@
     state.playing = true;
     els.replay.textContent = "pause";
     emit("replay", { playing: true, id: c.id });
+    /* Follow the clock, not the tick count: timers drift, and the sound
+       runs on the audio clock at the same 30x. */
+    var startedAt = performance.now();
+    var startCursor = c.t0;
     state.playTimer = setInterval(function () {
-      var next = state.cursor + REPLAY_RATE * REPLAY_TICK_MS;
+      var next = startCursor + (performance.now() - startedAt) * REPLAY_RATE;
       if (next >= c.t1) { setCursor(c.t1); stopReplay(); return; }
       setCursor(next);
     }, REPLAY_TICK_MS);
