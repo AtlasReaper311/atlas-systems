@@ -1,0 +1,91 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import test from "node:test";
+
+import { buildIncidentScore } from "../../static/js/sonify/atlas-apu-incident-score.js";
+import {
+  BED_VOICES,
+  ROLE_VOICES,
+  describeIncidentForReading,
+} from "../blackbox/incident-listen.js";
+
+const FRAME_TIMES = [
+  1797466237866, 1797466297867, 1797466357868, 1797466417868, 1797466477869,
+  1797466537869, 1797466597869, 1797466657869, 1797466717870, 1797466777871,
+  1797466837871, 1797466897871, 1797466957871, 1797467017871,
+];
+const TRIGGER = {
+  ts: "2026-12-17T00:20:54.848Z",
+  level: "failure",
+  dialect: "envelope",
+  event: "infra_health",
+  title: "Infra health: sentinel silent",
+  message: "no report for 21 minutes",
+};
+
+/* inc-20261217-002137 in outline: every frame offline, last report at
+   00:00:37 UTC, five repository events, then the sentinel alarm. */
+function silentCore(extra = {}) {
+  const github = (ts) => ({ ts, level: "info", dialect: "github", event: "github:push", title: "Push", message: "" });
+  return {
+    id: "inc-20261217-002137",
+    hasPostmortem: false,
+    triggers: [TRIGGER],
+    frames: FRAME_TIMES.map((ts, index) => ({
+      ts,
+      telemetry: { fetched_ok: true, online: false, last_seen: "2026-12-17T00:00:37.165Z", cpu_pct: 0.8 },
+      events: index === 2
+        ? [github("2026-12-17T00:12:18.096Z"), github("2026-12-17T00:12:19.469Z"), github("2026-12-17T00:12:26.734Z")]
+        : index === 4
+          ? [github("2026-12-17T00:13:56.074Z"), github("2026-12-17T00:13:57.179Z")]
+          : index === 11 ? [TRIGGER] : [],
+    })),
+    ...extra,
+  };
+}
+
+test("the read panel says the start is before the recording, in plain words", () => {
+  const detail = silentCore();
+  const lines = describeIncidentForReading(detail, buildIncidentScore(detail));
+  assert.match(lines[0], /^Kind: machine stopped reporting\./);
+  assert.match(lines[1], /^Recorded 00:10:37 UTC to 00:23:37 UTC, 14 frames\.$/);
+  assert.ok(lines.some((line) => /last reported at 00:00:37 UTC, 20 minutes before the alarm\. That is before this recording starts/.test(line)));
+  assert.ok(lines.some((line) => /No frame in this recording holds current machine data/.test(line)));
+  assert.ok(lines.some((line) => /^6 events in the window, 0 from the deploy pipeline\./.test(line)));
+  assert.match(lines.at(-1), /No reviewed write-up yet/);
+});
+
+test("the recorder's own window summary wins for event counts", () => {
+  const detail = silentCore({ window: { kind: "machine-silent", events: { total: 9, deploys: 2 } } });
+  const lines = describeIncidentForReading(detail, buildIncidentScore(detail));
+  assert.ok(lines.some((line) => /^9 events in the window, 2 from the deploy pipeline\./.test(line)));
+});
+
+test("a published write-up is named, and nothing claims a cause", () => {
+  const detail = silentCore({ hasPostmortem: true });
+  const lines = describeIncidentForReading(detail, buildIncidentScore(detail));
+  assert.match(lines.at(-1), /reviewed write-up is published/);
+  assert.ok(lines.every((line) => !/caused|root cause is/i.test(line)));
+});
+
+test("unknown has its own sound, and every score role has a voice", () => {
+  assert.notEqual(BED_VOICES.unknown.frequency, BED_VOICES.healthy.frequency);
+  assert.notEqual(BED_VOICES.unknown.type, BED_VOICES.healthy.type);
+  for (const role of ["record-marker", "context-cue", "deploy-marker", "gate-refusal", "failure-vocabulary", "trigger"]) {
+    assert.ok(ROLE_VOICES[role], role);
+    assert.ok(["sine", "square", "triangle", "sawtooth"].includes(ROLE_VOICES[role].type));
+  }
+});
+
+test("the page wires the panel, loads it before the deck, and never autoplays", () => {
+  const page = fs.readFileSync("lab/blackbox/index.html", "utf8");
+  const entry = fs.readFileSync("lab/blackbox/blackbox.js", "utf8");
+  const listen = fs.readFileSync("lab/blackbox/incident-listen.js", "utf8");
+  const deck = fs.readFileSync("lab/blackbox-timeline.js", "utf8");
+  assert.match(page, /id="blackbox-listen"/);
+  assert.ok(entry.indexOf("incident-listen.js") < entry.indexOf("blackbox-timeline.js"));
+  assert.match(listen, /addEventListener\("click", async \(\) => \{/);
+  assert.doesNotMatch(listen, /autoplay/i);
+  assert.match(deck, /atlas:blackbox:replay-request/);
+  assert.match(deck, /emit\("replay"/);
+});

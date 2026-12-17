@@ -16,10 +16,9 @@
  * are NOT interpolated; each carries its own precise timestamp from the
  * ring buffer and appears at exactly that second.
  *
- * Postmortems are paused on this deck. The recorder still keeps a
- * published write-up at its own URL, but the menu does not offer it
- * while that backlog is off. Unpublished incidents
- * show nothing extra. Panel HTML comes from the estate's own converter,
+ * A reviewed, published write-up opens from its badge on the deck.
+ * Unpublished incidents show nothing extra; drafts never reach this
+ * page. Panel HTML comes from the estate's own converter,
  * not arbitrary input, so it is trusted the same way gauge/feed HTML
  * already is in this file.
  *
@@ -388,6 +387,7 @@
     setCursor(c.t0);
     state.playing = true;
     els.replay.textContent = "pause";
+    emit("replay", { playing: true, id: c.id });
     state.playTimer = setInterval(function () {
       var next = state.cursor + REPLAY_RATE * REPLAY_TICK_MS;
       if (next >= c.t1) { setCursor(c.t1); stopReplay(); return; }
@@ -395,11 +395,25 @@
     }, REPLAY_TICK_MS);
   }
   function stopReplay() {
+    var wasPlaying = state.playing;
     if (state.playTimer) clearInterval(state.playTimer);
     state.playTimer = null;
     state.playing = false;
     els.replay.textContent = "replay \u00D7" + REPLAY_RATE;
+    if (wasPlaying) emit("replay", { playing: false, id: state.current ? state.current.id : null });
   }
+  /* The Hear panel (lab/blackbox/incident-listen.js) asks the deck to
+     start or stop so sound and picture move together at the same rate. */
+  window.addEventListener("atlas:blackbox:replay-request", function (ev) {
+    var want = Boolean(ev.detail && ev.detail.play);
+    if (!want) { stopReplay(); return; }
+    /* Restart from the top without announcing a stop, so the sound that
+       asked for this start is not told to end. */
+    if (state.playTimer) clearInterval(state.playTimer);
+    state.playTimer = null;
+    state.playing = false;
+    toggleReplay();
+  });
  
   /* ── Data flow ───────────────────────────────────────────────────── */
   function loadIncident(id) {
@@ -430,7 +444,10 @@
         '<span class="bbx-badge">' + frames.length + " frames</span>" +
         '<span class="bbx-badge">' + state.current.events.length + " events</span>" +
         '<span class="bbx-badge ' + (state.current.sealed ? "bbx-badge-sealed" : "bbx-badge-open") + '">' +
-        (state.current.sealed ? "sealed" : "recording aftermath") + "</span>";
+        (state.current.sealed ? "sealed" : "recording aftermath") + "</span>" +
+        (state.current.hasPostmortem
+          ? '<button type="button" class="bbx-badge bbx-badge-postmortem" data-postmortem="' + esc(state.current.id) + '">reviewed write-up</button>'
+          : "");
       els.scrub.min = state.current.t0;
       els.scrub.max = state.current.t1;
       els.empty.hidden = true;

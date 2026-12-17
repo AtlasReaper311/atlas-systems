@@ -72,3 +72,69 @@
   .blackbox-hero-meta { align-items: stretch; flex-direction: column; }
   .blackbox-hero-meta li { width: fit-content; }
 }
+
+/* Arc III: read and hear the incident on the deck. */
+.bbx-listen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+.bbx-listen h3 {
+  margin: 0 0 10px;
+  color: var(--text);
+  font-size: 13px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.bbx-listen-read ul,
+.bbx-listen-cues {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.bbx-listen-read li,
+.bbx-listen-cues li { margin: 0 0 6px; }
+.bbx-listen-note {
+  margin: 0 0 12px;
+  color: var(--text-faint);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.bbx-listen-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.bbx-listen-controls button {
+  min-height: 44px;
+  min-width: 96px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.bbx-listen-controls button:hover:not(:disabled),
+.bbx-listen-controls button:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.bbx-listen-controls button:disabled {
+  cursor: default;
+  opacity: .45;
+}
+.bbx-listen-caption {
+  min-height: 3em;
+  margin: 0 0 12px;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.bbx-listen-cues time {
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
