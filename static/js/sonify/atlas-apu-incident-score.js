@@ -249,6 +249,17 @@ export function buildIncidentScore(detail) {
       addCue(classifyIncidentEvent(event), Math.max(at, startMs));
     }
   }
+  /* The trigger itself. The recorder keeps it in `triggers`, and it is not
+     always repeated in a frame's events (a drill is not), so add it here
+     unless a frame event already carries the same second and class. */
+  for (const entry of triggers) {
+    const at = parseTs(entry && entry.ts);
+    if (!Number.isFinite(at)) continue;
+    const cueClass = classifyIncidentEvent(entry);
+    const atMs = toScoreMs(Math.max(at, startMs));
+    if (cues.some((cue) => cue.class === cueClass && cue.atMs === atMs)) continue;
+    addCue(cueClass, Math.max(at, startMs));
+  }
   /* Stable order: by time, then by class name, so equal timestamps never
      depend on input order. */
   cues.sort((a, b) => (a.atMs - b.atMs) || a.class.localeCompare(b.class));

@@ -21,7 +21,7 @@
 import {
   buildIncidentScore,
   incidentScoreStateAt,
-} from "../../static/js/sonify/atlas-apu-incident-score.js?v=20261217-arc-iii-incident-score-v1";
+} from "../../static/js/sonify/atlas-apu-incident-score.js?v=20261217-arc-iii-incident-score-v2";
 
 export const LISTEN_MASTER_GAIN = 0.18;
 
@@ -36,13 +36,20 @@ export const ROLE_VOICES = Object.freeze({
 });
 
 export const BED_VOICES = Object.freeze({
-  healthy: Object.freeze({ type: "triangle", frequency: 110, level: 0.025 }),
-  warning: Object.freeze({ type: "triangle", frequency: 116.54, level: 0.03 }),
-  critical: Object.freeze({ type: "sawtooth", frequency: 55, level: 0.03 }),
-  /* Unknown is heard as unknown: a thin, unsettled low tone, never silence
-     and never the healthy tone. */
-  unknown: Object.freeze({ type: "square", frequency: 61.74, level: 0.018 }),
+  healthy: Object.freeze({ type: "triangle", frequency: 110, level: 0.035 }),
+  warning: Object.freeze({ type: "triangle", frequency: 116.54, level: 0.04 }),
+  critical: Object.freeze({ type: "sawtooth", frequency: 82.41, level: 0.05 }),
+  /* Unknown is heard as unknown: a soft, hollow low tone, never silence
+     and never the healthy tone. A sine, not a square: half a recording can
+     be unmeasured, and that stretch must be easy to sit through. */
+  unknown: Object.freeze({ type: "sine", frequency: 155.56, level: 0.06 }),
 });
+
+/* Bed changes cross-fade over this long, so a change of state is a
+   change of colour, not a click or a gap. */
+export const BED_FADE_SECONDS = 0.35;
+/* After the last frame the piece rings out this long before it ends. */
+export const END_TAIL_SECONDS = 2.2;
 
 const KIND_SENTENCES = Object.freeze({
   drill: "Kind: drill. A synthetic failure sent on purpose to test the recorder.",
@@ -174,6 +181,50 @@ function renderIncident(els, detail, score) {
   els.play.disabled = false;
 }
 
+/**
+ * The bed as long runs, not one note per frame. Consecutive stretches in the
+ * same state merge, so an unmeasured half-recording is one steady tone, not
+ * a pulse every two seconds. A stateful cue (the failure itself) also starts
+ * a new run at its own second, so the bed changes with the cue and not up to
+ * a frame later. Pure.
+ */
+export function buildBedRuns(score) {
+  const points = new Set(score.bed.map((segment) => segment.atMs));
+  for (const cue of score.cues) {
+    if (cue.scoreState && cue.atMs < score.durationMs) points.add(cue.atMs);
+  }
+  /* The deck shows "offline" for the whole stretch between a frame and its
+     neighbour when either one holds no current data, so the sound does too. */
+  const unmeasuredAt = (atMs) => {
+    let index = 0;
+    score.bed.forEach((segment, i) => { if (segment.atMs <= atMs) index = i; });
+    const here = score.bed[index];
+    const next = score.bed[index + 1];
+    return !here.measured || (next ? !next.measured : false);
+  };
+  const stateAt = (atMs) => {
+    if (unmeasuredAt(atMs)) return "unknown";
+    let cueState = null;
+    for (const cue of score.cues) {
+      if (cue.atMs > atMs) break;
+      if (cue.scoreState) cueState = cue.scoreState;
+    }
+    return cueState || "healthy";
+  };
+  const runs = [];
+  for (const atMs of [...points].sort((a, c) => a - c)) {
+    const state = stateAt(atMs);
+    const last = runs[runs.length - 1];
+    if (last && last.state === state) continue;
+    runs.push({ atMs, state });
+  }
+  runs.forEach((run, index) => {
+    const next = runs[index + 1];
+    run.endMs = next ? next.atMs : score.durationMs + Math.round(END_TAIL_SECONDS * 1000);
+  });
+  return runs;
+}
+
 function scheduleTone(context, output, type, frequency, at, length, level) {
   const osc = context.createOscillator();
   const env = context.createGain();
@@ -189,26 +240,24 @@ function scheduleTone(context, output, type, frequency, at, length, level) {
 
 function scheduleScore(context, output, score) {
   const t0 = context.currentTime + 0.1;
-  /* Bed: one held tone per frame segment, state taken at its start. */
-  score.bed.forEach((segment, index) => {
-    const next = score.bed[index + 1];
-    const endMs = next ? next.atMs : score.durationMs + 600;
-    const state = incidentScoreStateAt(score, segment.atMs);
-    const voice = BED_VOICES[state] || BED_VOICES.unknown;
-    const at = t0 + segment.atMs / 1000;
-    const length = Math.max(0.2, (endMs - segment.atMs) / 1000);
+  /* Bed: one held tone per run of the same state, cross-faded. */
+  for (const run of buildBedRuns(score)) {
+    const voice = BED_VOICES[run.state] || BED_VOICES.unknown;
+    const at = t0 + run.atMs / 1000;
+    const end = t0 + run.endMs / 1000;
+    const fade = Math.min(BED_FADE_SECONDS, Math.max(0.05, (end - at) / 2));
     const osc = context.createOscillator();
     const env = context.createGain();
     osc.type = voice.type;
     osc.frequency.setValueAtTime(voice.frequency, at);
     env.gain.setValueAtTime(0.0001, at);
-    env.gain.linearRampToValueAtTime(voice.level, at + 0.08);
-    env.gain.setValueAtTime(voice.level, at + Math.max(0.1, length - 0.08));
-    env.gain.linearRampToValueAtTime(0.0001, at + length);
+    env.gain.linearRampToValueAtTime(voice.level, at + fade);
+    env.gain.setValueAtTime(voice.level, Math.max(at + fade, end - fade));
+    env.gain.linearRampToValueAtTime(0.0001, end);
     osc.connect(env).connect(output);
     osc.start(at);
-    osc.stop(at + length + 0.02);
-  });
+    osc.stop(end + 0.02);
+  }
   /* Cues: short figures at their exact score time. */
   for (const cue of score.cues) {
     const voice = ROLE_VOICES[cue.apuRole] || ROLE_VOICES["context-cue"];
@@ -223,7 +272,7 @@ function install() {
   const root = document.getElementById("blackbox-listen");
   if (!root) return;
   const els = createPanel(root);
-  const state = { detail: null, score: null, audio: null, captionTimers: [], endTimer: null };
+  const state = { detail: null, score: null, audio: null, startedAt: 0, captionTimers: [], endTimer: null };
 
   function clearTimers() {
     state.captionTimers.forEach((id) => window.clearTimeout(id));
@@ -232,11 +281,22 @@ function install() {
     state.endTimer = null;
   }
 
-  function stop(fromDeck) {
+  function stop(fromDeck, fadeSeconds = 0.25) {
     clearTimers();
     if (state.audio) {
-      state.audio.output.disconnect();
+      const { context, output } = state.audio;
       state.audio = null;
+      /* Fade out, then close: never a hard cut. */
+      try {
+        const now = context.currentTime;
+        output.gain.cancelScheduledValues(now);
+        output.gain.setValueAtTime(output.gain.value, now);
+        output.gain.linearRampToValueAtTime(0.0001, now + fadeSeconds);
+      } catch { /* the context may already be closed */ }
+      window.setTimeout(() => {
+        output.disconnect();
+        if (context.close) context.close().catch(() => undefined);
+      }, fadeSeconds * 1000 + 100);
     }
     els.stop.disabled = true;
     els.play.disabled = !state.score;
@@ -262,21 +322,29 @@ function install() {
     output.gain.value = LISTEN_MASTER_GAIN;
     output.connect(context.destination);
     state.audio = { context, output };
-    scheduleScore(context, output, state.score);
+    state.startedAt = scheduleScore(context, output, state.score);
     for (const cue of state.score.cues) {
       state.captionTimers.push(window.setTimeout(() => {
         els.caption.textContent = `${utcClock(Date.parse(cue.historicalTimestamp))}: ${cue.caption}`;
       }, 100 + cue.atMs));
     }
-    state.endTimer = window.setTimeout(() => stop(true), state.score.durationMs + 1200);
+    state.endTimer = window.setTimeout(() => stop(true, 0.05), state.score.durationMs + END_TAIL_SECONDS * 1000 + 300);
     els.play.disabled = true;
     els.stop.disabled = false;
     window.dispatchEvent(new CustomEvent("atlas:blackbox:replay-request", { detail: { play: true } }));
   });
   els.stop.addEventListener("click", () => stop(false));
 
+  /* The deck reaching the end of the window must not cut the ending off.
+     When the deck stops with only the closing seconds left, the piece rings
+     out on its own timer. A deck pause earlier than that stops the sound
+     with a short fade. */
   window.addEventListener("atlas:blackbox:replay", (event) => {
-    if (event.detail && event.detail.playing === false && state.audio) stop(true);
+    if (!(event.detail && event.detail.playing === false && state.audio)) return;
+    const elapsedMs = (state.audio.context.currentTime - state.startedAt) * 1000;
+    const remainingMs = state.score.durationMs - elapsedMs;
+    if (remainingMs <= 3000) return;
+    stop(true);
   });
 
   window.addEventListener("atlas:blackbox:incident", (event) => {
