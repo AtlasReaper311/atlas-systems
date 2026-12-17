@@ -5,6 +5,8 @@ import test from "node:test";
 import { buildIncidentScore } from "../../static/js/sonify/atlas-apu-incident-score.js";
 import {
   BED_VOICES,
+  END_TAIL_SECONDS,
+  buildBedRuns,
   ROLE_VOICES,
   describeIncidentForReading,
 } from "../blackbox/incident-listen.js";
@@ -88,4 +90,44 @@ test("the page wires the panel, loads it before the deck, and never autoplays", 
   assert.doesNotMatch(listen, /autoplay/i);
   assert.match(deck, /atlas:blackbox:replay-request/);
   assert.match(deck, /emit\("replay"/);
+});
+
+test("a stretch of unmeasured frames is one steady run, not a pulse per frame", () => {
+  const runs = buildBedRuns(buildIncidentScore(silentCore()));
+  assert.equal(runs.length, 1);
+  assert.equal(runs[0].state, "unknown");
+  assert.equal(runs[0].atMs, 0);
+});
+
+test("the bed changes at the failure itself and rings out after the last frame", () => {
+  const frame = (ts, online, events = []) => ({
+    ts,
+    telemetry: { fetched_ok: true, online, last_seen: "2026-12-17T10:00:00.000Z", cpu_pct: 1 },
+    events,
+  });
+  const base = Date.parse("2026-12-17T11:00:00.000Z");
+  const failure = { ts: new Date(base + 150_000).toISOString(), level: "failure", dialect: "drill", event: "test-incident", title: "Drill" };
+  const detail = {
+    id: "inc-20261217-110000",
+    triggers: [failure],
+    frames: [
+      frame(base, false),
+      frame(base + 60_000, false),
+      frame(base + 120_000, true),
+      frame(base + 180_000, true, [failure]),
+      frame(base + 240_000, true),
+    ],
+  };
+  const score = buildIncidentScore(detail);
+  const runs = buildBedRuns(score);
+  assert.deepEqual(runs.map((run) => run.state), ["unknown", "healthy", "critical"]);
+  const critical = runs.at(-1);
+  assert.equal(critical.atMs, score.cues.find((cue) => cue.scoreState === "critical").atMs);
+  assert.ok(critical.atMs < runs.find((run) => run.state === "healthy").endMs + 1);
+  assert.equal(critical.endMs, score.durationMs + Math.round(END_TAIL_SECONDS * 1000));
+});
+
+test("the unknown tone is soft: a sine, quieter than the healthy tone's neighbours", () => {
+  assert.equal(BED_VOICES.unknown.type, "sine");
+  assert.ok(BED_VOICES.unknown.level <= 0.02);
 });
