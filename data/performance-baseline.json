@@ -23,10 +23,10 @@
     },
     {
       "route": "/lab/",
-      "html_bytes": 39218,
+      "html_bytes": 39217,
       "first_party_request_count": 23,
       "referenced_asset_bytes": 234902,
-      "total_static_bytes": 274120,
+      "total_static_bytes": 274119,
       "largest_referenced_asset": "lab/lab-card.js",
       "largest_referenced_asset_bytes": 47662
     },
@@ -67,5 +67,5 @@
       "largest_referenced_asset_bytes": 24744
     }
   ],
-  "sha256": "69b2e88daa0225f3806a40dba45903afebb54b3acba72efc7cba8477151c201a"
+  "sha256": "6d8478d3681b51eb6793586e1dee8d34895b945f93435a4d3d404e7b4dce629e"
 }
