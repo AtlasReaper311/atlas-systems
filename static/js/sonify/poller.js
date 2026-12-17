@@ -19,7 +19,9 @@ export const TOPOLOGY_URL = "https://api.atlas-systems.uk/v1/topology";
 export const DEPLOYMENT_URL = "https://api.atlas-systems.uk/deploy-watch/latest";
 
 export const POLL_INTERVAL_MS = 4000;
-export const FETCH_TIMEOUT_MS = 3000;
+// Longer than the 5 second upstream wait inside the /sonify Worker, so a slow
+// first poll is answered rather than dropped to a stale 0 of 0 state.
+export const FETCH_TIMEOUT_MS = 7000;
 export const TOPOLOGY_INTERVAL_MS = 5 * 60 * 1000;
 export const DEPLOYMENT_INTERVAL_MS = 12000;
 
