@@ -323,10 +323,10 @@ jobs:
             name_failure "Refresh corpus" "$REFRESH_CORPUS"
           fi
 
-          # Same deploy-log webhook as the pre-deploy witness. This card stays
+          # Same #site-deploys webhook as the pre-deploy witness. This card stays
           # on that webhook so a failed publish is not copied to #alerts.
           if [ -z "${DISCORD_DEPLOY_WEBHOOK:-}" ]; then
-            echo "::error::DISCORD_DEPLOY_WEBHOOK is not set, so the failed publish was not sent to #deploy-log."
+            echo "::error::DISCORD_DEPLOY_WEBHOOK is not set, so the failed publish was not sent to #site-deploys."
             exit 1
           fi
 
