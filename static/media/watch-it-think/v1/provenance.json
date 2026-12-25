@@ -1,6 +1,6 @@
 {
   "schema_version": "atlas-systems/watch-it-think-assets/v1",
-  "status": "unreleased source: neither source pull request is merged at the time of writing",
+  "status": "sources merged on 25 December 2026 (atlas-model-lab 52d8402 and 2ba865e, atlas-motion 2d499a1); not a Motion release or a tagged release",
   "network": {
     "name": "atlas-model-lab Stage 4 digit classifier",
     "source_repository": "AtlasReaper311/atlas-model-lab",
