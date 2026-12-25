@@ -60,12 +60,12 @@ test("the page offers a keyboard-friendly way in and states its limits", () => {
   assert.match(page, /data-wit-samples/);
   assert.match(page, /It only knows ten shapes/);
   assert.match(page, /not a promise for your handwriting/);
-  assert.match(page, /github\.com\/AtlasReaper311\/atlas-model-lab/);
+  assert.ok(page.includes('href="https://github.com/AtlasReaper311/atlas-model-lab"'));
 });
 
 test("the route is registered in the Lab shell, directory and sitemap", () => {
   assert.match(fs.readFileSync("lab/shared/shell.js", "utf8"), /href: "\/lab\/watch-it-think\/"/);
   assert.match(fs.readFileSync("lab/index.html", "utf8"), /href="\/lab\/watch-it-think\/"/);
-  assert.match(fs.readFileSync("sitemap.xml", "utf8"), /https:\/\/atlas-systems\.uk\/lab\/watch-it-think\//);
+  assert.ok(fs.readFileSync("sitemap.xml", "utf8").includes("<loc>https://atlas-systems.uk/lab/watch-it-think/</loc>"));
   assert.match(fs.readFileSync("lab/watch-it-think/index.html", "utf8"), /data-lab-route="watch-it-think"/);
 });
