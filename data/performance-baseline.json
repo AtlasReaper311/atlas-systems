@@ -5,10 +5,10 @@
   "routes": [
     {
       "route": "/",
-      "html_bytes": 22545,
+      "html_bytes": 22717,
       "first_party_request_count": 24,
-      "referenced_asset_bytes": 173026,
-      "total_static_bytes": 195571,
+      "referenced_asset_bytes": 173159,
+      "total_static_bytes": 195876,
       "largest_referenced_asset": "static/vendor/atlas-interface/v0.2.0/fonts/dm-serif-display-400.woff2",
       "largest_referenced_asset_bytes": 24744
     },
@@ -67,5 +67,5 @@
       "largest_referenced_asset_bytes": 24744
     }
   ],
-  "sha256": "7583516d237bc1da0cf83d04048e6f42185596e5fee111ccb337d3228cc57d21"
+  "sha256": "39b311c697e15ae01a88a87ecf6d6120ccc83bca69c0f88c66b37e985e4c34cb"
 }
