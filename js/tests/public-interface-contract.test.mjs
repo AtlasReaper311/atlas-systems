@@ -50,7 +50,7 @@ const LAB_SHELL_ROUTES = Object.freeze([
   "lab/blackbox/index.html", "lab/conformance/index.html", "lab/consensus/index.html",
   "lab/drift/index.html", "lab/failure-laboratory/index.html", "lab/index.html", "lab/proof-chain/index.html",
   "lab/signal/index.html", "lab/spectral-forge/index.html", "lab/speculum/index.html",
-  "lab/system-map/index.html", "lab/atlas-motion/index.html", "lab/system-symphony/build-log/index.html",
+  "lab/system-map/index.html", "lab/atlas-motion/index.html", "lab/watch-it-think/index.html", "lab/system-symphony/build-log/index.html",
   "lab/system-symphony/index.html", "lab/system-symphony/radio/index.html",
   "lab/system-symphony/roms/index.html", "lab/xray/index.html",
 ]);

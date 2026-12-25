@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-atlas-interface>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Watch a small neural network, written from scratch in NumPy, learn to read handwritten digits, then draw one and see it think.">
+  <meta name="theme-color" content="#0a0a0f">
+  <title>Watch It Think // Atlas Systems</title>
+  <link rel="canonical" href="https://atlas-systems.uk/lab/watch-it-think/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Watch It Think // Atlas Systems">
+  <meta property="og:description" content="A film of one real training run, and a drawing pad where you can watch the finished network read your digit.">
+  <meta property="og:url" content="https://atlas-systems.uk/lab/watch-it-think/">
+  <meta property="og:site_name" content="Atlas Systems">
+  <meta property="og:image" content="https://atlas-systems.uk/og/watch-it-think.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Watch it think. A network reading digits. // Atlas Systems">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Watch It Think // Atlas Systems">
+  <meta name="twitter:description" content="A film of one real training run, and a drawing pad where you can watch the finished network read your digit.">
+  <meta name="twitter:image" content="https://atlas-systems.uk/og/watch-it-think.png">
+  <meta name="twitter:image:alt" content="Watch it think. A network reading digits. // Atlas Systems">
+  <link rel="stylesheet" href="/static/vendor/atlas-interface/v0.2.0/atlas-fonts.css">
+  <link rel="stylesheet" href="/static/css/v2-directory-pages.css?v=20260811-explore-chroma">
+  <link rel="stylesheet" href="/lab/watch-it-think/watch-it-think.css?v=20261225-watch-it-think">
+  <link rel="stylesheet" href="/static/css/estate-search.css">
+  <link rel="stylesheet" href="/lab/shared/lab-context-navigation.css?v=20260806-lab-consistency-v2">
+  <link rel="stylesheet" href="/lab/shared/lab-shell-layout.css?v=20260806-lab-consistency-v2">
+  <link rel="stylesheet" href="/static/vendor/atlas-interface/v0.3.0/atlas-interface-kit.css">
+  <link rel="stylesheet" href="/static/css/estate-shell.css?v=20260723-interface-v2">
+</head>
+<body data-atlas-bottom-nav="true" data-lab-shell="" data-lab-layout="standard" data-lab-route="watch-it-think">
+  <nav class="atlas-header atlas-nav-shell atlas-global-header" aria-label="Primary navigation">
+    <div class="atlas-header__inner">
+      <div class="atlas-header__brand atlas-global-header__identity">
+        <a class="nav-wordmark atlas-wordmark" href="/" data-atlas-wordmark>Atlas<span class="atlas-wordmark__cursor">_</span>Systems</a>
+        <a class="nav-status atlas-status atlas-estate-status" href="https://status.atlas-systems.uk/" data-state="checking" data-atlas-status aria-label="Atlas Systems status: Checking" aria-live="off"><span class="status-dot atlas-status__dot" aria-hidden="true"></span><span class="atlas-estate-status-label" data-atlas-status-label>Checking</span></a>
+      </div>
+      <div class="atlas-header__nav atlas-global-header__nav" role="group" aria-label="Atlas Systems sections">
+        <a class="atlas-global-header__link" href="/work/">Work</a>
+        <a class="atlas-global-header__link" href="/writing/">Writing</a>
+        <a class="atlas-global-header__link" href="/lab/" aria-current="page">Lab</a>
+        <a class="atlas-global-header__link" href="/systems/">Systems</a>
+        <a class="atlas-global-header__link" href="/about/">About</a>
+      </div>
+      <div class="atlas-header__actions atlas-global-header__actions">
+        <button type="button" class="es-nav-search atlas-search-control" data-estate-search-open aria-label="Search the estate" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg><span class="atlas-search-control__label">Search</span><kbd data-estate-search-kbd>ctrl k</kbd></button>
+      </div>
+    </div>
+  </nav>
+  <nav class="lab-context-nav lab-context-nav--compact" aria-label="Lab navigation" data-lab-context-mode="compact" data-current-lab-route="Watch It Think">
+    <div class="lab-context-compact">
+      <div class="lab-context-compact__crumbs" role="group" aria-label="Current Lab location">
+        <a href="/lab/">Lab</a>
+        <span class="lab-context-compact__separator" aria-hidden="true">/</span>
+        <span class="lab-context-compact__current" aria-current="page">Watch It Think</span>
+      </div>
+      <details class="lab-context-tools">
+        <summary>All Lab tools</summary>
+        <div class="lab-context-tools__menu" role="group" aria-label="All Lab tools">
+          <div class="lab-context-tools__group" data-lab-context-group="experience" role="group" aria-labelledby="lab-context-tools-group-0">
+            <span class="lab-context-tools__group-label" id="lab-context-tools-group-0">Experience</span>
+            <div class="lab-context-tools__links">
+              <a href="/lab/system-symphony/">System Symphony</a>
+              <a href="/lab/spectral-forge/">Spectral Forge</a>
+              <a href="/lab/watch-it-think/" aria-current="page">Atlas Motion</a>
+              <a href="/lab/signal/">Signal Garden</a>
+            </div>
+          </div>
+          <div class="lab-context-tools__group" data-lab-context-group="observe" role="group" aria-labelledby="lab-context-tools-group-1">
+            <span class="lab-context-tools__group-label" id="lab-context-tools-group-1">Observe</span>
+            <div class="lab-context-tools__links">
+              <a href="/lab/system-map/">System Map</a>
+              <a href="/lab/blackbox/">Blackbox</a>
+              <a href="/systems/observability/">Observability</a>
+              <a href="/systems/evidence/">Evidence</a>
+            </div>
+          </div>
+          <div class="lab-context-tools__group" data-lab-context-group="verify" role="group" aria-labelledby="lab-context-tools-group-2">
+            <span class="lab-context-tools__group-label" id="lab-context-tools-group-2">Verify</span>
+            <div class="lab-context-tools__links">
+              <a href="/lab/proof-chain/">Proof Chain</a>
+              <a href="/lab/conformance/">Estate Conformance</a>
+              <a href="/lab/xray/">X-Ray</a>
+              <a href="/systems/reliability/">Reliability</a>
+            </div>
+          </div>
+          <div class="lab-context-tools__group" data-lab-context-group="explore" role="group" aria-labelledby="lab-context-tools-group-3">
+            <span class="lab-context-tools__group-label" id="lab-context-tools-group-3">Explore</span>
+            <div class="lab-context-tools__links">
+              <a href="/lab/speculum/">Speculum</a>
+              <a href="/lab/almost/">Almost</a>
+              <a href="/lab/drift/">Drift</a>
+              <a href="/lab/bearing/">The Bearing</a>
+              <a href="/lab/anomaly/">Shape Detector</a>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </nav>
+  <main class="wit-page">
+    <header class="wit-hero" aria-labelledby="wit-title">
+      <p class="eyebrow">Experience / a small neural network</p>
+      <h1 id="wit-title">Watch it think</h1>
+      <p class="lede">A neural network I wrote from scratch in NumPy, with no machine-learning library, learning to read handwritten digits. First a 60 second film of one real training run. Then the finished network, in your browser, reading whatever you draw.</p>
+      <div class="page-actions"><a class="action primary" href="#film">Watch the film</a><a class="action" href="#draw">Draw a digit</a><a class="action" href="#how">How it was built</a></div>
+    </header>
+
+    <section id="film" class="content-section wit-section" aria-labelledby="film-title">
+      <div class="section-head"><div><p class="eyebrow">Part one / the film</p><h2 id="film-title">One training run, 60 seconds.</h2></div><p>Every number and picture in the film comes from a single recorded run. It has sound. Nothing plays until you press play.</p></div>
+      <figure class="wit-player">
+        <div class="wit-player__chrome"><span>ATLAS MODEL LAB / NNLEARNS</span><span>RECORDED RUN</span></div>
+        <video id="wit-video" controls playsinline preload="none" poster="/static/media/watch-it-think/v1/nn-learns-poster.jpg" aria-label="A neural network learning to read handwritten digits, with music" aria-describedby="wit-caption">
+          <source src="/static/media/watch-it-think/v1/nn-learns-720p.mp4" type="video/mp4">
+          <p>Your browser cannot play this MP4. The <a href="#film-transcript">written description below</a> covers the same run.</p>
+        </video>
+        <figcaption id="wit-caption">60 seconds · 1280 × 720 · H.264 and AAC · 5.5 MB, loaded only when you press play. Silent until you start it.</figcaption>
+      </figure>
+      <section id="film-transcript" class="wit-notes" aria-labelledby="film-transcript-title">
+        <h3 id="film-transcript-title">What the film shows, in words.</h3>
+        <ol>
+          <li><strong>Before learning.</strong> The network starts with random numbers. Its guesses on handwritten digits are close to a coin toss between ten answers, about 10 percent right.</li>
+          <li><strong>Learning.</strong> Over 17,200 small steps the error on each batch of 64 digits falls from 2.37 to about 0.03. Picked neurons in the first layer start as noise and turn into stroke-shaped detectors.</li>
+          <li><strong>The test.</strong> The network is then shown 10,000 digits it never saw. It gets 97.47 percent right and 253 wrong.</li>
+          <li><strong>The mistakes.</strong> Many of the 253 are digits a person would also squint at, such as a 6 that looks like a 1.</li>
+        </ol>
+        <p class="wit-small">Figures are from the recorded run behind the film. They are not live.</p>
+      </section>
+    </section>
+
+    <section id="draw" class="content-section wit-section" aria-labelledby="draw-title">
+      <div class="section-head"><div><p class="eyebrow">Part two / the network</p><h2 id="draw-title">Draw a digit. Watch it think.</h2></div><p>Draw a number from 0 to 9 on the pad. The network reads it on your device. Nothing you draw is sent anywhere.</p></div>
+      <div class="wit-demo" data-wit-demo data-weights="/static/media/watch-it-think/v1/mnist-mlp.f32" data-samples="/static/media/watch-it-think/v1/sample-digits.json">
+        <p class="wit-status" data-wit-status role="status" aria-live="polite">The network loads when you scroll here.</p>
+        <div class="wit-grid">
+          <div class="wit-left">
+            <div class="wit-padwrap">
+              <canvas class="wit-pad" role="img" data-wit-pad width="280" height="280" aria-label="Drawing pad. Draw one digit with a finger or mouse."></canvas>
+              <span class="wit-hint" data-wit-hint>draw a digit</span>
+            </div>
+            <div class="wit-buttons"><button type="button" class="action" data-wit-clear>Clear</button><button type="button" class="action" data-wit-replay>Replay</button></div>
+            <div class="wit-readout" aria-live="polite">
+              <div class="wit-big is-idle" data-wit-big>?</div>
+              <div class="wit-verdict-box"><p class="wit-verdict" data-wit-verdict>Waiting for a drawing.</p><p class="wit-second" data-wit-second></p></div>
+            </div>
+            <div class="wit-strip" data-wit-strip role="img" aria-label="Probability of each digit from 0 to 9"></div>
+            <p class="wit-samples-label" id="wit-samples-label">No pen? Try a real test digit:</p>
+            <div class="wit-samples" data-wit-samples role="group" aria-labelledby="wit-samples-label"></div>
+          </div>
+          <div class="wit-right">
+            <canvas class="wit-net" role="img" data-wit-net aria-label="Picture of the network: the drawing, two hidden layers, and the ten output digits. Amber lines are the strongest positive contributions, blue lines the strongest negative."></canvas>
+            <p class="wit-small">Amber lines push a neuron up, blue lines push it down, drawn for the strongest links only. Tap a square in the first hidden layer to see the pattern that neuron looks for.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="content-section wit-section" aria-labelledby="how-title">
+      <div class="section-head"><div><p class="eyebrow">Part three / how it was built</p><h2 id="how-title">Small, plain and honest.</h2></div><p>This is a learning project, not a competitive model.</p></div>
+      <div class="wit-facts">
+        <p>The network is three layers of plain arithmetic: 784 pixels in, 128 and 64 neurons in the middle, 10 out. That is 109,386 numbers to learn. It trained on the MNIST handwritten digits for 20 passes with ordinary gradient descent. One run, 28 seconds on a CPU, no tuning.</p>
+        <dl class="wit-meta">
+          <div><dt>Test score</dt><dd><code>97.47%</code> of 10,000 unseen digits (253 wrong)</dd></div>
+          <div><dt>Validation</dt><dd><code>97.10%</code> of 5,000 digits</dd></div>
+          <div><dt>Network</dt><dd><code>784-128-64-10</code>, ReLU, softmax</dd></div>
+          <div><dt>Training</dt><dd>learning rate 0.1, batch 64, 20 epochs, seed 2026</dd></div>
+        </dl>
+        <p>The browser runs a JavaScript copy of the same arithmetic. A test checks it against the Python network on 400 real test digits and the answers match.</p>
+      </div>
+      <aside class="wit-boundary" aria-labelledby="wit-limits-title">
+        <h3 id="wit-limits-title">What this does not show.</h3>
+        <ul>
+          <li>It only knows ten shapes. Draw a doodle and it will still pick a digit, often with confidence. That is real behaviour, not a bug in the page.</li>
+          <li>It learned from MNIST, which was written by US census staff and students. Handwriting that looks different from that can fool it. 97.47 percent is a score on that test set, not a promise for your handwriting.</li>
+          <li>Your drawing is cropped, scaled and centred the way MNIST digits are, so the network sees something familiar.</li>
+          <li>The film is a recorded run, not a live feed. This page makes no claim about any live Atlas system.</li>
+        </ul>
+        <p>Source: <a href="https://github.com/AtlasReaper311/atlas-model-lab">atlas-model-lab</a> (NumPy only). The weights are 437 KB, served from this site and checked by SHA-256 before use. MNIST itself is not shipped here. MNIST: LeCun and Cortes, CC BY-SA 3.0. Exact hashes and sources are in <a href="/static/media/watch-it-think/v1/provenance.json">provenance.json</a>.</p>
+      </aside>
+      <p class="wit-small">Related: <a href="/lab/atlas-motion/">Atlas Motion</a> holds the released silent compositions, and a separate EstateBoot cut with sound.</p>
+    </section>
+  </main>
+  <noscript><p class="wit-noscript">The drawing pad needs JavaScript. The film, the transcript and the notes on how this was built work without it.</p></noscript>
+  <script type="module" src="/lab/watch-it-think/demo.js?v=20261225-watch-it-think"></script>
+  <script type="module" src="/lab/shared/shell.js?v=20261225-watch-it-think"></script>
+  <nav class="mobile-nav atlas-mobile-nav atlas-bottom-nav" aria-label="Mobile navigation">
+    <div class="mobile-nav-inner atlas-mobile-nav__inner">
+      <a class="mobile-nav-item atlas-mobile-nav__item" href="/work/"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg><span>Work</span></a>
+      <a class="mobile-nav-item atlas-mobile-nav__item" href="/writing/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"></path><line x1="8" y1="9" x2="16" y2="9"></line><line x1="8" y1="13" x2="16" y2="13"></line></svg><span>Writing</span></a>
+      <a class="mobile-nav-item atlas-mobile-nav__item active" href="/lab/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V9"></path><path d="M14 3h7v7"></path></svg><span>Lab</span></a>
+      <a class="mobile-nav-item atlas-mobile-nav__item" href="/systems/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg><span>Systems</span></a>
+      <a class="mobile-nav-item atlas-mobile-nav__item" href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M20 21a8 8 0 10-16 0"></path></svg><span>About</span></a>
+    </div>
+  </nav>
+</body>
+</html>

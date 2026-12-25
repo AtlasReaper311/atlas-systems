@@ -175,6 +175,17 @@
       "tagline": "Deterministic motion for systems, evidence, and change impact."
     },
     {
+      "file": "watch-it-think",
+      "html": "lab/watch-it-think/index.html",
+      "route": "/lab/watch-it-think/",
+      "kicker": "Experience / A small neural network",
+      "title": [
+        "Watch it think.",
+        "A network reading [digits.]"
+      ],
+      "tagline": "Draw a digit. See a small neural network read it."
+    },
+    {
       "file": "proof-chain",
       "html": "lab/proof-chain/index.html",
       "route": "/lab/proof-chain/",

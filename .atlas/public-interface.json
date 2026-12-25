@@ -448,6 +448,53 @@
       ]
     },
     {
+      "url": "https://atlas-systems.uk/lab/watch-it-think/",
+      "source": "lab/watch-it-think/index.html",
+      "kind": "lab-tool",
+      "indexing": "index",
+      "global_header": true,
+      "search": true,
+      "status_indicator": "aggregate-link",
+      "contextual_navigation": true,
+      "icons": [
+        "favicon.ico",
+        "favicon-16x16.png",
+        "favicon-32x32.png",
+        "apple-touch-icon.png",
+        "android-chrome-192x192.png",
+        "android-chrome-512x512.png",
+        "site.webmanifest"
+      ],
+      "metadata": [
+        "title",
+        "description",
+        "canonical",
+        "theme-color",
+        "icons",
+        "og:type",
+        "og:title",
+        "og:description",
+        "og:url",
+        "og:site_name",
+        "og:image",
+        "og:image:width",
+        "og:image:height",
+        "og:image:alt",
+        "twitter:card",
+        "twitter:title",
+        "twitter:description",
+        "twitter:image"
+      ],
+      "footer": "Recorded neural-network run, browser demo and Atlas estate escape",
+      "link_policy": "atlas-owned-same-tab-external-safe-new-tab",
+      "generated_owner": null,
+      "notes": [
+        "Watch It Think presents one recorded training run of the NumPy network in atlas-model-lab (Stage 4) and a browser demo that runs the finished network on the visitor's own drawing.",
+        "The film, weights and sample digits are vendored locally under static/media/watch-it-think/v1/ with provenance.json. MNIST itself is not shipped. The page makes no claim about live Atlas systems.",
+        "The 97.47 percent score is a measurement on the 10,000-digit MNIST test set from that single run, not a guarantee for other handwriting."
+      ]
+    },
+    {
       "url": "https://atlas-systems.uk/lab/failure-trace/",
       "source": "lab/failure-trace/index.html",
       "kind": "lab-tool",
