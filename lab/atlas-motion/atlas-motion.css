@@ -597,3 +597,26 @@ body[data-lab-route="atlas-motion"] .atlas-motion-page :where(code) {
     animation-iteration-count: 1 !important;
   }
 }
+
+.atlas-motion-sound {
+  margin-top: 44px;
+  padding-top: 32px;
+  border-top: 1px solid var(--motion-line);
+}
+
+.atlas-motion-sound .section-head {
+  margin-bottom: 22px;
+}
+
+.atlas-motion-sound .eyebrow {
+  color: var(--accent);
+}
+
+.atlas-motion-sound h3 {
+  margin-bottom: 0;
+  font: 400 clamp(1.6rem, 3.2vw, 2.4rem)/1.1 var(--serif);
+}
+
+.atlas-motion-sound a {
+  color: var(--accent);
+}
