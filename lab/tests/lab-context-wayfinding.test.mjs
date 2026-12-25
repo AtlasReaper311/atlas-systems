@@ -26,6 +26,7 @@ test("Lab context inventory uses current canonical destinations", () => {
     "/lab/system-symphony/",
     "/lab/spectral-forge/",
     "/lab/atlas-motion/",
+    "/lab/watch-it-think/",
     "/lab/signal/",
     "/lab/system-map/",
     "/lab/blackbox/",

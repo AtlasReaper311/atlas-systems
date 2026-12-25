@@ -181,7 +181,7 @@ test("Atlas Motion presents a parent identity with three released compositions",
   assert.match(page, /data-composition="evidencechain"/);
   assert.match(page, /data-composition="twinimpact"/);
   assert.equal((page.match(/data-motion-composition="[^"]+"/g) ?? []).length, 3);
-  assert.equal((page.match(/<video\b/g) ?? []).length, 3);
+  assert.equal((page.match(/<video\b/g) ?? []).length, 4);
   assert.equal((page.match(/controls playsinline preload="metadata"/g) ?? []).length, 3);
   assert.doesNotMatch(page, /<video[^>]+autoplay/i);
   assert.doesNotMatch(page, /two released compositions/i);
@@ -335,4 +335,20 @@ test("Atlas Motion provenance records non-live release ownership boundaries", ()
   ]) {
     assert.equal(twinProvenance.boundaries[boundary], false, `${boundary} boundary`);
   }
+});
+
+test("the sound cut of EstateBoot is a separate, unreleased, user-started entry", () => {
+  const page = fs.readFileSync(pagePath, "utf8");
+  const root = "static/media/atlas-motion/estate-boot-sound/v1";
+  const provenance = JSON.parse(fs.readFileSync(`${root}/provenance.json`, "utf8"));
+  assert.match(provenance.status, /unreleased candidate/);
+  assert.equal(provenance.composition.audio, true);
+  assertAsset(`${root}/estate-boot-sound.mp4`, provenance.assets.video.bytes, provenance.assets.video.sha256);
+  assert.match(page, /id="estateboot-sound-video"[^>]*controls playsinline preload="none"/);
+  assert.match(page, new RegExp(`src="/${root}/estate-boot-sound\\.mp4"`));
+  assert.match(page, /UNRELEASED CANDIDATE/);
+  assert.match(page, /not part of the released v0\.1\.0/);
+  assert.doesNotMatch(page, /<video[^>]+(?:autoplay|muted|loop)/i);
+  // The released silent composition is untouched.
+  assert.match(page, /static\/media\/atlas-motion\/v0\.1\.0\/estate-boot\.mp4/);
 });

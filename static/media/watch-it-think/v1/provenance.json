@@ -1,0 +1,68 @@
+{
+  "schema_version": "atlas-systems/watch-it-think-assets/v1",
+  "status": "unreleased source: neither source pull request is merged at the time of writing",
+  "network": {
+    "name": "atlas-model-lab Stage 4 digit classifier",
+    "source_repository": "AtlasReaper311/atlas-model-lab",
+    "source_pull_requests": ["AtlasReaper311/atlas-model-lab#16", "AtlasReaper311/atlas-model-lab#17"],
+    "source_commit": "10ea5b149fb555d9728b14713904ca84b2020829",
+    "layers": [784, 128, 64, 10],
+    "parameters": 109386,
+    "weights": {
+      "path": "static/media/watch-it-think/v1/mnist-mlp.f32",
+      "bytes": 437544,
+      "sha256": "e903c0f578b35c8f8da74d56fea5ff20ffbe103b051f8d04b9f37fbbaf4e3a78",
+      "format": "little-endian float32, order w0, b0, w1, b1, w2, b2, weights row-major (inputs x outputs)",
+      "derived_from": "models/mnist-mlp.npz, sha256 ca7f0d1c3e3d014d0238e0fcd90a583c00b0f247d9b20c016d768e108b79e8e1"
+    },
+    "dataset": {
+      "name": "MNIST",
+      "licence": "CC BY-SA 3.0, Yann LeCun and Corinna Cortes",
+      "sha256": "731c5ac602752760c8e48fbffcf8c3b850d9dc2a2aedcf2cc48468fc17b673d1",
+      "note": "The dataset is not part of this site. Only the learned weights are."
+    },
+    "training": {
+      "optimiser": "mini-batch gradient descent, no momentum",
+      "learning_rate": 0.1,
+      "batch_size": 64,
+      "epochs": 20,
+      "steps": 17200,
+      "seed": 2026,
+      "single_run": true,
+      "hyperparameter_search": false
+    },
+    "evaluation": {
+      "test_accuracy": 0.9747,
+      "test_images": 10000,
+      "test_errors": 253,
+      "validation_accuracy": 0.971,
+      "validation_images": 5000,
+      "note": "The test set was read once, after training, from the saved artifact."
+    },
+    "browser_check": "web/test/engine.test.cjs in atlas-model-lab compares the JavaScript logits with the Python logits on 400 real test digits (tolerance 0.001)."
+  },
+  "film": {
+    "name": "NNLearns",
+    "source_repository": "AtlasReaper311/atlas-motion",
+    "source_pull_request": "AtlasReaper311/atlas-motion#39",
+    "source_commit": "cbf7c8981441bddfab0563eee9421cd5618036c5",
+    "kind": "separate Remotion entry, not in the governed composition registry, not a Motion release",
+    "duration_seconds": 60,
+    "audio": "original track generated from code, no samples, A natural minor",
+    "data": "every number and guess comes from the recorded training run above",
+    "assets": {
+      "video": {
+        "path": "static/media/watch-it-think/v1/nn-learns-720p.mp4",
+        "bytes": 5512116,
+        "sha256": "295a50008e691ca760f4b157f0259ddbd16913ccaa3bf22ce25f0a907216c9ba",
+        "encoding": "1280 x 720, H.264 crf 29, AAC 112 kbps, re-encoded from the 1920 x 1080 share render for phones"
+      },
+      "poster": {
+        "path": "static/media/watch-it-think/v1/nn-learns-poster.jpg",
+        "bytes": 148885,
+        "sha256": "c8432ad69ddf2ef4cae4a992af79d79ea7077b8cd58ffee3ee98fa055457294b",
+        "frame": "31 s"
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "atlas-systems/atlas-motion-candidate-asset/v1",
+  "status": "unreleased candidate: not part of Atlas Motion v0.1.0 and not a GitHub Release",
+  "source_repository": "AtlasReaper311/atlas-motion",
+  "source_pull_request": "AtlasReaper311/atlas-motion#40",
+  "source_commit": "cde9f30fe3799327f84722612e3ebf502f5d7eb6",
+  "entry": "src/estate-boot-sound",
+  "relationship_to_release": "The released silent EstateBoot (v0.1.0), its registry entry and render contract are unchanged. This is a separate entry with sound.",
+  "composition": {
+    "id": "EstateBoot (with sound)",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "duration_seconds": 15,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "audio": true,
+    "audio_origin": "original track generated from code, no samples, timed to the on-screen events"
+  },
+  "assets": {
+    "video": {
+      "path": "static/media/atlas-motion/estate-boot-sound/v1/estate-boot-sound.mp4",
+      "bytes": 1876603,
+      "sha256": "4d5ad2b45205f453a0386a8dc9e9c87fc50ad92981dca49e70963a02fbfb330a",
+      "note": "Container re-muxed with faststart, streams copied unchanged from the share render."
+    }
+  }
+}

@@ -85,6 +85,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://atlas-systems.uk/lab/watch-it-think/</loc>
+    <lastmod>2026-12-15T23:44:42Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://atlas-systems.uk/lab/blackbox/</loc>
     <lastmod>2026-12-15T23:44:42Z</lastmod>
     <changefreq>monthly</changefreq>
