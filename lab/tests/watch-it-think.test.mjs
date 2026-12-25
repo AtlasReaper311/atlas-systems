@@ -23,8 +23,9 @@ test("vendored film, poster and weights match their recorded hashes", () => {
   assert.match(fs.readFileSync("lab/watch-it-think/demo.js", "utf8"), new RegExp(weights.sha256));
 });
 
-test("provenance says the sources are not merged and keeps the honest numbers", () => {
-  assert.match(provenance.status, /neither source pull request is merged/);
+test("provenance names the merged sources, says it is not a release, and keeps the honest numbers", () => {
+  assert.match(provenance.status, /sources merged on 25 December 2026/);
+  assert.match(provenance.status, /not a Motion release or a tagged release/);
   assert.equal(provenance.network.parameters, 109386);
   assert.deepEqual(provenance.network.layers, [784, 128, 64, 10]);
   const page = fs.readFileSync(pagePath, "utf8");
