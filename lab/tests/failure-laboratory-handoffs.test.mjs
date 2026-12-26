@@ -13,16 +13,17 @@ const participatingRoutes = [
   ["Evidence Console", "../../systems/evidence/index.html"],
 ];
 
-const legacyHandoffPattern = /<a\b(?=[^>]*data-failure-laboratory-handoff)(?=[^>]*href="\/lab\/failure-laboratory\/"\s*>)[^>]*>[\s\S]*?<\/a>/g;
+const handoffPattern = /<a\b(?=[^>]*data-failure-laboratory-handoff)(?=[^>]*href="\/lab\/failure-trace\/"\s*>)[^>]*>[\s\S]*?<\/a>/g;
 const convergence = readFileSync(new URL("../../static/js/surface-convergence.js", import.meta.url), "utf8");
 const redirects = readFileSync(new URL("../../_redirects", import.meta.url), "utf8");
 
-test("approved participating routes retain one migration-safe Failure Trace handoff", () => {
+test("approved participating routes retain one direct Failure Trace handoff", () => {
   for (const [label, relativePath] of participatingRoutes) {
     const html = readFileSync(new URL(relativePath, import.meta.url), "utf8");
-    const handoffs = html.match(legacyHandoffPattern) ?? [];
-    assert.equal(handoffs.length, 1, `${label} should expose exactly one compatibility handoff`);
-    assert.match(handoffs[0], /Failure Laboratory context/i);
+    const handoffs = html.match(handoffPattern) ?? [];
+    assert.equal(handoffs.length, 1, `${label} should expose exactly one handoff`);
+    assert.match(handoffs[0], /Failure Trace context/i);
+    assert.doesNotMatch(html, /Failure Laboratory/, `${label} must use the current name`);
     assert.doesNotMatch(handoffs[0], /[?#]/, `${label} handoff must not add scenario state`);
   }
 
@@ -34,7 +35,7 @@ test("approved participating routes retain one migration-safe Failure Trace hand
   assert.match(redirects, /\/lab\/failure-laboratory\/\s+\/lab\/failure-trace\/\s+301/);
 });
 
-test("no-JS compatibility handoffs terminate at the permanent canonical redirect", () => {
+test("old Failure Laboratory links terminate at the permanent canonical redirect", () => {
   assert.match(redirects, /\/lab\/failure-laboratory\s+\/lab\/failure-trace\/\s+301/);
   assert.match(redirects, /\/lab\/failure-laboratory\/\s+\/lab\/failure-trace\/\s+301/);
   assert.match(redirects, /\/lab\/failure-laboratory\/\*\s+\/lab\/failure-trace\/:splat\s+301/);

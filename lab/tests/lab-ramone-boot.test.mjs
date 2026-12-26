@@ -8,7 +8,7 @@ const labCard = fs.readFileSync("ai/ramone-card.js", "utf8");
 
 test("Ramone boot room fits the six cold-start lines above the greeting", () => {
   assert.match(aiCss, /\.ai-ramone-section \.ramone-boot \{ max-height:9\.75rem; overflow:hidden; \}/);
-  assert.match(labHtml, /ramone-card\.js\?v=20261215-answer-pin/);
+  assert.match(labHtml, /ramone-card\.js\?v=20261226-copy-fixes/);
 });
 
 test("a streaming Ramone answer stays at the top while sources remain below", () => {

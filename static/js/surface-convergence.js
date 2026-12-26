@@ -148,10 +148,6 @@ function normalizeLabDirectory(documentNode, hero) {
   const directory = main?.querySelector('section[aria-labelledby="directory-title"]');
   if (!main || !directory) return;
 
-  const lede = hero?.querySelector(".lede");
-  if (lede) {
-    lede.textContent = "The Lab is the technical workspace of Atlas Systems. Seventeen public destinations are grouped by what you do with them. Ramone remains the flagship.";
-  }
   const browse = hero?.querySelector('a[href="#featured-title"]');
   if (browse) browse.href = "#directory-title";
 

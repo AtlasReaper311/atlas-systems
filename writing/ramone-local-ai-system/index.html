@@ -218,6 +218,10 @@
 
         <section id="overview">
           <h2>Overview</h2>
+          <div class="callout">
+            <div class="callout-label">Status Note: 26 December 2026</div>
+            <p>This article records the first Ramone build, as it stood in May 2026. In August 2026 the conversation model moved from Ollama to Qwen3.5-9B on llama.cpp, and voice, memory, and checked actions were added. <a href="/writing/ramone-voice-assistant/">W-09</a> and <a href="/writing/ramone-voice-verified-actions/">W-10</a> cover that later work. The problems and decisions below are accurate to the period described.</p>
+          </div>
           <p>Most people using AI are routing their data through external servers they do not control. Every query leaves their machine; every document uploaded to a cloud assistant becomes part of someone else's infrastructure. For use cases involving personal writing, academic notes, or anything sensitive, that is a meaningful problem.</p>
           <p>Ramone is the answer to that problem. A fully self-hosted AI infrastructure built on consumer hardware, serving five large language models locally with no cloud dependency. Conversations, documents, and RAG knowledge bases stay on the machine. The system runs on a dedicated NVMe drive, making it hardware-portable and rebuildable in under 30 minutes.</p>
           <p>This case study documents the full engineering process, including the structural bottlenecks encountered during development and the reasoning behind every resolution. The problems were as instructive as the solutions.</p>

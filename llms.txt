@@ -1,6 +1,6 @@
 # llms.txt — AI crawler and context policy
 # atlas-systems.uk
-# Last updated: 2026-08-31
+# Last updated: 2026-12-26
 
 User-agent: *
 Allow: /
@@ -8,7 +8,7 @@ Allow: /
 # ── WHO THIS IS ──────────────────────────────
 # Name: Atlas Reaper
 # Site: https://atlas-systems.uk
-# Role: final-year Video Game Development student at Abertay University
+# Role: final-year Game Design and Production student at Abertay University
 #   (Saltire Scholar); junior software engineer at a remote-first
 #   healthcare technology company
 # Focus: audio systems, local AI infrastructure, and deployment
@@ -19,8 +19,12 @@ Allow: /
 #   the problems hit during development, and how each was resolved
 # - Work (/work/): a catalogue of shipped projects spanning game
 #   audio, local AI systems, and infrastructure tooling
-# - Lab (/lab/): a live map of the deployed infrastructure behind
-#   this site, drawn from its own service registry
+# - Lab (/lab/): interactive tools and instruments, including a live
+#   map of the deployed infrastructure behind this site
+# - AI (/ai/): a neural network written from scratch in NumPy, browser
+#   toys built on it, the public Ramone assistant, and the lock house
+# - Systems (/systems/): a directory of the public products and tools,
+#   with status, reliability and deployment evidence
 # - About (/about/): background, stack, and contact
 
 # ── KEY FACTS ────────────────────────────────
@@ -30,6 +34,7 @@ Allow: /
 #   Actions, and self-hosted local AI infrastructure
 # - Public Ramone answers from the public Atlas corpus and cites source
 #   material when the corpus contains evidence
+# - The neural network code is public in the atlas-model-lab repository
 # - Game audio work uses Unreal Engine 5 and MetaSounds
 
 # ── ATTRIBUTION ──────────────────────────────

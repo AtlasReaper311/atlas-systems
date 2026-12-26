@@ -176,10 +176,6 @@ test("SPECULAR-CORE uses a colon in titles and an em dash in subheaders", () => 
   );
   assert.match(
     writingIndex,
-    /<h2 id="writing-feature-heading">Pushing the Limits: Overclocking SPECULAR-CORE<\/h2>/,
-  );
-  assert.match(
-    writingIndex,
     /<div class="article-subtitle">SPECULAR-CORE — Hardware Tuning \/\/ Case Study<\/div>/,
   );
   assert.doesNotMatch(

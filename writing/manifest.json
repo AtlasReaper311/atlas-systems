@@ -67,14 +67,14 @@
   },
   {
     "slug": "slampunk-dynamic-mix-engine",
-    "title": "Engineering a 15-Stem Dynamic Audio Engine for Competitive Game",
+    "title": "Engineering a 15-Stem Dynamic Audio Engine for Competitive Play",
     "date": "2026-04-30",
     "w_number": "W-02"
   },
   {
     "slug": "sonin-generative-system",
     "title": "Building an Autonomous Generative Audio-Visual System",
-    "date": "2026-03-28",
+    "date": "2026-03-31",
     "w_number": "W-01"
   }
 ]
