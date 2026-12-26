@@ -23,6 +23,11 @@ test("the lab composer keeps one tab session and drops it when the page closes",
   assert.match(labCard, /window\.sessionStorage\.removeItem\("ramone:session_id"\)/);
   assert.doesNotMatch(labCard, /localStorage\.getItem\(KEY\)/);
   assert.doesNotMatch(labCard, /localStorage\.setItem\(KEY/);
+  // The public voice must call its own edge. Match the exact constant declaration
+  // rather than searching for a hostname inside a URL string, which CodeQL flags
+  // as an incomplete URL substring check.
+  assert.match(labCard, /^\s*const RAMONE_BASE = "https:\/\/ramone\.atlas-systems\.uk";$/m);
+  assert.match(labCard, /fetch\(`\$\{RAMONE_BASE\}\/ask`/);
   assert.match(labCard, /The public corpus is not answering right now/);
   assert.match(labCard, /history: shortThread\(\)/);
   assert.match(labCard, /role: "user"/);
