@@ -789,7 +789,7 @@
   $("how").textContent = D.how;
   songs.forEach((s) => { s.key = s.id; });
   const gen = $("gen"); gen.max = String(D.gens.length - 1);
-  $("ticks").innerHTML = D.gens.filter((g, i) => [0, 3, 6, 9, 12, D.gens.length - 1].includes(i)).map((g) => "<span>" + g + "</span>").join("");
+  $("ticks").replaceChildren(...D.gens.filter((g, i) => [0, 3, 6, 9, 12, D.gens.length - 1].includes(i)).map((g) => { const sp = document.createElement("span"); sp.textContent = String(g); return sp; }));
   function buildSongButtons() {
     $("trackrow").innerHTML = "";
     songs.forEach((tr, i) => {
@@ -1210,10 +1210,22 @@
   // ---- table of honest numbers --------------------------------------------
   function table() {
     const rows = D.summary.rows, cols = ["Timing score", "Kicks stomped", "Off by (ms)", "Extra stomps per bar", "Stayed up"];
-    let h = "<tr><th></th>" + cols.map((c) => "<th>" + c + "</th>").join("") + "</tr>";
-    for (const r of rows) h += "<tr><td>" + r.label + "</td><td" + (r.good ? " class=good" : "") + ">" + r.score + "</td><td>" + r.hit + "</td><td>" + r.err + "</td><td>" + r.stray + "</td><td>" + r.alive + "</td></tr>";
-    $("table").innerHTML = h;
-    $("honest").innerHTML = D.summary.text;
+    const tb = $("table");
+    const addRow = (cells, goodAt) => {
+      const tr = document.createElement("tr");
+      cells.forEach((c, k) => { const cell = document.createElement(goodAt === -1 ? "th" : "td"); cell.textContent = c; if (k === goodAt) cell.className = "good"; tr.append(cell); });
+      tb.append(tr);
+    };
+    tb.replaceChildren();
+    addRow([""].concat(cols), -1);
+    for (const r of rows) addRow([r.label, r.score, r.hit, r.err, r.stray, r.alive], r.good ? 1 : -2);
+    // The summary text only carries <b> emphasis; build it as nodes rather than parsing markup.
+    const honest = $("honest");
+    honest.replaceChildren();
+    D.summary.text.split(/(<b>.*?<\/b>)/g).forEach((part) => {
+      const m = /^<b>(.*)<\/b>$/.exec(part);
+      if (m) { const b = document.createElement("b"); b.textContent = m[1]; honest.append(b); } else if (part) honest.append(document.createTextNode(part));
+    });
   }
 
   // ---- main loop -----------------------------------------------------------
