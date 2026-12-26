@@ -89,12 +89,13 @@ jobs:
   deploy:
     name: Publish to Cloudflare Pages
     needs: [verify-pages-output]
-    uses: AtlasReaper311/atlas-infra/.github/workflows/validate-static.yml@ba99bab755d5601204ead565a6b308d60a5c53ad # atlas-infra Pages artifact boundary with pinned Wrangler
+    uses: AtlasReaper311/atlas-infra/.github/workflows/validate-static.yml@f3648851dca573ee735a685025cfc4d96ef138ff # atlas-infra publish gate and Pages artifact boundary
     with:
       project_name: atlas-systems
       site_label: atlas-systems.uk
       inject_build_meta: true
       publish_exclude_file: .pagesignore
+      caller_event: ${{ github.event_name }}
     secrets: inherit
 
   verify-production:
