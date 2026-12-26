@@ -14,6 +14,7 @@ on:
       - "about/**"
       - "systems/**"
       - "lab/**"
+      - "ai/**"
       - "css/**"
       - "static/css/**"
       - "static/js/**"
@@ -81,7 +82,7 @@ jobs:
       - name: Validate site and interface contracts
         run: |
           set -euo pipefail
-          npx --yes html-validate@9.7.1 "**/*.html"
+          npx --yes html-validate@9.7.1 "**/*.html" "**/*.htm"
           node --check scripts/capture_interface_evidence.mjs
           node --check scripts/capture_sonin_evidence.mjs
           node --check scripts/capture_batch_h_evidence.mjs

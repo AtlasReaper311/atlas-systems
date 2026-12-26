@@ -39,7 +39,7 @@ jobs:
           node-version: "22"
 
       - name: Validate HTML
-        run: npx --yes html-validate@9.7.1 "**/*.html"
+        run: npx --yes html-validate@9.7.1 "**/*.html" "**/*.htm"
 
       - name: Run public interface tests
         run: node --test js/tests/public-interface-contract.test.mjs
