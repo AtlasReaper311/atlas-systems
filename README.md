@@ -83,7 +83,7 @@ Quick verification after changes:
    hits render with the Ramone bridge action.
 2. Press Ctrl+K or Cmd+K, type `tunnel`, arrow through results, press
    Enter, then Esc and confirm focus returns to the trigger.
-3. Click "ask ramone about this" and confirm `/lab/#ramone-card`
+3. Click "ask ramone about this" and confirm `/ai/#ramone-card`
    pre-fills the composer without submitting.
 
 ## Evidence Console

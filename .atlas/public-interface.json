@@ -448,14 +448,13 @@
       ]
     },
     {
-      "url": "https://atlas-systems.uk/lab/watch-it-think/",
-      "source": "lab/watch-it-think/index.html",
-      "kind": "lab-tool",
+      "url": "https://atlas-systems.uk/ai/",
+      "source": "ai/index.html",
+      "kind": "standard",
       "indexing": "index",
       "global_header": true,
       "search": true,
       "status_indicator": "aggregate-link",
-      "contextual_navigation": true,
       "icons": [
         "favicon.ico",
         "favicon-16x16.png",
@@ -485,7 +484,53 @@
         "twitter:description",
         "twitter:image"
       ],
-      "footer": "Recorded neural-network run, browser demo and Atlas estate escape",
+      "footer": "AI directory: browser toys built on one NumPy network, plus Ramone and the lock house",
+      "link_policy": "atlas-owned-same-tab-external-safe-new-tab",
+      "generated_owner": null,
+      "notes": [
+        "The AI section lists seven destinations: Watch it think, Teach it to hear, the dancing creature, the sound machine, hunters and hiders, Tiny GPT and the lock house.",
+        "Every toy page frames a self-contained app from the same origin and states what the toy gets wrong. The lock house runs on labelled example data only.",
+        "Ramone and the Ramone case study are linked from here. This page makes no claim about live Atlas systems."
+      ]
+    },
+    {
+      "url": "https://atlas-systems.uk/ai/watch-it-think/",
+      "source": "ai/watch-it-think/index.html",
+      "kind": "standard",
+      "indexing": "index",
+      "global_header": true,
+      "search": true,
+      "status_indicator": "aggregate-link",
+      "icons": [
+        "favicon.ico",
+        "favicon-16x16.png",
+        "favicon-32x32.png",
+        "apple-touch-icon.png",
+        "android-chrome-192x192.png",
+        "android-chrome-512x512.png",
+        "site.webmanifest"
+      ],
+      "metadata": [
+        "title",
+        "description",
+        "canonical",
+        "theme-color",
+        "icons",
+        "og:type",
+        "og:title",
+        "og:description",
+        "og:url",
+        "og:site_name",
+        "og:image",
+        "og:image:width",
+        "og:image:height",
+        "og:image:alt",
+        "twitter:card",
+        "twitter:title",
+        "twitter:description",
+        "twitter:image"
+      ],
+      "footer": "Recorded neural-network run, browser demo and links back to the AI section",
       "link_policy": "atlas-owned-same-tab-external-safe-new-tab",
       "generated_owner": null,
       "notes": [

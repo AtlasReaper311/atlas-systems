@@ -21,3 +21,8 @@
 # reliability.css and evidence/*.json in the same directory.
 /lab/reliability  /systems/reliability/ 301
 /lab/reliability/ /systems/reliability/ 301
+
+# Watch It Think moved from Lab to the AI section.
+/lab/watch-it-think    /ai/watch-it-think/ 301
+/lab/watch-it-think/   /ai/watch-it-think/ 301
+/lab/watch-it-think/*  /ai/watch-it-think/:splat 301

@@ -175,10 +175,87 @@
       "tagline": "Deterministic motion for systems, evidence, and change impact."
     },
     {
+      "file": "ai",
+      "html": "ai/index.html",
+      "route": "/ai/",
+      "kicker": "AI / Directory",
+      "title": [
+        "The AI side",
+        "of [things.]"
+      ],
+      "tagline": "A network from scratch, the toys I built with it, and the AI I live with."
+    },
+    {
+      "file": "ai-hearing",
+      "html": "ai/hearing/index.html",
+      "route": "/ai/hearing/",
+      "kicker": "AI / Hearing",
+      "title": [
+        "Teach it",
+        "to [hear.]"
+      ],
+      "tagline": "A small network that listens for kicks, snares and hats."
+    },
+    {
+      "file": "ai-dancer",
+      "html": "ai/dancer/index.html",
+      "route": "/ai/dancer/",
+      "kicker": "AI / Evolution",
+      "title": [
+        "Teach a creature",
+        "to [dance.]"
+      ],
+      "tagline": "It is only scored for landing on the beat."
+    },
+    {
+      "file": "ai-sound-machine",
+      "html": "ai/sound-machine/index.html",
+      "route": "/ai/sound-machine/",
+      "kicker": "AI / Generative audio",
+      "title": [
+        "A network that",
+        "invents [drums.]"
+      ],
+      "tagline": "Slide the controls, keep what you like, try it in a beat."
+    },
+    {
+      "file": "ai-hunters-and-hiders",
+      "html": "ai/hunters-and-hiders/index.html",
+      "route": "/ai/hunters-and-hiders/",
+      "kicker": "AI / Evolution",
+      "title": [
+        "Hunters",
+        "and [hiders.]"
+      ],
+      "tagline": "Two teams of tiny networks learned hide and seek."
+    },
+    {
+      "file": "ai-tiny-gpt",
+      "html": "ai/tiny-gpt/index.html",
+      "route": "/ai/tiny-gpt/",
+      "kicker": "AI / Language model",
+      "title": [
+        "Tiny [GPT.]",
+        "Honest about it."
+      ],
+      "tagline": "It writes nonsense one letter at a time."
+    },
+    {
+      "file": "ai-lock-house",
+      "html": "ai/lock-house/index.html",
+      "route": "/ai/lock-house/",
+      "kicker": "AI / Illustration",
+      "title": [
+        "The lock",
+        "[house.]"
+      ],
+      "tagline": "My pipeline as a house by the water. Example data."
+    },
+    {
       "file": "watch-it-think",
-      "html": "lab/watch-it-think/index.html",
-      "route": "/lab/watch-it-think/",
-      "kicker": "Experience / A small neural network",
+      "html": "ai/watch-it-think/index.html",
+      "route": "/ai/watch-it-think/",
+      "kicker": "AI / A small neural network",
       "title": [
         "Watch it think.",
         "A network reading [digits.]"

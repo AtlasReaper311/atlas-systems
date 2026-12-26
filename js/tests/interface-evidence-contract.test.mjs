@@ -168,7 +168,7 @@ test("copy, docs, and non-presentation lab session changes do not require the pr
     changedFiles: [
       "index.html",
       "systems/index.html",
-      "lab/lab-card.js",
+      "ai/ramone-card.js",
       "js/tests/public-ramone-voice.test.mjs",
       "data/performance-baseline.json",
       "docs/EVIDENCE-CONSOLE.md",
@@ -177,7 +177,7 @@ test("copy, docs, and non-presentation lab session changes do not require the pr
     fileStates: {
       "index.html": { before: homeBefore, after: homeAfter },
       "systems/index.html": { before: systemsBefore, after: systemsAfter },
-      "lab/lab-card.js": { before: labBefore, after: labAfter },
+      "ai/ramone-card.js": { before: labBefore, after: labAfter },
     },
   });
   assert.equal(result.visual_change, true);
@@ -220,10 +220,10 @@ test("structural UI still requires the preview label and copy detection stays st
   assert.equal(css.approval_required, true);
 
   const presentationJs = classifyChangedFiles({
-    changedFiles: ["lab/lab-card.js"],
+    changedFiles: ["ai/ramone-card.js"],
     routes,
     fileStates: {
-      "lab/lab-card.js": {
+      "ai/ramone-card.js": {
         before: 'card.className = "feature-card";',
         after: 'card.className = "feature-card is-wide";',
       },

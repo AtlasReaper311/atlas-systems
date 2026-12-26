@@ -16,7 +16,6 @@ const LAB_ROUTE_GROUPS = Object.freeze([
       Object.freeze({ label: "System Symphony", href: "/lab/system-symphony/" }),
       Object.freeze({ label: "Spectral Forge", href: "/lab/spectral-forge/" }),
       Object.freeze({ label: "Atlas Motion", href: "/lab/atlas-motion/" }),
-      Object.freeze({ label: "Watch It Think", href: "/lab/watch-it-think/" }),
       Object.freeze({ label: "Signal Garden", href: "/lab/signal/" }),
     ]),
   }),
@@ -56,6 +55,7 @@ const GLOBAL_ROUTES = Object.freeze([
   Object.freeze({ label: "Work", href: "/work/" }),
   Object.freeze({ label: "Writing", href: "/writing/" }),
   Object.freeze({ label: "Lab", href: "/lab/" }),
+  Object.freeze({ label: "AI", href: "/ai/" }),
   Object.freeze({ label: "Systems", href: "/systems/" }),
   Object.freeze({ label: "About", href: "/about/" }),
 ]);

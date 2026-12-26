@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-atlas-interface>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A small neural network invents its own kicks, snares and hats. Slide the controls, keep the ones you like and try them in a beat.">
+  <meta name="theme-color" content="#0a0a0f">
+  <title>Sound machine // Atlas Systems</title>
+  <link rel="canonical" href="https://atlas-systems.uk/ai/sound-machine/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sound machine // Atlas Systems">
+  <meta property="og:description" content="A small neural network invents its own kicks, snares and hats. Slide the controls, keep the ones you like and try them in a beat.">
+  <meta property="og:url" content="https://atlas-systems.uk/ai/sound-machine/">
+  <meta property="og:site_name" content="Atlas Systems">
+  <meta property="og:image" content="https://atlas-systems.uk/og/ai-sound-machine.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sound machine // Atlas Systems">
+  <meta name="twitter:description" content="A small neural network invents its own kicks, snares and hats. Slide the controls, keep the ones you like and try them in a beat.">
+  <meta name="twitter:image" content="https://atlas-systems.uk/og/ai-sound-machine.png">
+  <link rel="stylesheet" href="/static/vendor/atlas-interface/v0.2.0/atlas-fonts.css">
+  <link rel="stylesheet" href="/static/css/v2-directory-pages.css?v=20260811-explore-chroma">
+  <link rel="stylesheet" href="/static/css/card-signatures.css?v=20260811-bearing-lattice">
+  <link rel="stylesheet" href="/ai/ai.css?v=20261226-ai">
+  <link rel="stylesheet" href="/static/css/estate-search.css">
+  <link rel="stylesheet" href="/static/vendor/atlas-interface/v0.3.0/atlas-interface-kit.css">
+  <link rel="stylesheet" href="/static/css/estate-shell.css?v=20260723-interface-v2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A network that invents drums. // Atlas Systems">
+  <meta name="twitter:image:alt" content="A network that invents drums. // Atlas Systems">
+</head>
+<body data-atlas-bottom-nav="true" data-ai-route="sound-machine">
+  <nav class="atlas-header atlas-nav-shell atlas-global-header" aria-label="Primary navigation">
+    <div class="atlas-header__inner">
+      <div class="atlas-header__brand atlas-global-header__identity">
+        <a class="nav-wordmark atlas-wordmark" href="/" data-atlas-wordmark>Atlas<span class="atlas-wordmark__cursor">_</span>Systems</a>
+        <a class="nav-status atlas-status atlas-estate-status" href="https://status.atlas-systems.uk/" data-state="checking" data-atlas-status aria-label="Atlas Systems status: Checking" aria-live="off"><span class="status-dot atlas-status__dot" aria-hidden="true"></span><span class="atlas-estate-status-label" data-atlas-status-label>Checking</span></a>
+      </div>
+      <div class="atlas-header__nav atlas-global-header__nav" role="group" aria-label="Atlas Systems sections">
+        <a class="atlas-global-header__link" href="/work/">Work</a>
+        <a class="atlas-global-header__link" href="/writing/">Writing</a>
+        <a class="atlas-global-header__link" href="/lab/">Lab</a>
+        <a class="atlas-global-header__link" href="/ai/" aria-current="page">AI</a>
+        <a class="atlas-global-header__link" href="/systems/">Systems</a>
+        <a class="atlas-global-header__link" href="/about/">About</a>
+      </div>
+      <div class="atlas-header__actions atlas-global-header__actions">
+        <button type="button" class="es-nav-search atlas-search-control" data-estate-search-open aria-label="Search the estate" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg><span class="atlas-search-control__label">Search</span><kbd data-estate-search-kbd>ctrl k</kbd></button>
+      </div>
+    </div>
+  </nav>
+  <main class="ai-page">
+    <nav class="ai-crumbs" aria-label="Breadcrumb"><a href="/ai/">AI</a><span aria-hidden="true">/</span><span aria-current="page">Sound machine</span></nav>
+    <header class="ai-hero" aria-labelledby="ai-title">
+      <p class="eyebrow">AI / Sound machine</p>
+      <h1 id="ai-title">Sound machine</h1>
+      <p class="lede">A neural network written from scratch in NumPy invents its own kicks, snares and hats. Slide the controls, listen, keep the ones you like and try them in a beat. You can download your kit as WAV files.</p>
+      <div class="page-actions"><a class="action primary" href="#toy">Try it</a><a class="action" href="#limits">What it gets wrong</a><a class="action" href="/ai/">All AI</a></div>
+    </header>
+
+    <section id="toy" class="content-section ai-section" aria-labelledby="toy-title">
+      <h2 id="toy-title" class="ai-visually-hidden">The sound machine</h2>
+      <div class="ai-frame">
+        <div class="ai-frame__chrome"><span>SOUND MACHINE / RUNS IN YOUR BROWSER</span><a href="/ai/sound-machine/app.htm" target="_blank" rel="noopener">OPEN FULL PAGE</a></div>
+        <iframe data-ai-frame src="/ai/sound-machine/app.htm" title="The sound machine" loading="lazy" style="height:1500px" allow="autoplay"></iframe>
+      </div>
+    </section>
+
+    <section id="how" class="content-section ai-section" aria-labelledby="how-title">
+      <div class="section-head"><div><p class="eyebrow">How it works</p><h2 id="how-title">What is going on inside</h2></div></div>
+      <div class="ai-prose"><p>Every sound is a short code. The network turns the code into two things: a tone, as pitch and loudness curves, and some air, as a map of filtered noise. Moving a slider moves the code, and the network rebuilds the drum. The named sliders were measured on the network's own sounds so they are close and not exact. The blue ones are wild: they move along whatever changes the sound most.</p></div>
+      <dl class="ai-meta"><div><dt>Network</dt><dd>An autoencoder with 736,000 numbers. Each drum is squeezed to a code of ten numbers, and the network builds the sound back from the code. The sliders move the code.</dd></div><div><dt>Trained on</dt><dd>24,000 drums made by code from sine waves, filtered noise and decay curves. No recordings and no sample packs.</dd></div><div><dt>Checked</dt><dd>Levels, spectra and length, and a separate network that listens to drums calls these sounds kick 100%, snare 96% and hat 100%.</dd></div></dl>
+    </section>
+
+    <section id="limits" class="content-section ai-section" aria-labelledby="limits-title">
+      <div class="section-head"><div><p class="eyebrow">Honest limits</p><h2 id="limits-title">What it gets wrong</h2></div></div>
+      <div class="ai-limits"><ul><li>I listened to this version and to a heavier second one, and this clean one sounded best. Beyond that, what could be checked was measured: levels, spectra, length and what another network thinks they are. Whether they sound good is still for your ears.</li><li>It has only met drums that code made. It has never heard a recording and it did not copy anyone&#x27;s samples. Expect the sounds to be cleaner and less characterful than a good sample pack.</li><li>A second version has heavier kicks and more character on some hats, but it loses long open hats and its snares are less convincing. I listened to both and picked this clean one.</li><li>Your kit is saved in this browser only.</li></ul></div>
+      <p class="ai-small">Source: <a href="https://github.com/AtlasReaper311/atlas-model-lab/pull/22">atlas-model-lab pull request 22</a> (NumPy only). The pull request has not been merged yet, and the trained weights are inside the page.</p>
+      <p class="ai-small">How it was made: I wrote the basics of the network myself to understand how they work, then built this with Claude, who explained how to take it further with examples that we tested and worked on together.</p>
+      <p class="ai-small">More on the <a href="/ai/">AI page</a>.</p>
+    </section>
+  </main>
+  <script type="module" src="/static/js/estate-shell.js?v=20260723-interface-v2"></script>
+  <script type="module" src="/static/js/estate-search/global-search.js"></script>
+  <script src="/ai/ai.js?v=20261226-ai" defer></script>
+  <nav class="mobile-nav atlas-mobile-nav atlas-bottom-nav" aria-label="Mobile navigation">
+    <div class="mobile-nav-inner atlas-mobile-nav__inner">
+      <a class="mobile-nav-item atlas-mobile-nav__item" href="/work/"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg><span>Work</span></a>
+      <a class="mobile-nav-item atlas-mobile-nav__item" href="/writing/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"></path><line x1="8" y1="9" x2="16" y2="9"></line><line x1="8" y1="13" x2="16" y2="13"></line></svg><span>Writing</span></a>
+      <a class="mobile-nav-item atlas-mobile-nav__item" href="/lab/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V9"></path><path d="M14 3h7v7"></path></svg><span>Lab</span></a>
+      <a class="mobile-nav-item atlas-mobile-nav__item active" href="/ai/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"></rect><line x1="9" y1="2" x2="9" y2="6"></line><line x1="15" y1="2" x2="15" y2="6"></line><line x1="9" y1="18" x2="9" y2="22"></line><line x1="15" y1="18" x2="15" y2="22"></line><line x1="2" y1="9" x2="6" y2="9"></line><line x1="2" y1="15" x2="6" y2="15"></line><line x1="18" y1="9" x2="22" y2="9"></line><line x1="18" y1="15" x2="22" y2="15"></line></svg><span>AI</span></a>
+      <a class="mobile-nav-item atlas-mobile-nav__item" href="/systems/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg><span>Systems</span></a>
+      <a class="mobile-nav-item atlas-mobile-nav__item" href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M20 21a8 8 0 10-16 0"></path></svg><span>About</span></a>
+    </div>
+  </nav>
+</body>
+</html>

@@ -50,7 +50,7 @@ const LAB_SHELL_ROUTES = Object.freeze([
   "lab/blackbox/index.html", "lab/conformance/index.html", "lab/consensus/index.html",
   "lab/drift/index.html", "lab/failure-laboratory/index.html", "lab/index.html", "lab/proof-chain/index.html",
   "lab/signal/index.html", "lab/spectral-forge/index.html", "lab/speculum/index.html",
-  "lab/system-map/index.html", "lab/atlas-motion/index.html", "lab/watch-it-think/index.html", "lab/system-symphony/build-log/index.html",
+  "lab/system-map/index.html", "lab/atlas-motion/index.html", "lab/system-symphony/build-log/index.html",
   "lab/system-symphony/index.html", "lab/system-symphony/radio/index.html",
   "lab/system-symphony/roms/index.html", "lab/xray/index.html",
 ]);
@@ -139,7 +139,7 @@ test("status mapping distinguishes operational, degraded, unavailable, and unkno
 });
 
 test("v2 shell exposes the accepted route order and v0.3.0 foundations", () => {
-  assert.deepEqual(GLOBAL_ROUTES.map(({ label }) => label), ["Work", "Writing", "Lab", "Systems", "About"]);
+  assert.deepEqual(GLOBAL_ROUTES.map(({ label }) => label), ["Work", "Writing", "Lab", "AI", "Systems", "About"]);
   const shell = fs.readFileSync("static/js/estate-shell.js", "utf8");
   const shellCss = fs.readFileSync("static/css/estate-shell.css", "utf8");
   assert.match(shell, /atlas-header__brand/);
@@ -153,7 +153,7 @@ test("v2 shell exposes the accepted route order and v0.3.0 foundations", () => {
   assert.match(shell, /installSharedFoundationSemantics/);
   assert.match(shell, /aria-live", "off"/);
   assert.match(shell, /normalizeLegacySemantics/);
-  assert.match(shellCss, /grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(shellCss, /grid-template-columns:\s*repeat\(6,\s*minmax\(0,\s*1fr\)\)/);
 });
 
 test("first paint ships the governed header rather than a JavaScript rewrite of it", () => {
@@ -638,13 +638,12 @@ test("Lab route contract uses the dedicated map and keeps Operations out of the 
   assert.match(shell, /Almost", href: "\/lab\/almost\//);
   const landing = fs.readFileSync("lab/index.html", "utf8");
   assert.match(landing, /<p class="eyebrow">&mdash; Lab \/ directory<\/p>/);
-  assert.match(landing, /<a class="action primary" href="https:\/\/ramone\.atlas-systems\.uk\/">Ask Ramone<\/a>/);
-  assert.doesNotMatch(landing, /<a class="action primary" href="#ramone-card">Ask Ramone<\/a>/);
-  const ramonePosition = landing.indexOf('id="ramone-card"');
+  assert.match(landing, /<a class="action primary" href="\/lab\/failure-trace\/">Enter Failure Trace<\/a>/);
+  assert.match(landing, /<a class="action" href="\/ai\/">Ramone and the AI page<\/a>/);
+  assert.doesNotMatch(landing, /id="ramone-card"/, "Ramone's interface lives on /ai/ now");
   const legendPosition = landing.indexOf('class="interface-legend"');
   const featuredPosition = landing.indexOf('id="featured-title"');
-  assert.ok(ramonePosition < legendPosition, "Ramone must remain directly behind the Lab introduction");
-  assert.ok(legendPosition < featuredPosition, "the semantic key must follow Ramone and precede the directory");
+  assert.ok(legendPosition < featuredPosition, "the semantic key must precede the directory");
   assert.match(landing, /Experience/);
   assert.match(landing, /Observe/);
   assert.match(landing, /Verify/);

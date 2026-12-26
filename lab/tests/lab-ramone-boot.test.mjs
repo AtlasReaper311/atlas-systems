@@ -2,12 +2,13 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 
-const labHtml = fs.readFileSync("lab/index.html", "utf8");
-const labCard = fs.readFileSync("lab/lab-card.js", "utf8");
+const labHtml = fs.readFileSync("ai/index.html", "utf8");
+const aiCss = fs.readFileSync("ai/ai.css", "utf8");
+const labCard = fs.readFileSync("ai/ramone-card.js", "utf8");
 
 test("Ramone boot room fits the six cold-start lines above the greeting", () => {
-  assert.match(labHtml, /\.lab-ramone-section \.ramone-boot \{ max-height:9\.75rem; overflow:hidden; \}/);
-  assert.match(labHtml, /lab-card\.js\?v=20261215-answer-pin/);
+  assert.match(aiCss, /\.ai-ramone-section \.ramone-boot \{ max-height:9\.75rem; overflow:hidden; \}/);
+  assert.match(labHtml, /ramone-card\.js\?v=20261215-answer-pin/);
 });
 
 test("a streaming Ramone answer stays at the top while sources remain below", () => {
@@ -19,7 +20,7 @@ test("a streaming Ramone answer stays at the top while sources remain below", ()
   assert.match(liveReply, /pinLiveAnswer = true/);
   assert.match(liveReply, /holdLiveAnswer\(\)/);
   assert.doesNotMatch(liveReply, /scrollHeight/);
-  const css = fs.readFileSync("lab/lab-card.css", "utf8");
+  const css = fs.readFileSync("ai/ramone-card.css", "utf8");
   assert.match(css, /\.ramone-hero-answer \{[\s\S]*overflow-anchor: none;/);
   assert.match(css, /\.ramone-mini-sources \{[\s\S]*overflow-anchor: none;/);
 });

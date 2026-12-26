@@ -29,7 +29,6 @@ test("the accepted standard, immersive, product, and directory modes are explici
   for (const route of [
     "/lab/system-map/",
     "/lab/atlas-motion/",
-    "/lab/watch-it-think/",
     "/lab/blackbox/",
     "/lab/proof-chain/",
     "/lab/conformance/",

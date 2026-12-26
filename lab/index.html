@@ -26,7 +26,6 @@
   <meta name="twitter:description" content="Enter the bounded Failure Trace journey, browse specialist instruments, and explore flagship and experimental surfaces.">
   <meta name="twitter:image" content="https://atlas-systems.uk/og/lab.png">
   <link rel="stylesheet" href="/static/vendor/atlas-interface/v0.2.0/atlas-fonts.css">
-  <link rel="stylesheet" href="/lab/lab-card.css?v=20261215-answer-pin">
   <link rel="stylesheet" href="/static/css/v2-directory-pages.css?v=20260811-explore-chroma">
   <link rel="stylesheet" href="/static/css/card-signatures.css?v=20260811-bearing-lattice">
   <link rel="stylesheet" href="/static/css/atlas-field-consumer.css?v=20260807-hero-contrast">
@@ -41,14 +40,7 @@
     .lab-landing-hero .page-intro { max-width:none; }
     .lab-landing-hero .page-intro h1 { max-width:850px; font-size:clamp(2.8rem,7vw,5.25rem); }
     .lab-landing-hero .lede { max-width:760px; }
-    .lab-ramone-section { padding:42px 0 66px; border-bottom:1px solid var(--border); }
-    .lab-ramone-section .ramone-hero { margin:0; padding:0; border-bottom:0; }
-    .lab-ramone-section .ramone-card { width:min(100%,880px); margin-inline:auto; }
-    .lab-ramone-section .ramone-hero-center { padding:clamp(1.35rem,2.6vw,2.15rem); }
     /* Six boot lines need ~9.5rem; the previous 7.8rem clip cut the final two. */
-    .lab-ramone-section .ramone-boot { max-height:9.75rem; overflow:hidden; }
-    .lab-ramone-section .ramone-hero-heading { font-size:clamp(2rem,3.6vw,3.05rem); }
-    .lab-ramone-section .ramone-hero-suggestions { max-height:8rem; overflow:hidden; }
     .lab-failure-laboratory-entry { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr); gap:24px; padding:clamp(24px,4vw,48px); border:1px solid color-mix(in srgb,var(--accent) 58%,var(--border)); border-left:4px solid var(--accent); background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 9%,transparent),transparent 56%),var(--bg-1,#111118); }
     .lab-failure-laboratory-entry > div, .lab-failure-laboratory-entry__stages { min-width:0; }
     .lab-failure-laboratory-entry .eyebrow { color:var(--accent); }
@@ -71,7 +63,6 @@
     }
     @media(max-width:1050px) {
       .lab-landing-hero { padding-top:36px; }
-      .lab-ramone-section .ramone-card { width:min(100%,760px); }
     }
     @media(max-width:620px) {
       .lab-home-page main { width:min(calc(100% - 32px),1180px); }
@@ -95,6 +86,7 @@
         <a class="atlas-global-header__link" href="/work/">Work</a>
         <a class="atlas-global-header__link" href="/writing/">Writing</a>
         <a class="atlas-global-header__link" href="/lab/" aria-current="page">Lab</a>
+        <a class="atlas-global-header__link" href="/ai/">AI</a>
         <a class="atlas-global-header__link" href="/systems/">Systems</a>
         <a class="atlas-global-header__link" href="/about/">About</a>
       </div>
@@ -111,7 +103,6 @@
           <a href="/lab/system-symphony/">System Symphony</a>
           <a href="/lab/spectral-forge/">Spectral Forge</a>
           <a href="/lab/atlas-motion/">Atlas Motion</a>
-          <a href="/lab/watch-it-think/">Watch It Think</a>
           <a href="/lab/signal/">Signal Garden</a>
         </div>
       </div>
@@ -151,39 +142,15 @@
       <header class="page-intro atlas-field-surface atlas-field-surface--ambient atlas-composition-host atlas-composition--signal-bloom">
         <p class="eyebrow">&mdash; Lab / directory</p>
         <h1>Experience, observe,<br>verify, explore.</h1>
-        <p class="lede">The Lab is the technical workspace of Atlas Systems. Ramone remains the flagship. Failure Trace is the primary guided systems-failure journey; every other destination keeps its own identity and evidence boundary.</p>
+        <p class="lede">The Lab is the technical workspace of Atlas Systems. Failure Trace is the primary guided systems-failure journey; every other destination keeps its own identity and evidence boundary.</p>
         <div class="page-actions">
-          <a class="action primary" href="https://ramone.atlas-systems.uk/">Ask Ramone</a>
-          <a class="action" href="/lab/failure-trace/">Enter Failure Trace</a>
+          <a class="action primary" href="/lab/failure-trace/">Enter Failure Trace</a>
+          <a class="action" href="/ai/">Ramone and the AI page</a>
           <a class="action" href="#audio-flagships-title">Explore flagships</a>
         </div>
       </header>
     </div>
 
-    <section class="ramone-stage lab-ramone-section" aria-labelledby="ramone-greet">
-      <div class="ramone-hero">
-        <div class="ramone-card awake" id="ramone-card">
-          <div class="ramone-hero-topbar">
-            <div class="ramone-lights"><i></i><i></i><i></i></div>
-            <div class="ramone-hero-sysinfo"><strong>atlas-systems</strong><span class="rh-sep">//</span><strong>ramone</strong></div>
-            <div class="ramone-hero-live"><span class="ramone-dot"></span><span id="ramone-state-label">connecting</span></div>
-          </div>
-          <div class="ramone-hero-center">
-            <div class="ramone-boot" id="ramone-boot" aria-hidden="true"></div>
-            <h2 class="ramone-hero-heading is-pre" id="ramone-greet">Hi, I'm <em>Ramone.</em><span class="ramone-caret"></span></h2>
-            <p class="ramone-musing" id="ramone-musing"><span class="ramone-musing-cursor"></span></p>
-            <div class="ramone-hero-composer" id="ramone-hero-composer">
-              <div class="ramone-hero-composer-prompt"><span class="blip">▍</span> ask ramone</div>
-              <div class="ramone-input-wrap"><span class="ps1">&gt;</span><textarea id="ramone-mini-input" class="ramone-hero-input" rows="1" maxlength="2000" aria-label="Ask Ramone a question" placeholder="type a question and press enter, or shift+enter for a new line"></textarea></div>
-              <div class="ramone-hero-composer-actions"><span class="ramone-hero-char-count" id="ramone-hero-char-count">0 / 2000</span><button class="ramone-hero-reset" id="ramone-mini-reset" type="button">new conversation</button><button class="ramone-hero-send" id="ramone-mini-send" type="button" disabled>transmit</button></div>
-            </div>
-            <div class="ramone-hero-suggestions" id="ramone-hero-suggestions"><span class="ramone-hero-suggestions-label">or poke me with</span><button class="ramone-hero-chip" type="button">What are you running on?</button><button class="ramone-hero-chip" type="button">Show me something you built</button><button class="ramone-hero-chip" type="button">Do you ever get bored?</button><button class="ramone-hero-chip" type="button">What's the weirdest thing in your docs?</button></div>
-            <div class="ramone-hero-answer" id="ramone-mini-answer" hidden><div class="ramone-mini-answer-text" id="ramone-mini-answer-text"></div><div class="ramone-mini-meta" id="ramone-mini-meta"></div></div><div class="ramone-mini-sources" id="ramone-mini-sources"></div>
-          </div>
-          <div class="ramone-hero-footer"><span>built &amp; maintained by atlas reaper</span><a class="ramone-hero-link" href="https://ramone.atlas-systems.uk/">open full interface →</a></div>
-        </div>
-      </div>
-    </section>
 
     <section class="content-section lab-failure-laboratory-section" aria-labelledby="failure-laboratory-entry-title">
       <div class="lab-failure-laboratory-entry">
@@ -365,10 +332,10 @@
               <h3>Signal Garden</h3><p>Interactive granular synthesis and long-form generative sound.</p>
               <span class="data-mode">Generated live audio</span><span class="card-route">Open instrument →</span>
             </a>
-            <a class="system-card directory-card" data-family="experience" data-visual="signal" data-motif="NET" href="/lab/watch-it-think/">
+            <a class="system-card directory-card" data-family="experience" data-visual="signal" data-motif="NET" href="/ai/">
               <div class="card-top"><span class="type-label">Neural network</span><span class="badge experiment">Experiment</span></div>
-              <h3>Watch It Think</h3><p>A film of one training run, and a pad to draw a digit and watch a small network read it.</p>
-              <span class="data-mode">Runs in your browser</span><span class="card-route">Open the network →</span>
+              <h3>The AI page</h3><p>The neural network I wrote from scratch, and the toys I built with it, now live on their own page.</p>
+              <span class="data-mode">Runs in your browser</span><span class="card-route">Go to AI →</span>
             </a>
           </div>
         </div>
@@ -458,7 +425,6 @@
 
   </main>
   <script src="/js/transitions.js?v=20260814-terminal-swipe"></script>
-  <script src="/lab/lab-card.js?v=20261215-answer-pin" defer></script>
   <script type="module" src="/lab/shared/shell.js?v=20260813-spectral-forge"></script>
   <script type="module" src="/static/js/card-signatures.js?v=20260811-bearing-lattice"></script>
   <nav class="mobile-nav atlas-mobile-nav atlas-bottom-nav" aria-label="Mobile navigation">
@@ -466,6 +432,7 @@
       <a class="mobile-nav-item atlas-mobile-nav__item" href="/work/"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg><span>Work</span></a>
       <a class="mobile-nav-item atlas-mobile-nav__item" href="/writing/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"></path><line x1="8" y1="9" x2="16" y2="9"></line><line x1="8" y1="13" x2="16" y2="13"></line></svg><span>Writing</span></a>
       <a class="mobile-nav-item atlas-mobile-nav__item active" href="/lab/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V9"></path><path d="M14 3h7v7"></path></svg><span>Lab</span></a>
+      <a class="mobile-nav-item atlas-mobile-nav__item" href="/ai/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"></rect><line x1="9" y1="2" x2="9" y2="6"></line><line x1="15" y1="2" x2="15" y2="6"></line><line x1="9" y1="18" x2="9" y2="22"></line><line x1="15" y1="18" x2="15" y2="22"></line><line x1="2" y1="9" x2="6" y2="9"></line><line x1="2" y1="15" x2="6" y2="15"></line><line x1="18" y1="9" x2="22" y2="9"></line><line x1="18" y1="15" x2="22" y2="15"></line></svg><span>AI</span></a>
       <a class="mobile-nav-item atlas-mobile-nav__item" href="/systems/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg><span>Systems</span></a>
       <a class="mobile-nav-item atlas-mobile-nav__item" href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M20 21a8 8 0 10-16 0"></path></svg><span>About</span></a>
     </div>

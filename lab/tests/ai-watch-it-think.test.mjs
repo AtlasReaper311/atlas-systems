@@ -3,7 +3,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import test from "node:test";
 
-const pagePath = "lab/watch-it-think/index.html";
+const pagePath = "ai/watch-it-think/index.html";
 const root = "static/media/watch-it-think/v1";
 const provenance = JSON.parse(fs.readFileSync(`${root}/provenance.json`, "utf8"));
 
@@ -20,7 +20,7 @@ test("vendored film, poster and weights match their recorded hashes", () => {
     assert.equal(fs.statSync(asset.path).size, asset.bytes, key);
     assert.equal(sha256(asset.path), asset.sha256, key);
   }
-  assert.match(fs.readFileSync("lab/watch-it-think/demo.js", "utf8"), new RegExp(weights.sha256));
+  assert.match(fs.readFileSync("ai/watch-it-think/demo.js", "utf8"), new RegExp(weights.sha256));
 });
 
 test("provenance names the merged sources, says it is not a release, and keeps the honest numbers", () => {
@@ -46,14 +46,14 @@ test("the page follows the site's media rules: local, user-started, phone-light"
 });
 
 test("the demo loads weights lazily, checks them, and sends nothing anywhere", () => {
-  const js = fs.readFileSync("lab/watch-it-think/demo.js", "utf8");
+  const js = fs.readFileSync("ai/watch-it-think/demo.js", "utf8");
   assert.match(js, /IntersectionObserver/);
   assert.match(js, /crypto\.subtle/);
   assert.doesNotMatch(js, /https?:\/\//);
   assert.doesNotMatch(js, /XMLHttpRequest|sendBeacon|WebSocket|localStorage|sessionStorage|document\.cookie/);
   const page = fs.readFileSync(pagePath, "utf8");
   assert.match(page, /data-weights="\/static\/media\/watch-it-think\/v1\/mnist-mlp\.f32"/);
-  assert.match(page, /Nothing you draw is sent anywhere/);
+  assert.match(page, /nothing you draw is sent anywhere/);
 });
 
 test("the page offers a keyboard-friendly way in and states its limits", () => {
@@ -64,9 +64,12 @@ test("the page offers a keyboard-friendly way in and states its limits", () => {
   assert.ok(page.includes('href="https://github.com/AtlasReaper311/atlas-model-lab"'));
 });
 
-test("the route is registered in the Lab shell, directory and sitemap", () => {
-  assert.match(fs.readFileSync("lab/shared/shell.js", "utf8"), /href: "\/lab\/watch-it-think\/"/);
-  assert.match(fs.readFileSync("lab/index.html", "utf8"), /href="\/lab\/watch-it-think\/"/);
-  assert.ok(fs.readFileSync("sitemap.xml", "utf8").includes("<loc>https://atlas-systems.uk/lab/watch-it-think/</loc>"));
-  assert.match(fs.readFileSync("lab/watch-it-think/index.html", "utf8"), /data-lab-route="watch-it-think"/);
+test("the route is registered in the AI section, directory and sitemap, and the old Lab route redirects", () => {
+  assert.doesNotMatch(fs.readFileSync("lab/shared/shell.js", "utf8"), /watch-it-think/);
+  assert.match(fs.readFileSync("lab/index.html", "utf8"), /href="\/ai\/"/);
+  assert.doesNotMatch(fs.readFileSync("lab/index.html", "utf8"), /href="\/lab\/watch-it-think\/"/);
+  assert.ok(fs.readFileSync("sitemap.xml", "utf8").includes("<loc>https://atlas-systems.uk/ai/watch-it-think/</loc>"));
+  assert.ok(fs.readFileSync("ai/index.html", "utf8").includes('href="/ai/watch-it-think/"'));
+  assert.match(fs.readFileSync("_redirects", "utf8"), /^\/lab\/watch-it-think\/\s+\/ai\/watch-it-think\/\s+301$/m);
+  assert.match(fs.readFileSync("ai/watch-it-think/index.html", "utf8"), /data-ai-route="watch-it-think"/);
 });

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-atlas-interface>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A small neural network steers a creature that is only scored for landing on the beat. A second network listens to the song. Drop in your own.">
+  <meta name="theme-color" content="#0a0a0f">
+  <title>Teach a creature to dance // Atlas Systems</title>
+  <link rel="canonical" href="https://atlas-systems.uk/ai/dancer/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Teach a creature to dance // Atlas Systems">
+  <meta property="og:description" content="A small neural network steers a creature that is only scored for landing on the beat. A second network listens to the song. Drop in your own.">
+  <meta property="og:url" content="https://atlas-systems.uk/ai/dancer/">
+  <meta property="og:site_name" content="Atlas Systems">
+  <meta property="og:image" content="https://atlas-systems.uk/og/ai-dancer.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Teach a creature to dance // Atlas Systems">
+  <meta name="twitter:description" content="A small neural network steers a creature that is only scored for landing on the beat. A second network listens to the song. Drop in your own.">
+  <meta name="twitter:image" content="https://atlas-systems.uk/og/ai-dancer.png">
+  <link rel="stylesheet" href="/static/vendor/atlas-interface/v0.2.0/atlas-fonts.css">
+  <link rel="stylesheet" href="/static/css/v2-directory-pages.css?v=20260811-explore-chroma">
+  <link rel="stylesheet" href="/static/css/card-signatures.css?v=20260811-bearing-lattice">
+  <link rel="stylesheet" href="/ai/ai.css?v=20261226-ai">
+  <link rel="stylesheet" href="/static/css/estate-search.css">
+  <link rel="stylesheet" href="/static/vendor/atlas-interface/v0.3.0/atlas-interface-kit.css">
+  <link rel="stylesheet" href="/static/css/estate-shell.css?v=20260723-interface-v2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Teach a creature to dance. // Atlas Systems">
+  <meta name="twitter:image:alt" content="Teach a creature to dance. // Atlas Systems">
+</head>
+<body data-atlas-bottom-nav="true" data-ai-route="dancer">
+  <nav class="atlas-header atlas-nav-shell atlas-global-header" aria-label="Primary navigation">
+    <div class="atlas-header__inner">
+      <div class="atlas-header__brand atlas-global-header__identity">
+        <a class="nav-wordmark atlas-wordmark" href="/" data-atlas-wordmark>Atlas<span class="atlas-wordmark__cursor">_</span>Systems</a>
+        <a class="nav-status atlas-status atlas-estate-status" href="https://status.atlas-systems.uk/" data-state="checking" data-atlas-status aria-label="Atlas Systems status: Checking" aria-live="off"><span class="status-dot atlas-status__dot" aria-hidden="true"></span><span class="atlas-estate-status-label" data-atlas-status-label>Checking</span></a>
+      </div>
+      <div class="atlas-header__nav atlas-global-header__nav" role="group" aria-label="Atlas Systems sections">
+        <a class="atlas-global-header__link" href="/work/">Work</a>
+        <a class="atlas-global-header__link" href="/writing/">Writing</a>
+        <a class="atlas-global-header__link" href="/lab/">Lab</a>
+        <a class="atlas-global-header__link" href="/ai/" aria-current="page">AI</a>
+        <a class="atlas-global-header__link" href="/systems/">Systems</a>
+        <a class="atlas-global-header__link" href="/about/">About</a>
+      </div>
+      <div class="atlas-header__actions atlas-global-header__actions">
+        <button type="button" class="es-nav-search atlas-search-control" data-estate-search-open aria-label="Search the estate" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg><span class="atlas-search-control__label">Search</span><kbd data-estate-search-kbd>ctrl k</kbd></button>
+      </div>
+    </div>
+  </nav>
+  <main class="ai-page">
+    <nav class="ai-crumbs" aria-label="Breadcrumb"><a href="/ai/">AI</a><span aria-hidden="true">/</span><span aria-current="page">Dancer</span></nav>
+    <header class="ai-hero" aria-labelledby="ai-title">
+      <p class="eyebrow">AI / Dancer</p>
+      <h1 id="ai-title">Teach a creature to dance</h1>
+      <p class="lede">Nobody told this creature how to dance. One small network, written in NumPy, steers its legs, head and tail, and it only gets a score for landing on the beat. A second network listens to the song and tells it where the drums are. Drag through the saved generations to see how it improved, or drop in a song of your own.</p>
+      <div class="page-actions"><a class="action primary" href="#toy">Try it</a><a class="action" href="#limits">What it gets wrong</a><a class="action" href="/ai/">All AI</a></div>
+    </header>
+
+    <section id="toy" class="content-section ai-section" aria-labelledby="toy-title">
+      <h2 id="toy-title" class="ai-visually-hidden">The dancing creature</h2>
+      <div class="ai-frame">
+        <div class="ai-frame__chrome"><span>DANCER / RUNS IN YOUR BROWSER</span><a href="/ai/dancer/app.htm" target="_blank" rel="noopener">OPEN FULL PAGE</a></div>
+        <iframe data-ai-frame src="/ai/dancer/app.htm" title="The dancing creature" loading="lazy" style="height:1400px" allow="autoplay"></iframe>
+      </div>
+    </section>
+
+    <section id="how" class="content-section ai-section" aria-labelledby="how-title">
+      <div class="section-head"><div><p class="eyebrow">How it works</p><h2 id="how-title">What is going on inside</h2></div></div>
+      <div class="ai-prose"><p>Each generation tries 112 slightly changed copies of the brain on fresh random songs. It is scored for stomping on kicks, nodding on snares, flicking its tail on hats, bouncing on the beat and staying upright, then the brain moves toward the copies that did better. Nobody scripts a move. The creature's physics and brain run in your browser, and that copy was tested against the NumPy original frame by frame.</p><p>Drop in an mp3, m4a or wav of up to 6 minutes. The hearing network finds the drum hits, the whole dance is worked out ahead of time, and then it plays back in time with the audio.</p></div>
+      <dl class="ai-meta"><div><dt>Creature brain</dt><dd>25 numbers in, 48 and 32 in the middle, 6 out (how hard each joint pushes). Trained for 250 generations by evolution, not gradients.</dd></div><div><dt>Score</dt><dd>Out of 100 on songs it never trained on: untrained brains about 7, a creature with no ears about 24, the one that can hear 57 to 60.</dd></div><div><dt>Ears</dt><dd>The hearing network from the Hearing page, so it works on real songs as well as made-up ones.</dd></div></dl>
+    </section>
+
+    <section id="limits" class="content-section ai-section" aria-labelledby="limits-title">
+      <div class="section-head"><div><p class="eyebrow">Honest limits</p><h2 id="limits-title">What it gets wrong</h2></div></div>
+      <div class="ai-limits"><ul><li>Seed luck is big. A second training run with a different random seed only reached 38 to 43 out of 100, so the 57 to 60 is the better of two runs and not a typical one.</li><li>Snare nods and hat flicks are the weak moves. The kick stomps are the best part.</li><li>A creature with no ears can cheat by stomping all the time, about 27 times a bar, and still hit most kicks. That is why the page counts extra stomps and not just the hit rate.</li><li>The hearing network misses quiet hats, calls some bright notes a snare and invents a few hits. The creature dances to whatever it heard, so a messy song gives a messy dance.</li><li>Your song never leaves your browser.</li></ul></div>
+      <p class="ai-small">Source: <a href="https://github.com/AtlasReaper311/atlas-model-lab/pull/20">atlas-model-lab pull request 20</a> (NumPy only). The pull request has not been merged yet, and the trained weights are inside the page.</p>
+      <p class="ai-small">How it was made: I wrote the basics of the network myself to understand how they work, then built this with Claude, who explained how to take it further with examples that we tested and worked on together.</p>
+      <p class="ai-small">More on the <a href="/ai/">AI page</a>.</p>
+    </section>
+  </main>
+  <script type="module" src="/static/js/estate-shell.js?v=20260723-interface-v2"></script>
+  <script type="module" src="/static/js/estate-search/global-search.js"></script>
+  <script src="/ai/ai.js?v=20261226-ai" defer></script>
+  <nav class="mobile-nav atlas-mobile-nav atlas-bottom-nav" aria-label="Mobile navigation">
+    <div class="mobile-nav-inner atlas-mobile-nav__inner">
+      <a class="mobile-nav-item atlas-mobile-nav__item" href="/work/"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg><span>Work</span></a>
+      <a class="mobile-nav-item atlas-mobile-nav__item" href="/writing/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"></path><line x1="8" y1="9" x2="16" y2="9"></line><line x1="8" y1="13" x2="16" y2="13"></line></svg><span>Writing</span></a>
+      <a class="mobile-nav-item atlas-mobile-nav__item" href="/lab/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V9"></path><path d="M14 3h7v7"></path></svg><span>Lab</span></a>
+      <a class="mobile-nav-item atlas-mobile-nav__item active" href="/ai/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"></rect><line x1="9" y1="2" x2="9" y2="6"></line><line x1="15" y1="2" x2="15" y2="6"></line><line x1="9" y1="18" x2="9" y2="22"></line><line x1="15" y1="18" x2="15" y2="22"></line><line x1="2" y1="9" x2="6" y2="9"></line><line x1="2" y1="15" x2="6" y2="15"></line><line x1="18" y1="9" x2="22" y2="9"></line><line x1="18" y1="15" x2="22" y2="15"></line></svg><span>AI</span></a>
+      <a class="mobile-nav-item atlas-mobile-nav__item" href="/systems/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg><span>Systems</span></a>
+      <a class="mobile-nav-item atlas-mobile-nav__item" href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M20 21a8 8 0 10-16 0"></path></svg><span>About</span></a>
+    </div>
+  </nav>
+</body>
+</html>

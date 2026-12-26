@@ -164,8 +164,10 @@ test("Lab and Systems shared destinations cannot drift in visual, motif, or matu
     assert.deepEqual(systems.get(href), lab.get(href), `${href} card contract drifted`);
   }
 
-  assert.match(labSource, /href="https:\/\/ramone\.atlas-systems\.uk\/"/);
-  assert.match(labSource, /id="ramone-card"/);
+  const aiSource = read("ai/index.html");
+  assert.match(aiSource, /href="https:\/\/ramone\.atlas-systems\.uk\/"/);
+  assert.match(aiSource, /id="ramone-card"/);
+  assert.doesNotMatch(labSource, /id="ramone-card"/);
   assert.match(labSource, /class="lab-flagship-card lab-flagship-card--symphony" href="\/lab\/system-symphony\/"/);
   assert.ok(systems.has("https://ramone.atlas-systems.uk/"));
   assert.ok(systems.has("/lab/system-symphony/"));
@@ -231,6 +233,7 @@ test("Homepage source routes point to canonical product, evidence, and System Ma
   for (const staleRoute of [
     "/systems/index.html#ramone",
     "/lab/index.html#ramone-card",
+    "/ai/index.html#ramone-card",
     "/lab/index.html#pipeline-grid-section",
     "/lab/index.html#system-map",
   ]) {

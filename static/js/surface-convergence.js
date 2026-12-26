@@ -8,7 +8,6 @@ const SURFACE_ROUTES = Object.freeze({
   [FAILURE_TRACE_ROUTE]: Object.freeze({ surface: "lab", mode: "standard", eyebrow: "LAB / VERIFY / FAILURE INVESTIGATION" }),
   "/lab/system-map/": Object.freeze({ surface: "lab", mode: "standard", eyebrow: "LAB / OBSERVE / ARCHITECTURE EVIDENCE" }),
   "/lab/atlas-motion/": Object.freeze({ surface: "lab", mode: "standard", eyebrow: "LAB / EXPERIENCE / RELEASED MOTION" }),
-  "/lab/watch-it-think/": Object.freeze({ surface: "lab", mode: "standard", eyebrow: "LAB / EXPERIENCE / A SMALL NEURAL NETWORK" }),
   "/lab/blackbox/": Object.freeze({ surface: "lab", mode: "standard", eyebrow: "LAB / OBSERVE / INCIDENT REPLAY" }),
   "/lab/proof-chain/": Object.freeze({ surface: "lab", mode: "standard", eyebrow: "LAB / VERIFY / TRACE EVIDENCE" }),
   "/lab/conformance/": Object.freeze({ surface: "lab", mode: "standard", eyebrow: "LAB / VERIFY / POLICY EVIDENCE" }),
