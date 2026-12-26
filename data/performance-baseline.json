@@ -14,10 +14,10 @@
     },
     {
       "route": "/systems/",
-      "html_bytes": 26535,
+      "html_bytes": 26504,
       "first_party_request_count": 19,
       "referenced_asset_bytes": 183217,
-      "total_static_bytes": 209752,
+      "total_static_bytes": 209721,
       "largest_referenced_asset": "static/css/v2-directory-pages.css",
       "largest_referenced_asset_bytes": 28198
     },
@@ -67,5 +67,5 @@
       "largest_referenced_asset_bytes": 24744
     }
   ],
-  "sha256": "14763f96338f14301beca5c885d81fbc304474544f470d9942b6d9493a94664f"
+  "sha256": "bd39c50e51cb7e4aa7439570e55e8ea6483dadb73ba63e1e8bb8b07fb0f2cf13"
 }
