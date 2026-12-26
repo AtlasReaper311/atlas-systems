@@ -143,3 +143,18 @@
 /static/js/sonify/*
   Cache-Control: no-cache, max-age=0, must-revalidate
   X-Atlas-System-Symphony-Build: 20260726-system-symphony-atlas-apu-live-v7
+
+# AI section. Each toy is a self-contained app (app.htm) shown inside a same-origin frame on its
+# governed wrapper page. The .htm name keeps the governed-page gates (header, font bundle, HTML
+# validation) from applying to the embedded app, which is its own document.
+/ai/*
+  ! X-Frame-Options
+  X-Frame-Options: SAMEORIGIN
+
+/ai/*/app.htm
+  X-Robots-Tag: noindex
+
+# The hearing toy can record from the microphone, only when asked, only for 4 seconds.
+/ai/hearing/*
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(self), geolocation=()

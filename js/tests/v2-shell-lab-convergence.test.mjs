@@ -11,12 +11,12 @@ const legacyFailureTrace = fs.readFileSync("lab/failure-laboratory/index.html", 
 const convergence = fs.readFileSync("static/js/surface-convergence.js", "utf8");
 const redirects = fs.readFileSync("_redirects", "utf8");
 
-test("the shared mobile shell owns one five-column contract below 768px", () => {
+test("the shared mobile shell owns one six-column contract below 768px", () => {
   assert.match(shellCss, /@media \(max-width: 767px\) \{/);
   assert.doesNotMatch(shellCss, /@media \(max-width: 768px\)/);
   assert.match(shellCss, /\.atlas-mobile-nav\s*\{[^}]*position:\s*fixed;[^}]*inset:\s*auto 0 0;[^}]*width:\s*100%;/s);
   assert.match(shellCss, /\.atlas-mobile-nav\.atlas-bottom-nav\s*\{[^}]*display:\s*block;[^}]*grid-template-columns:\s*none;/s);
-  assert.match(shellCss, /\.atlas-mobile-nav__inner\s*\{[^}]*width:\s*100%;[^}]*grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\);/s);
+  assert.match(shellCss, /\.atlas-mobile-nav__inner\s*\{[^}]*width:\s*100%;[^}]*grid-template-columns:\s*repeat\(6,\s*minmax\(0,\s*1fr\)\);/s);
   assert.match(shellCss, /\.atlas-mobile-nav__item\s*\{[^}]*width:\s*100%;[^}]*min-width:\s*0;[^}]*min-height:\s*64px;[^}]*text-align:\s*center;/s);
   assert.match(shellCss, /\.atlas-mobile-nav__item span\s*\{[^}]*max-width:\s*100%;[^}]*text-overflow:\s*ellipsis;[^}]*white-space:\s*nowrap;/s);
   assert.match(shellCss, /\.atlas-nav-shell \.atlas-header__nav a\s*\{[^}]*min-width:\s*var\(--atlas-touch-min, 44px\);[^}]*min-height:\s*var\(--atlas-touch-min, 44px\);/s);

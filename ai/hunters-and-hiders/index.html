@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-atlas-interface>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Two teams of tiny neural networks learned hide and seek by playing each other. Watch them at different stages of training, or play one side yourself.">
+  <meta name="theme-color" content="#0a0a0f">
+  <title>Hunters and hiders // Atlas Systems</title>
+  <link rel="canonical" href="https://atlas-systems.uk/ai/hunters-and-hiders/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hunters and hiders // Atlas Systems">
+  <meta property="og:description" content="Two teams of tiny neural networks learned hide and seek by playing each other. Watch them at different stages of training, or play one side yourself.">
+  <meta property="og:url" content="https://atlas-systems.uk/ai/hunters-and-hiders/">
+  <meta property="og:site_name" content="Atlas Systems">
+  <meta property="og:image" content="https://atlas-systems.uk/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hunters and hiders // Atlas Systems">
+  <meta name="twitter:description" content="Two teams of tiny neural networks learned hide and seek by playing each other. Watch them at different stages of training, or play one side yourself.">
+  <meta name="twitter:image" content="https://atlas-systems.uk/og-default.png">
+  <link rel="stylesheet" href="/static/vendor/atlas-interface/v0.2.0/atlas-fonts.css">
+  <link rel="stylesheet" href="/static/css/v2-directory-pages.css?v=20260811-explore-chroma">
+  <link rel="stylesheet" href="/static/css/card-signatures.css?v=20260811-bearing-lattice">
+  <link rel="stylesheet" href="/ai/ai.css?v=20261226-ai">
+  <link rel="stylesheet" href="/static/css/estate-search.css">
+  <link rel="stylesheet" href="/static/vendor/atlas-interface/v0.3.0/atlas-interface-kit.css">
+  <link rel="stylesheet" href="/static/css/estate-shell.css?v=20260723-interface-v2">
+</head>
+<body data-atlas-bottom-nav="true" data-ai-route="hunters-and-hiders">
+  <nav class="atlas-header atlas-nav-shell atlas-global-header" aria-label="Primary navigation">
+    <div class="atlas-header__inner">
+      <div class="atlas-header__brand atlas-global-header__identity">
+        <a class="nav-wordmark atlas-wordmark" href="/" data-atlas-wordmark>Atlas<span class="atlas-wordmark__cursor">_</span>Systems</a>
+        <a class="nav-status atlas-status atlas-estate-status" href="https://status.atlas-systems.uk/" data-state="checking" data-atlas-status aria-label="Atlas Systems status: Checking" aria-live="off"><span class="status-dot atlas-status__dot" aria-hidden="true"></span><span class="atlas-estate-status-label" data-atlas-status-label>Checking</span></a>
+      </div>
+      <div class="atlas-header__nav atlas-global-header__nav" role="group" aria-label="Atlas Systems sections">
+        <a class="atlas-global-header__link" href="/work/">Work</a>
+        <a class="atlas-global-header__link" href="/writing/">Writing</a>
+        <a class="atlas-global-header__link" href="/lab/">Lab</a>
+        <a class="atlas-global-header__link" href="/ai/" aria-current="page">AI</a>
+        <a class="atlas-global-header__link" href="/systems/">Systems</a>
+        <a class="atlas-global-header__link" href="/about/">About</a>
+      </div>
+      <div class="atlas-header__actions atlas-global-header__actions">
+        <button type="button" class="es-nav-search atlas-search-control" data-estate-search-open aria-label="Search the estate" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg><span class="atlas-search-control__label">Search</span><kbd data-estate-search-kbd>ctrl k</kbd></button>
+      </div>
+    </div>
+  </nav>
+  <main class="ai-page">
+    <nav class="ai-crumbs" aria-label="Breadcrumb"><a href="/ai/">AI</a><span aria-hidden="true">/</span><span aria-current="page">Hunters and hiders</span></nav>
+    <header class="ai-hero" aria-labelledby="ai-title">
+      <p class="eyebrow">AI / Hunters and hiders</p>
+      <h1 id="ai-title">Hunters and hiders</h1>
+      <p class="lede">Two teams of tiny neural networks learned this game by playing each other. Nobody told them what a corner is. Watch them go from clueless to clever, then take one side yourself with a touch stick or the arrow keys.</p>
+      <div class="page-actions"><a class="action primary" href="#toy">Try it</a><a class="action" href="#limits">What it gets wrong</a><a class="action" href="/ai/">All AI</a></div>
+    </header>
+
+    <section id="toy" class="content-section ai-section" aria-labelledby="toy-title">
+      <h2 id="toy-title" class="ai-visually-hidden">The arena</h2>
+      <div class="ai-frame">
+        <div class="ai-frame__chrome"><span>HUNTERS AND HIDERS / RUNS IN YOUR BROWSER</span><a href="/ai/hunters-and-hiders/app.htm" target="_blank" rel="noopener">OPEN FULL PAGE</a></div>
+        <iframe data-ai-frame src="/ai/hunters-and-hiders/app.htm" title="The arena" loading="lazy" style="height:1700px"></iframe>
+      </div>
+    </section>
+
+    <section id="how" class="content-section ai-section" aria-labelledby="how-title">
+      <div class="section-head"><div><p class="eyebrow">How it works</p><h2 id="how-title">What is going on inside</h2></div></div>
+      <div class="ai-prose"><p>A team shares one brain, so two bodies run the same weights, each with its own memory. There is no gradient to follow in a game like this, so the weights move toward whichever copies did better. The page runs the real weights in JavaScript. A test replays recorded Python games through the JavaScript engine and checks that the first 90 steps match (after that the game is chaotic and small float differences grow), plus a statistical test over many games.</p></div>
+      <dl class="ai-meta"><div><dt>Each brain</dt><dd>1,138 numbers: 11 rays for sight, 16 memory units, and two outputs for turning and pushing.</dd></div><div><dt>Training</dt><dd>Evolution, not gradients. Each generation tries 96 slightly changed copies of each team, 900 generations, half the games against frozen older teams.</dd></div><div><dt>Runs</dt><dd>Three runs with different seeds. This is the seed 2028 run, which is the best one for the hiders.</dd></div></dl>
+    </section>
+
+    <section id="limits" class="content-section ai-section" aria-labelledby="limits-title">
+      <div class="section-head"><div><p class="eyebrow">Honest limits</p><h2 id="limits-title">What it gets wrong</h2></div></div>
+      <div class="ai-limits"><ul><li>The hunters learned in all three runs. The hiders only learned to escape properly in one of the three, and that is the run on this page. In the other two the hunters caught them 76% and 93% of the time, against 40% here.</li><li>The hiders escape by running. I did not find any of them hiding behind walls, even though the arena has walls.</li><li>It took four restarts to get here. The hiders only learned when they were 17% faster than the hunters and could see wider. With equal speed, or just 8% faster, they never learned.</li><li>I have only checked the page in a desktop browser so far, not yet on a phone.</li></ul></div>
+      <p class="ai-small">Source: <a href="https://github.com/AtlasReaper311/atlas-model-lab/pull/23">atlas-model-lab pull request 23</a> (NumPy only). The pull request has not been merged yet, and the trained weights are inside the page.</p>
+      <p class="ai-small">More on the <a href="/ai/">AI page</a>.</p>
+    </section>
+  </main>
+  <script type="module" src="/static/js/estate-shell.js?v=20260723-interface-v2"></script>
+  <script type="module" src="/static/js/estate-search/global-search.js"></script>
+  <script src="/ai/ai.js?v=20261226-ai" defer></script>
+  <nav class="mobile-nav atlas-mobile-nav atlas-bottom-nav" aria-label="Mobile navigation">
+    <div class="mobile-nav-inner atlas-mobile-nav__inner">
+      <a class="mobile-nav-item atlas-mobile-nav__item" href="/work/"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg><span>Work</span></a>
+      <a class="mobile-nav-item atlas-mobile-nav__item" href="/writing/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"></path><line x1="8" y1="9" x2="16" y2="9"></line><line x1="8" y1="13" x2="16" y2="13"></line></svg><span>Writing</span></a>
+      <a class="mobile-nav-item atlas-mobile-nav__item" href="/lab/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V9"></path><path d="M14 3h7v7"></path></svg><span>Lab</span></a>
+      <a class="mobile-nav-item atlas-mobile-nav__item active" href="/ai/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"></rect><line x1="9" y1="2" x2="9" y2="6"></line><line x1="15" y1="2" x2="15" y2="6"></line><line x1="9" y1="18" x2="9" y2="22"></line><line x1="15" y1="18" x2="15" y2="22"></line><line x1="2" y1="9" x2="6" y2="9"></line><line x1="2" y1="15" x2="6" y2="15"></line><line x1="18" y1="9" x2="22" y2="9"></line><line x1="18" y1="15" x2="22" y2="15"></line></svg><span>AI</span></a>
+      <a class="mobile-nav-item atlas-mobile-nav__item" href="/systems/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg><span>Systems</span></a>
+      <a class="mobile-nav-item atlas-mobile-nav__item" href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M20 21a8 8 0 10-16 0"></path></svg><span>About</span></a>
+    </div>
+  </nav>
+</body>
+</html>

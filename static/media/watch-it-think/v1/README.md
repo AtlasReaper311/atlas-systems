@@ -1,6 +1,6 @@
 # Watch it think: delivery assets
 
-Atlas Systems-owned copies of the media and weights behind `/lab/watch-it-think/`.
+Atlas Systems-owned copies of the media and weights behind `/ai/watch-it-think/`.
 
 - `mnist-mlp.f32`: the trained weights of the atlas-model-lab Stage 4 digit network, as one float32 block. The page loads it with a same-origin request and runs the network in the browser.
 - `nn-learns-720p.mp4` and `nn-learns-poster.jpg`: the NNLearns film, re-encoded to 720p for phones, and a poster frame.

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-atlas-interface>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The neural network I wrote from scratch, the toys I built with it, and the AI I live with: Ramone and the lock house.">
+  <meta name="theme-color" content="#0a0a0f">
+  <title>AI // Atlas Systems</title>
+  <link rel="canonical" href="https://atlas-systems.uk/ai/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png">
+  <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI // Atlas Systems">
+  <meta property="og:description" content="Seven things to try: a neural network written from scratch, five toys built with it, and the AI I run at home.">
+  <meta property="og:url" content="https://atlas-systems.uk/ai/">
+  <meta property="og:site_name" content="Atlas Systems">
+  <meta property="og:image" content="https://atlas-systems.uk/og/ai.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI // Atlas Systems">
+  <meta name="twitter:description" content="Seven things to try: a neural network written from scratch, five toys built with it, and the AI I run at home.">
+  <meta name="twitter:image" content="https://atlas-systems.uk/og/ai.png">
+  <link rel="stylesheet" href="/static/vendor/atlas-interface/v0.2.0/atlas-fonts.css">
+  <link rel="stylesheet" href="/static/css/v2-directory-pages.css?v=20260811-explore-chroma">
+  <link rel="stylesheet" href="/static/css/card-signatures.css?v=20260811-bearing-lattice">
+  <link rel="stylesheet" href="/ai/ai.css?v=20261226-ai">
+  <link rel="stylesheet" href="/static/css/estate-search.css">
+  <link rel="stylesheet" href="/static/vendor/atlas-interface/v0.3.0/atlas-interface-kit.css">
+  <link rel="stylesheet" href="/static/css/estate-shell.css?v=20260723-interface-v2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The AI side of things. // Atlas Systems">
+  <meta name="twitter:image:alt" content="The AI side of things. // Atlas Systems">
+</head>
+<body data-atlas-bottom-nav="true" data-ai-route="index">
+  <nav class="atlas-header atlas-nav-shell atlas-global-header" aria-label="Primary navigation">
+    <div class="atlas-header__inner">
+      <div class="atlas-header__brand atlas-global-header__identity">
+        <a class="nav-wordmark atlas-wordmark" href="/" data-atlas-wordmark>Atlas<span class="atlas-wordmark__cursor">_</span>Systems</a>
+        <a class="nav-status atlas-status atlas-estate-status" href="https://status.atlas-systems.uk/" data-state="checking" data-atlas-status aria-label="Atlas Systems status: Checking" aria-live="off"><span class="status-dot atlas-status__dot" aria-hidden="true"></span><span class="atlas-estate-status-label" data-atlas-status-label>Checking</span></a>
+      </div>
+      <div class="atlas-header__nav atlas-global-header__nav" role="group" aria-label="Atlas Systems sections">
+        <a class="atlas-global-header__link" href="/work/">Work</a>
+        <a class="atlas-global-header__link" href="/writing/">Writing</a>
+        <a class="atlas-global-header__link" href="/lab/">Lab</a>
+        <a class="atlas-global-header__link" href="/ai/" aria-current="page">AI</a>
+        <a class="atlas-global-header__link" href="/systems/">Systems</a>
+        <a class="atlas-global-header__link" href="/about/">About</a>
+      </div>
+      <div class="atlas-header__actions atlas-global-header__actions">
+        <button type="button" class="es-nav-search atlas-search-control" data-estate-search-open aria-label="Search the estate" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg><span class="atlas-search-control__label">Search</span><kbd data-estate-search-kbd>ctrl k</kbd></button>
+      </div>
+    </div>
+  </nav>
+  <main class="ai-page">
+    <header class="ai-hero" aria-labelledby="ai-title">
+      <p class="eyebrow">AI / directory</p>
+      <h1 id="ai-title">The AI side of things.</h1>
+      <p class="lede">Most of this site is infrastructure. This part is the neural network I wrote from scratch, the toys I made with it, and the AI I live with day to day. Everything marked as an experiment runs in your browser and says what it gets wrong.</p>
+      <div class="page-actions">
+        <a class="action primary" href="/ai/watch-it-think/">Start with the film</a>
+        <a class="action" href="https://ramone.atlas-systems.uk/">Ask Ramone</a>
+        <a class="action" href="/ai/lock-house/">See the lock house</a>
+      </div>
+    </header>
+
+    <section class="content-section ai-section" aria-labelledby="scratch-title">
+      <div class="section-head"><div><p class="eyebrow">Built from scratch</p><h2 id="scratch-title">A neural network in plain NumPy</h2></div><p>I wrote the layers, the training loop and the maths for learning by hand, with no machine-learning library. Everything below uses that same code.</p></div>
+      <div class="group-block" data-family="experience">
+        <div class="card-grid directory-grid">
+            <a class="system-card directory-card" data-family="experience" data-visual="signal" data-motif="NET" href="/ai/watch-it-think/">
+              <div class="card-top"><span class="type-label">Neural network</span><span class="badge experiment">Experiment</span></div>
+              <h3>Watch it think</h3><p>A 60 second film of one real training run, then a pad where you draw a digit and watch the finished network read it.</p>
+              <span class="data-mode">Runs in your browser</span><span class="card-route">Open it →</span>
+            </a>
+            <a class="system-card directory-card" data-family="experience" data-visual="signal" data-motif="NET" href="/ai/hearing/">
+              <div class="card-top"><span class="type-label">Hearing</span><span class="badge experiment">Experiment</span></div>
+              <h3>Teach it to hear</h3><p>Play it a sound or record one. It tells you which drums it can hear and shows how it decided.</p>
+              <span class="data-mode">Runs in your browser</span><span class="card-route">Open it →</span>
+            </a>
+            <a class="system-card directory-card" data-family="experience" data-visual="signal" data-motif="NET" href="/ai/dancer/">
+              <div class="card-top"><span class="type-label">Evolution</span><span class="badge experiment">Experiment</span></div>
+              <h3>Teach a creature to dance</h3><p>A creature that is only scored for landing on the beat, with its own ears. Drop in a song and watch it learn.</p>
+              <span class="data-mode">Runs in your browser</span><span class="card-route">Open it →</span>
+            </a>
+            <a class="system-card directory-card" data-family="experience" data-visual="signal" data-motif="NET" href="/ai/sound-machine/">
+              <div class="card-top"><span class="type-label">Generative audio</span><span class="badge experiment">Experiment</span></div>
+              <h3>Sound machine</h3><p>A network that invents kicks, snares and hats. Slide the controls, keep what you like and try it in a beat.</p>
+              <span class="data-mode">Runs in your browser</span><span class="card-route">Open it →</span>
+            </a>
+            <a class="system-card directory-card" data-family="experience" data-visual="signal" data-motif="NET" href="/ai/hunters-and-hiders/">
+              <div class="card-top"><span class="type-label">Evolution</span><span class="badge experiment">Experiment</span></div>
+              <h3>Hunters and hiders</h3><p>Two teams of tiny networks that learned hide and seek by playing each other. Watch them, or play one side.</p>
+              <span class="data-mode">Runs in your browser</span><span class="card-route">Open it →</span>
+            </a>
+            <a class="system-card directory-card" data-family="experience" data-visual="signal" data-motif="NET" href="/ai/tiny-gpt/">
+              <div class="card-top"><span class="type-label">Language model</span><span class="badge experiment">Experiment</span></div>
+              <h3>Tiny GPT</h3><p>Two small language models that write nonsense one letter at a time, and an honest scoreboard of how much better one is.</p>
+              <span class="data-mode">Runs in your browser</span><span class="card-route">Open it →</span>
+            </a>
+        </div>
+      </div>
+      <p class="ai-small">The code is in <a href="https://github.com/AtlasReaper311/atlas-model-lab">atlas-model-lab</a>. The weights are trained on my own machine, and each page says how long the training took and what it was trained on.</p>
+    </section>
+
+    <section class="content-section ai-section" aria-labelledby="live-title">
+      <div class="section-head"><div><p class="eyebrow">The AI I live with</p><h2 id="live-title">Ramone and the lock house</h2></div><p>These are not toys. Ramone is the assistant I use every day, and the lock house is how I keep an eye on my own delivery pipeline.</p></div>
+      <div class="group-block" data-family="observe">
+        <div class="card-grid directory-grid">
+            <a class="system-card directory-card" data-family="observe" data-visual="map" data-motif="NET" href="https://ramone.atlas-systems.uk/">
+              <div class="card-top"><span class="type-label">Local assistant</span></div>
+              <h3>Ramone</h3><p>The assistant that runs on my own hardware, with no cloud service behind him. You can ask him questions about the estate.</p>
+              <span class="data-mode">Live</span><span class="card-route">Open →</span>
+            </a>
+            <a class="system-card directory-card" data-family="observe" data-visual="map" data-motif="NET" href="/writing/ramone-local-ai-system/">
+              <div class="card-top"><span class="type-label">Case study</span></div>
+              <h3>How Ramone was built</h3><p>The long version: the stack, the models, the retrieval pipeline and the things that broke on the way.</p>
+              <span class="data-mode">Case study</span><span class="card-route">Open →</span>
+            </a>
+            <a class="system-card directory-card" data-family="observe" data-visual="map" data-motif="TOPO" href="/ai/lock-house/">
+              <div class="card-top"><span class="type-label">Illustration</span></div>
+              <h3>The lock house</h3><p>My software pipeline drawn as a house by the water, with a crew in the rooms. This public version runs on example data.</p>
+              <span class="data-mode">Example data</span><span class="card-route">Open →</span>
+            </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/static/js/estate-shell.js?v=20260723-interface-v2"></script>
+  <script type="module" src="/static/js/estate-search/global-search.js"></script>
+  <script type="module" src="/static/js/card-signatures.js?v=20260811-bearing-lattice"></script>
+  <nav class="mobile-nav atlas-mobile-nav atlas-bottom-nav" aria-label="Mobile navigation">
+    <div class="mobile-nav-inner atlas-mobile-nav__inner">
+      <a class="mobile-nav-item atlas-mobile-nav__item" href="/work/"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg><span>Work</span></a>
+      <a class="mobile-nav-item atlas-mobile-nav__item" href="/writing/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"></path><line x1="8" y1="9" x2="16" y2="9"></line><line x1="8" y1="13" x2="16" y2="13"></line></svg><span>Writing</span></a>
+      <a class="mobile-nav-item atlas-mobile-nav__item" href="/lab/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V9"></path><path d="M14 3h7v7"></path></svg><span>Lab</span></a>
+      <a class="mobile-nav-item atlas-mobile-nav__item active" href="/ai/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"></rect><line x1="9" y1="2" x2="9" y2="6"></line><line x1="15" y1="2" x2="15" y2="6"></line><line x1="9" y1="18" x2="9" y2="22"></line><line x1="15" y1="18" x2="15" y2="22"></line><line x1="2" y1="9" x2="6" y2="9"></line><line x1="2" y1="15" x2="6" y2="15"></line><line x1="18" y1="9" x2="22" y2="9"></line><line x1="18" y1="15" x2="22" y2="15"></line></svg><span>AI</span></a>
+      <a class="mobile-nav-item atlas-mobile-nav__item" href="/systems/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg><span>Systems</span></a>
+      <a class="mobile-nav-item atlas-mobile-nav__item" href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M20 21a8 8 0 10-16 0"></path></svg><span>About</span></a>
+    </div>
+  </nav>
+</body>
+</html>

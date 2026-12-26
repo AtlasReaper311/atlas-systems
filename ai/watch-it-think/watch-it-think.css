@@ -1,11 +1,11 @@
-body[data-lab-route="watch-it-think"] .wit-page {
+body[data-ai-route="watch-it-think"] .wit-page {
   --wit-line: rgba(255, 255, 255, .1);
   --wit-line-hi: rgba(255, 255, 255, .18);
   --wit-surface: rgba(17, 17, 24, .82);
   overflow-x: hidden;
 }
 
-body[data-lab-route="watch-it-think"] .wit-page :where(code) {
+body[data-ai-route="watch-it-think"] .wit-page :where(code) {
   color: var(--text);
   overflow-wrap: anywhere;
 }

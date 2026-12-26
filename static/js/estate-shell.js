@@ -16,6 +16,7 @@ const GLOBAL_ROUTES = Object.freeze([
   { label: "Work", href: "/work/" },
   { label: "Writing", href: "/writing/" },
   { label: "Lab", href: "/lab/" },
+  { label: "AI", href: "/ai/" },
   { label: "Systems", href: "/systems/" },
   { label: "About", href: "/about/" },
 ]);

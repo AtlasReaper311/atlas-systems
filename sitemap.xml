@@ -31,6 +31,54 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://atlas-systems.uk/ai/</loc>
+    <lastmod>2026-12-26T11:00:00Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://atlas-systems.uk/ai/watch-it-think/</loc>
+    <lastmod>2026-12-26T11:00:00Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://atlas-systems.uk/ai/hearing/</loc>
+    <lastmod>2026-12-26T11:00:00Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://atlas-systems.uk/ai/dancer/</loc>
+    <lastmod>2026-12-26T11:00:00Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://atlas-systems.uk/ai/sound-machine/</loc>
+    <lastmod>2026-12-26T11:00:00Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://atlas-systems.uk/ai/hunters-and-hiders/</loc>
+    <lastmod>2026-12-26T11:00:00Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://atlas-systems.uk/ai/tiny-gpt/</loc>
+    <lastmod>2026-12-26T11:00:00Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://atlas-systems.uk/ai/lock-house/</loc>
+    <lastmod>2026-12-26T11:00:00Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://atlas-systems.uk/systems/</loc>
     <lastmod>2026-12-15T23:44:42Z</lastmod>
     <changefreq>monthly</changefreq>
@@ -80,12 +128,6 @@
   </url>
   <url>
     <loc>https://atlas-systems.uk/lab/atlas-motion/</loc>
-    <lastmod>2026-12-15T23:44:42Z</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://atlas-systems.uk/lab/watch-it-think/</loc>
     <lastmod>2026-12-15T23:44:42Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

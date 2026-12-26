@@ -50,7 +50,7 @@ const LAB_SHELL_ROUTES = Object.freeze([
   "lab/blackbox/index.html", "lab/conformance/index.html", "lab/consensus/index.html",
   "lab/drift/index.html", "lab/failure-laboratory/index.html", "lab/index.html", "lab/proof-chain/index.html",
   "lab/signal/index.html", "lab/spectral-forge/index.html", "lab/speculum/index.html",
-  "lab/system-map/index.html", "lab/atlas-motion/index.html", "lab/watch-it-think/index.html", "lab/system-symphony/build-log/index.html",
+  "lab/system-map/index.html", "lab/atlas-motion/index.html", "lab/system-symphony/build-log/index.html",
   "lab/system-symphony/index.html", "lab/system-symphony/radio/index.html",
   "lab/system-symphony/roms/index.html", "lab/xray/index.html",
 ]);
@@ -139,7 +139,7 @@ test("status mapping distinguishes operational, degraded, unavailable, and unkno
 });
 
 test("v2 shell exposes the accepted route order and v0.3.0 foundations", () => {
-  assert.deepEqual(GLOBAL_ROUTES.map(({ label }) => label), ["Work", "Writing", "Lab", "Systems", "About"]);
+  assert.deepEqual(GLOBAL_ROUTES.map(({ label }) => label), ["Work", "Writing", "Lab", "AI", "Systems", "About"]);
   const shell = fs.readFileSync("static/js/estate-shell.js", "utf8");
   const shellCss = fs.readFileSync("static/css/estate-shell.css", "utf8");
   assert.match(shell, /atlas-header__brand/);
@@ -153,7 +153,7 @@ test("v2 shell exposes the accepted route order and v0.3.0 foundations", () => {
   assert.match(shell, /installSharedFoundationSemantics/);
   assert.match(shell, /aria-live", "off"/);
   assert.match(shell, /normalizeLegacySemantics/);
-  assert.match(shellCss, /grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\)/);
+  assert.match(shellCss, /grid-template-columns:\s*repeat\(6,\s*minmax\(0,\s*1fr\)\)/);
 });
 
 test("first paint ships the governed header rather than a JavaScript rewrite of it", () => {
