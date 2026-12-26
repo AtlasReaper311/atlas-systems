@@ -230,7 +230,7 @@
     <div class="header-meta">
       <div class="article-index">W-13</div>
       <div class="article-date">16 December 2026</div>
-      <div class="article-read-time">~8 min read</div>
+      <div class="article-read-time">~7 min read</div>
       <div class="header-tags">
         <span class="tag highlight">Audio Systems</span>
         <span class="tag">Generative Audio</span>
@@ -244,7 +244,7 @@
   <div class="spec-strip">
     <div class="spec-cell"><div class="spec-label">Timeline</div><div class="spec-value">July to December 2026</div></div>
     <div class="spec-cell"><div class="spec-label">Runtime</div><div class="spec-value">Browser, Tone.js 14.8.49</div></div>
-    <div class="spec-cell"><div class="spec-label">Frame</div><div class="spec-value">21 fixed services</div></div>
+    <div class="spec-cell"><div class="spec-label">Frame</div><div class="spec-value">22 fixed services</div></div>
     <div class="spec-cell"><div class="spec-label">Tempo</div><div class="spec-value">100 BPM locked</div></div>
     <div class="spec-cell"><div class="spec-label">Chip</div><div class="spec-value">Fictional 8-bit APU</div></div>
     <div class="spec-cell"><div class="spec-label">Poll</div><div class="spec-value">4 seconds, 3 second timeout</div></div>
@@ -302,7 +302,7 @@
       <section id="the-frame-the-music-reads">
         <h2>The Frame the Music Reads</h2>
         <p><code>specular-sonify</code> only reads. It takes the telemetry snapshot (one <code>TELEMETRY_KV</code> key that <code>specular-edge</code> maintains) and the public stats from <code>atlas-api-public</code>, and serves one JSON document with <code>cache-control: no-store</code>. I do not want yesterday&#x27;s frame sitting in a cache and calling itself now. A bad snapshot is treated as missing, because the Worker would rather say unknown than fall over. It performs no KV writes at all.</p>
-        <p>The service list in <code>src/index.js</code> is 21 names in a fixed order, from <code>ramone-memory</code> to <code>status</code>. A service with nothing usable still appears, with status <code>unknown</code> and null numbers. Null means there is no figure; it does not mean zero. The <code>specular-sonify</code> README still says 22 services and names <code>atlas-dora</code>, which is not in that array. The score follows the array, so I trust the array.</p>
+        <p>The frame always carries 22 services in a fixed order, from <code>ramone-memory</code> to <code>status</code>. The base list in <code>src/index.js</code> has 21 of them, and <code>src/observability-entry.js</code> adds <code>atlas-dora</code> before the frame is served. A service with nothing usable still appears, with status <code>unknown</code> and null numbers. Null means there is no figure; it does not mean zero.</p>
         <p><code>overall_health</code> is the mean over services that are not unknown, where healthy counts as 1, degraded as 0.5 and down as 0. If every service is unknown the mean is <code>null</code>, because I am not putting a 1 on an estate that failed to answer. <code>active_incidents</code> is the count of down services.</p>
         <p>The browser asks for a frame every 4 seconds and gives up after 3. Topology (names, layers and dependencies) refreshes every 5 minutes, and the latest deploy every 12 seconds. A repository that exists only as a name, with no measurement, stays off the board. Existing is not the same as having been checked.</p>
         <div class="callout success"><div class="callout-label">Failure Behaviour</div><p>A failed read marks telemetry stale, and stale telemetry is the first rule in the movement order. The instrument drops to Unknown Drift instead of holding the last healthy tune, so a dead Worker sounds like a dead Worker.</p></div>
@@ -321,8 +321,8 @@
       <div class="section-break"></div>
       <section id="outcomes">
         <h2>Outcomes</h2>
-        <div class="outcomes-grid"><div class="outcome-cell"><div class="outcome-label">Architecture</div><div class="outcome-value">Read-only Worker publishes a 21-service frame; the browser derives one of four movements from it</div></div><div class="outcome-cell"><div class="outcome-label">Validation</div><div class="outcome-value">Four authored states audible at one locked 100 BPM, with the unknown state specified never to go silent</div></div><div class="outcome-cell"><div class="outcome-label">Operation</div><div class="outcome-value">4 second poll, 3 second timeout, <code>no-store</code> frame, audio only after an explicit Start</div></div><div class="outcome-cell"><div class="outcome-label">Cost</div><div class="outcome-value">No sample library, no runtime dependency beyond vendored Tone.js, and no paid service</div></div></div>
-        <p>System Symphony reads the estate as a fixed 21-service frame and turns it into chip music from pulse, triangle, saw and noise. Four states get four different arrangements at one tempo, unmeasured services are left out of the average, and a failed read falls to Unknown Drift instead of reusing the last good tune.</p>
+        <div class="outcomes-grid"><div class="outcome-cell"><div class="outcome-label">Architecture</div><div class="outcome-value">Read-only Worker publishes a 22-service frame; the browser derives one of four movements from it</div></div><div class="outcome-cell"><div class="outcome-label">Validation</div><div class="outcome-value">Four authored states audible at one locked 100 BPM, with the unknown state specified never to go silent</div></div><div class="outcome-cell"><div class="outcome-label">Operation</div><div class="outcome-value">4 second poll, 3 second timeout, <code>no-store</code> frame, audio only after an explicit Start</div></div><div class="outcome-cell"><div class="outcome-label">Cost</div><div class="outcome-value">No sample library, no runtime dependency beyond vendored Tone.js, and no paid service</div></div></div>
+        <p>System Symphony reads the estate as a fixed 22-service frame and turns it into chip music from pulse, triangle, saw and noise. Four states get four different arrangements at one tempo, unmeasured services are left out of the average, and a failed read falls to Unknown Drift instead of reusing the last good tune.</p>
         <p>The part I would reuse is the rule about missing data. A monitor that scores &quot;no answer&quot; as healthy is lying quietly, and a sonification that goes silent on &quot;no answer&quot; is hiding the same fact. Giving the unknown its own voice, quieter but still in the room, made the honest state the one you can hear.</p>
       </section>
     </article>
