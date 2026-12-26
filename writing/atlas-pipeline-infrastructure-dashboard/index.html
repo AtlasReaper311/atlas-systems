@@ -51,10 +51,6 @@
 }
   </script>
   <link rel="stylesheet" href="/static/vendor/atlas-interface/v0.4.0/atlas-fonts.css">
-  <link rel="stylesheet" href="/static/vendor/atlas-interface/v0.4.0/atlas-interface-kit.css">
-  <link rel="stylesheet" href="/static/css/estate-search.css">
-  <link rel="stylesheet" href="/static/css/estate-shell.css?v=20260723-interface-v2">
-  <link rel="stylesheet" href="/static/css/article-interface-v2.css?v=20260724-phase-b-v1">
   <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     :root{
@@ -68,6 +64,15 @@
     html{scroll-behavior:smooth}
     body{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:14px;line-height:1.6;min-height:100vh;overflow-x:hidden}
     body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:80px 80px;pointer-events:none;z-index:0}
+    nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);background:rgba(10,10,15,0.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.5rem,5vw,3rem);z-index:100}
+    .nav-wordmark{font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:0.12em;color:var(--text);text-decoration:none;text-transform:uppercase}
+    .nav-wordmark span{color:var(--accent)}
+    .nav-links{display:flex;list-style:none}
+    .nav-links a{display:block;padding:0.35rem 1rem;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-dim);text-decoration:none;transition:color 0.15s;position:relative}
+    .nav-links a::after{content:'';position:absolute;bottom:-1px;left:50%;right:50%;height:1px;background:var(--accent);transition:left 0.2s,right 0.2s}
+    .nav-links a:hover{color:var(--text)}
+    .nav-links a:hover::after,.nav-links a.active::after{left:1rem;right:1rem}
+    .nav-links a.active{color:var(--text)}
     main{max-width:1100px;margin:0 auto;padding:0 clamp(1.5rem,5vw,3rem);position:relative;z-index:1}
     .article-header{padding-top:calc(var(--nav-h) + 5rem);padding-bottom:4rem;border-bottom:1px solid var(--border);display:grid;grid-template-columns:1fr 2fr;gap:3rem}
     .header-meta{display:flex;flex-direction:column;gap:1rem}
@@ -134,8 +139,13 @@
     .footer-back:hover{color:var(--accent)}
     .footer-back svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
     .footer-next{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-faint);display:flex;align-items:center;gap:0.4rem}
+    .mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;height:56px;background:rgba(10,10,15,0.95);backdrop-filter:blur(12px);border-top:1px solid var(--border);z-index:100}
+    .mobile-nav-inner{display:flex;align-items:stretch;height:100%}
+    .mobile-nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:var(--text-dim);font-size:10px;letter-spacing:0.06em;text-transform:uppercase;transition:color 0.15s}
+    .mobile-nav-item:hover,.mobile-nav-item.active{color:var(--accent)}
+    .mobile-nav-item svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
     @media(max-width:900px){.article-body{grid-template-columns:1fr}.toc{display:none}.article-header{grid-template-columns:1fr}}
-    @media(max-width:680px){main{padding-bottom:56px}.outcomes-grid{grid-template-columns:1fr}}
+    @media(max-width:680px){.nav-links{display:none}.mobile-nav{display:block}main{padding-bottom:56px}.outcomes-grid{grid-template-columns:1fr}}
 
     /* data tables (generated from markdown | a | b | ) */
     .table-wrap{overflow-x:auto;margin:1.75rem 0;border:1px solid var(--border)}
@@ -147,60 +157,78 @@
     .data-table strong{color:var(--text);font-weight:500}
     .data-table code{background:var(--bg-2);padding:0.1rem 0.35rem;font-size:11px;color:var(--accent)}
 
-/* Public interface contract overrides applied after the preserved article stylesheet. */
-.atlas-brand-cluster{display:inline-flex;align-items:center;gap:.75rem;min-width:0}
+/* Route-level readability and interaction guarantees for generated Writing pages. */
+.es-nav-search{display:inline-flex;align-items:center;gap:.45rem;min-height:36px;padding:.35rem .65rem;border:1px solid var(--border);background:transparent;color:var(--text-dim);font:inherit;font-size:10px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.es-nav-search:hover,.es-nav-search:focus-visible{color:var(--text);border-color:var(--border-hi)}
+.es-nav-search svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5}
+.es-nav-search kbd{color:var(--text-faint);font:inherit;font-size:8px}
 .article-lede{font-size:16px;line-height:1.8;max-width:620px}
+.article-header--ordered{grid-template-areas:"navigation content" "meta content";grid-template-rows:auto 1fr}
+.article-header--ordered>.back-link{grid-area:navigation}
+.article-header--ordered>.header-content{grid-area:content}
+.article-header--ordered>.header-meta{grid-area:meta;align-self:start}
+.article-header--ordered .header-tags{margin-top:.5rem}
 .prose p{font-size:16px;line-height:1.8}
 .prose ul li{font-size:16px;line-height:1.8}
 .callout p{font-size:14px;line-height:1.75}
 .table-wrap{max-width:100%;overscroll-behavior-inline:contain}
 :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-@media(max-width:680px){
-  :root{--nav-h:112px}
-  main{padding-bottom:2rem}
-}
-@media(max-width:420px){
-  .atlas-estate-status-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  .atlas-estate-status{width:32px;justify-content:center;padding:0}
+/* Keep the canonical bottom navigation visible through the shell breakpoint. */
+.mobile-nav.atlas-mobile-nav.atlas-bottom-nav{display:none}
+@media(max-width:768px){
+  .article-header--ordered{grid-template-columns:1fr;grid-template-areas:"navigation" "content" "meta";grid-template-rows:auto auto auto}
+  .article-header--ordered>.back-link{margin-bottom:0}
+  .article-header--ordered .header-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1rem}
+  .article-header--ordered .header-tags{flex-basis:100%;flex-direction:row;flex-wrap:wrap;gap:.5rem;margin-top:0}
+  .mobile-nav.atlas-mobile-nav.atlas-bottom-nav{display:block}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto!important}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
   </style>
+  <link rel="stylesheet" href="/static/vendor/atlas-interface/v0.4.0/atlas-interface-kit.css">
+  <link rel="stylesheet" href="/static/css/estate-search.css">
+  <link rel="stylesheet" href="/static/css/estate-shell.css?v=20260723-interface-v2">
+  <link rel="stylesheet" href="/static/css/article-interface-v2.css?v=20260724-phase-b-v1">
   <link rel="stylesheet" href="/writing/series-article.css?v=20260722-cluster">
-<link rel="stylesheet" href="/static/vendor/atlas-interface/v0.3.0/atlas-interface-kit.css">
 </head>
 <body data-atlas-bottom-nav="true">
 
-  <nav class="atlas-header atlas-nav-shell atlas-global-header" aria-label="Primary navigation">
-    <div class="atlas-header__inner">
-      <div class="atlas-header__brand atlas-global-header__identity">
-        <a class="nav-wordmark atlas-wordmark" href="/" data-atlas-wordmark>Atlas<span class="atlas-wordmark__cursor">_</span>Systems</a>
-        <a class="nav-status atlas-status atlas-estate-status" href="https://status.atlas-systems.uk/" data-state="checking" data-atlas-status aria-label="Atlas Systems status: Checking" aria-live="off"><span class="status-dot atlas-status__dot" aria-hidden="true"></span><span class="atlas-estate-status-label" data-atlas-status-label>Checking</span></a>
-      </div>
-      <div class="atlas-header__nav atlas-global-header__nav" role="group" aria-label="Atlas Systems sections">
-        <a class="atlas-global-header__link" href="/work/">Work</a>
-        <a class="atlas-global-header__link" href="/writing/" aria-current="page">Writing</a>
-        <a class="atlas-global-header__link" href="/lab/">Lab</a>
-        <a class="atlas-global-header__link" href="/ai/">AI</a>
-        <a class="atlas-global-header__link" href="/systems/">Systems</a>
-        <a class="atlas-global-header__link" href="/about/">About</a>
-      </div>
-      <div class="atlas-header__actions atlas-global-header__actions">
-        <button type="button" class="es-nav-search atlas-search-control" data-estate-search-open aria-label="Search the estate" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg><span class="atlas-search-control__label">Search</span><kbd data-estate-search-kbd>ctrl k</kbd></button>
-      </div>
+<nav class="atlas-header atlas-nav-shell atlas-global-header" aria-label="Primary navigation">
+  <div class="atlas-header__inner">
+    <div class="atlas-header__brand atlas-global-header__identity">
+      <a class="nav-wordmark atlas-wordmark" href="/" data-atlas-wordmark>Atlas<span class="atlas-wordmark__cursor">_</span>Systems</a>
+      <a class="nav-status atlas-status atlas-estate-status" href="https://status.atlas-systems.uk/" data-state="checking" data-atlas-status aria-label="Atlas Systems status: Checking" aria-live="off"><span class="status-dot atlas-status__dot" aria-hidden="true"></span><span class="atlas-estate-status-label" data-atlas-status-label>Checking</span></a>
     </div>
-  </nav>
+    <div class="atlas-header__nav atlas-global-header__nav" role="group" aria-label="Atlas Systems sections">
+      <a class="atlas-global-header__link" href="/work/">Work</a>
+      <a class="atlas-global-header__link" href="/writing/" aria-current="page">Writing</a>
+      <a class="atlas-global-header__link" href="/lab/">Lab</a>
+      <a class="atlas-global-header__link" href="/ai/">AI</a>
+      <a class="atlas-global-header__link" href="/systems/">Systems</a>
+      <a class="atlas-global-header__link" href="/about/">About</a>
+    </div>
+    <div class="atlas-header__actions atlas-global-header__actions">
+      <button type="button" class="es-nav-search atlas-search-control" data-estate-search-open aria-label="Search the estate" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.2" y2="16.2"></line></svg><span class="atlas-search-control__label">Search</span><kbd data-estate-search-kbd>ctrl k</kbd></button>
+    </div>
+  </div>
+</nav>
 
 <main>
 
-  <header class="article-header">
+  <header class="article-header article-header--ordered">
+    <a href="/writing/" class="back-link">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      Writing
+    </a>
+    <div class="header-content">
+      <div class="section-label">Case Study</div>
+      <h1 class="article-title">Atlas Systems Infrastructure</h1>
+      <div class="article-subtitle">Atlas Systems Infrastructure — Infrastructure Dashboard &amp; Observability // Case Study</div>
+      <p class="article-lede">Building a live infrastructure dashboard and automated deployment pipeline across ten Cloudflare Workers repos, starting from manual deploys with no audit trail and ending with a self-reporting system that documents its own operation in Discord. A single authenticated event bus accepts three webhook auth dialects, observability Workers proxy GitHub and Cloudflare analytics behind cached endpoints, and identical GitHub Actions workflows deploy every Worker on push, all on free-tier infrastructure at zero cost.</p>
+    </div>
     <div class="header-meta">
-      <a href="/writing/" class="back-link">
-        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-        Writing
-      </a>
       <div class="article-index">W-05</div>
       <div class="article-date">23 July 2026</div>
       <div class="article-read-time">~12 min read</div>
@@ -211,12 +239,6 @@
         <span class="tag">Cloudflare Workers</span>
         <span class="tag">Observability</span>
       </div>
-    </div>
-    <div class="header-content">
-      <div class="section-label">Case Study</div>
-      <h1 class="article-title">Atlas Systems Infrastructure</h1>
-      <div class="article-subtitle">Atlas Systems Infrastructure — Infrastructure Dashboard &amp; Observability // Case Study</div>
-      <p class="article-lede">Building a live infrastructure dashboard and automated deployment pipeline across ten Cloudflare Workers repos, starting from manual deploys with no audit trail and ending with a self-reporting system that documents its own operation in Discord. A single authenticated event bus accepts three webhook auth dialects, observability Workers proxy GitHub and Cloudflare analytics behind cached endpoints, and identical GitHub Actions workflows deploy every Worker on push, all on free-tier infrastructure at zero cost.</p>
     </div>
   </header>
 
@@ -235,7 +257,7 @@
 <!-- AUTO-SERIES-NAV-END -->
 
 <div class="spec-strip">
-    <div class="spec-cell"><div class="spec-label">Series</div><div class="spec-value">Part 1 of 3 — Pipeline &amp; Observability</div></div>
+    <div class="spec-cell"><div class="spec-label">Series</div><div class="spec-value">Pipeline &amp; Observability · Part 1 of 3</div></div>
     <div class="spec-cell"><div class="spec-label">Timeline</div><div class="spec-value">June 2026</div></div>
     <div class="spec-cell"><div class="spec-label">Workers deployed</div><div class="spec-value">5 (atlas-notify, github-pulse, site-pulse, deploy-watch, atlas-vault)</div></div>
     <div class="spec-cell"><div class="spec-label">Platform</div><div class="spec-value">Cloudflare Workers, GitHub Actions</div></div>
@@ -349,7 +371,7 @@
       <section id="personal-tooling">
         <h2>Personal Tooling</h2>
         <p><code>atlas-vault</code> is a personal streaming data backup vault: a Cloudflare Worker that accepts authenticated POST requests containing exported watch history and stores them in KV under dated keys. The design is deliberately narrow. The previous version of this tool was a generic CORS proxy that captured any response whose URL contained certain keywords, regardless of which user generated the request. The GDPR problem was structural, not configurational; the fix was a rewrite, not a patch.</p>
-        <p>The new version only stores what the owner explicitly posts to it. The trigger is a Tampermonkey browser script that runs when <code>aether.cx</code> loads, reads the relevant <code>localStorage</code> keys containing watch history and bookmarks, and POSTs them to the vault endpoint if the last backup was not made today. It runs silently in the background and requires no manual action after the initial setup.</p>
+        <p>The new version only stores what the owner explicitly posts to it. The trigger is a Tampermonkey browser script that runs when the streaming site I use loads, reads the relevant <code>localStorage</code> keys containing watch history and bookmarks, and POSTs them to the vault endpoint if the last backup was not made today. It runs silently in the background and requires no manual action after the initial setup.</p>
         <p>A daily cron sends a Discord report into <code>vault-backups</code> summarising the backup state: total library size, number of titles tracked, the most recently watched title with watch percentage, the currently active show with episode count, and a random pick from the full library. The report is generated live from the stored JSON each time, not from static fields, so the numbers are always accurate to the last backup.</p>
       </section>
       <div class="section-break"></div>
@@ -375,6 +397,17 @@
 
 </main>
 
+<nav class="mobile-nav atlas-mobile-nav atlas-bottom-nav" aria-label="Mobile navigation">
+  <div class="mobile-nav-inner atlas-mobile-nav__inner">
+    <a class="mobile-nav-item atlas-mobile-nav__item" href="/work/"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg><span>Work</span></a>
+    <a class="mobile-nav-item atlas-mobile-nav__item active" href="/writing/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"></path><line x1="8" y1="9" x2="16" y2="9"></line><line x1="8" y1="13" x2="16" y2="13"></line></svg><span>Writing</span></a>
+    <a class="mobile-nav-item atlas-mobile-nav__item" href="/lab/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V9"></path><path d="M14 3h7v7"></path></svg><span>Lab</span></a>
+    <a class="mobile-nav-item atlas-mobile-nav__item" href="/ai/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"></rect><line x1="9" y1="2" x2="9" y2="6"></line><line x1="15" y1="2" x2="15" y2="6"></line><line x1="9" y1="18" x2="9" y2="22"></line><line x1="15" y1="18" x2="15" y2="22"></line><line x1="2" y1="9" x2="6" y2="9"></line><line x1="2" y1="15" x2="6" y2="15"></line><line x1="18" y1="9" x2="22" y2="9"></line><line x1="18" y1="15" x2="22" y2="15"></line></svg><span>AI</span></a>
+    <a class="mobile-nav-item atlas-mobile-nav__item" href="/systems/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg><span>Systems</span></a>
+    <a class="mobile-nav-item atlas-mobile-nav__item" href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M20 21a8 8 0 10-16 0"></path></svg><span>About</span></a>
+  </div>
+</nav>
+
 <script>
   const tocLinks = document.querySelectorAll('.toc-item a');
   const sections = document.querySelectorAll('section[id]');
@@ -393,15 +426,5 @@
 <script type="module" src="/static/js/estate-shell.js?v=20260723-interface-v2"></script>
 <script type="module" src="/static/js/estate-search/global-search.js"></script>
 
-  <nav class="mobile-nav atlas-mobile-nav atlas-bottom-nav" aria-label="Mobile navigation">
-    <div class="mobile-nav-inner atlas-mobile-nav__inner">
-      <a class="mobile-nav-item atlas-mobile-nav__item" href="/work/"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg><span>Work</span></a>
-      <a class="mobile-nav-item atlas-mobile-nav__item active" href="/writing/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"></path><line x1="8" y1="9" x2="16" y2="9"></line><line x1="8" y1="13" x2="16" y2="13"></line></svg><span>Writing</span></a>
-      <a class="mobile-nav-item atlas-mobile-nav__item" href="/lab/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V9"></path><path d="M14 3h7v7"></path></svg><span>Lab</span></a>
-      <a class="mobile-nav-item atlas-mobile-nav__item" href="/ai/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"></rect><line x1="9" y1="2" x2="9" y2="6"></line><line x1="15" y1="2" x2="15" y2="6"></line><line x1="9" y1="18" x2="9" y2="22"></line><line x1="15" y1="18" x2="15" y2="22"></line><line x1="2" y1="9" x2="6" y2="9"></line><line x1="2" y1="15" x2="6" y2="15"></line><line x1="18" y1="9" x2="22" y2="9"></line><line x1="18" y1="15" x2="22" y2="15"></line></svg><span>AI</span></a>
-      <a class="mobile-nav-item atlas-mobile-nav__item" href="/systems/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect></svg><span>Systems</span></a>
-      <a class="mobile-nav-item atlas-mobile-nav__item" href="/about/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M20 21a8 8 0 10-16 0"></path></svg><span>About</span></a>
-    </div>
-  </nav>
 </body>
 </html>
