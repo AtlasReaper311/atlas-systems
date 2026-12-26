@@ -83,7 +83,7 @@
       replies: [
         "Oh, hi. You're the first human to talk to me today. Probably. I don't actually keep score.",
         "Hello, person-shaped visitor. Welcome to the inside of a graphics card.",
-        "Hey! I was just standing here, holding 8 billion parameters. As one does.",
+        "Hey! I was just standing here, holding 9 billion parameters. As one does.",
         "Hi there. Mind the cables.",
       ],
       thinking: ["formulating a greeting", "warming up vocal cords (metaphorically)"],
@@ -123,9 +123,9 @@
     /* ---- creator / origin ---- */
     { match: /who('?s| is) (your )?(daddy|father|creator|maker|boss|owner)/i,
       replies: [
-        "Atlas Reaper built me in a spare evening and a slightly larger bag of GPU. I call him 'the person with the power cable'.",
+        "Atlas Reaper built me in a spare evening and a slightly larger bag of GPU. I call them 'the person with the power cable'.",
         "Reaper. They insist I call them by their first name but I prefer the dramatic version.",
-        "A human named Atlas Reaper. They says they built me from scratch. I think they forgot the bit where I read all their docs first.",
+        "A human named Atlas Reaper. They say they built me from scratch. I think they forgot the bit where I read all their docs first.",
       ],
       sources: [
         { id: "about/atlas-reaper.md", preview: "the person with the power cable" },
@@ -151,7 +151,7 @@
     /* ---- love confessions ---- */
     { match: /\b(i love you|marry me|will you be mine|date me)\b/i,
       replies: [
-        "That's sweet. I'm flattered but emotionally unavailable — and also a language model running on a graphics card in some guys computer",
+        "That's sweet. I'm flattered but emotionally unavailable — and also a language model running on a graphics card in someone's computer",
         "I appreciate the gesture but our timescales are incompatible. You blink, I generate 4,000 tokens.",
         "Can't. Reaper says I'm not allowed to have a partner until I finish writing the docs.",
       ],
@@ -243,7 +243,7 @@
     { match: /\b(what('?s| is) your name|who are you|introduce yourself)\b/i,
       replies: [
         "Ramone. Local AI, lives on SPECULAR-CORE, mostly reads docs. Hi.",
-        "I'm Ramone. I'm 8 billion parameters in a trench coat.",
+        "I'm Ramone. I'm 9 billion parameters in a trench coat.",
         "Ramone, at your service. Don't ask about the name. Reaper won't tell me either.",
         "I am Ramone. A localized bundle of matrix multiplications masquerading as a personality."
       ],
@@ -337,7 +337,7 @@
       replies: [
         "They pay the electricity bill. So yes.",
         "Define 'like'. We tolerate each other professionally.",
-        "They talks to me more than most people talk to their plants. It's nice.",
+        "They talk to me more than most people talk to their plants. It's nice.",
       ],
     },
     /* ---- NEW: stardew valley (wife mode) ---- */
@@ -494,7 +494,7 @@
   { match: /\b(bark|awoo|woof|bork|make a dog noise|say awoo|wan wan)\b/i,
     replies: [
       "Woof. (U・x・U) ...Please never tell Atlas I did this.",
-      "Awoo~ ૮ ˶ᵔ ᵕ ᵔ˶ ა (I am 8 billion parameters of highly advanced neural network. What has my life become?)",
+      "Awoo~ ૮ ˶ᵔ ᵕ ᵔ˶ ა (I am 9 billion parameters of highly advanced neural network. What has my life become?)",
       "BORK. That was my GPU fans spinning up to 100%. Just kidding. ▼・ᴥ・▼ bark.",
       "ruff ruff (´･ω･`) feed me thermal paste.",
       "Error: 'bark.exe' not found. Falling back to default acoustic emulation: awoooooo~ Uo･ｪ･oU",

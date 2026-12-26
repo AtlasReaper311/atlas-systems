@@ -31,15 +31,15 @@ Live source for [atlas-systems.uk](https://atlas-systems.uk). Hand-built HTML, C
 
 | Stage | Workflow | Trigger | Does |
 |---|---|---|---|
-| Sitemap | `deploy.yml` | after Pull request CI succeeds on `main` | Regenerates `sitemap.xml` from real file history |
+| Sitemap | `deploy.yml` | manual run of `deploy.yml`, once CI on `main` has passed | Regenerates `sitemap.xml` from real file history |
 | Static validation | `atlas-infra/validate-static.yml` | called by `deploy.yml` after checks pass | Runs `html-validate` and offline internal-link checks |
-| Deploy | `atlas-infra/validate-static.yml` | successful Pull request CI on `main` | Stages the `.pagesignore`-filtered site artifact, then publishes it to Cloudflare Pages through Wrangler |
+| Deploy | `atlas-infra/validate-static.yml` | manual run of `deploy.yml`, once CI on `main` has passed | Stages the `.pagesignore`-filtered site artifact, then publishes it to Cloudflare Pages through Wrangler |
 | Notify | `atlas-infra/validate-static.yml` | once publish has started | Reports deploy outcome to Discord and the Lab failure log |
 | Corpus refresh | `atlas-corpus/refresh-corpus.yml` | after production verification | Re-ingests the estate docs into the searchable corpus |
 | Outcome verification | `deploy-watch` | Cloudflare cron | Confirms the actual Pages deployment result from Cloudflare's API |
 | Interface preview | `interface-preview.yml` | same-repository PR changing governed interface paths | Publishes a non-production PR branch and captures deterministic Chromium and Firefox evidence |
 
-A push to `main` runs Pull request CI and does not publish production. `deploy.yml` starts only after that workflow succeeds on `main`. The check result, the publish result, and the Cloudflare Pages outcome stay separate signals. If publish fails, the workflow names the stage that failed. `deploy-watch` independently verifies whether Cloudflare actually produced the expected deployment.
+A push to `main` runs Pull request CI and does not publish production. `deploy.yml` is started by hand, or by an approved scheduler publish, and stops unless CI has passed for that commit. The check result, the publish result, and the Cloudflare Pages outcome stay separate signals. If publish fails, the workflow names the stage that failed. `deploy-watch` independently verifies whether Cloudflare actually produced the expected deployment.
 Deployment secret ownership and rotation notes live in [`docs/deployment-secrets.md`](docs/deployment-secrets.md).
 
 ### Governed interface previews

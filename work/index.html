@@ -120,7 +120,7 @@
     .diagram-nodes-row{display:flex;gap:0.4rem;flex-wrap:wrap}
     @media(max-width:780px){.project-entry{grid-template-columns:1fr}.project-media{border-right:none;border-bottom:1px solid var(--border);min-height:220px}.project-info{padding:1.5rem}.spec-grid{grid-template-columns:1fr}main{padding-bottom:56px}}
   </style>
-  <link rel="stylesheet" href="/static/css/editorial-surfaces-v2.css?v=20260723-editorial-v2">
+  <link rel="stylesheet" href="/static/css/editorial-surfaces-v2.css?v=20261226-four-domains">
   <link rel="stylesheet" href="/static/css/estate-search.css">
   <link rel="stylesheet" href="/static/css/estate-shell.css?v=20260724-source-hardening">
   <meta name="twitter:image:alt" content="Systems with evidence. // Atlas Systems">
@@ -169,6 +169,11 @@
           <span class="work-featured-index">P-01 / Local AI</span>
           <strong>Ramone</strong>
           <span>Private intelligence infrastructure with local inference, retrieval, and bounded public edges.</span>
+        </a>
+        <a href="#atlas-control-plane-waves-0-3" class="work-featured-card" data-domain="infrastructure">
+          <span class="work-featured-index">P-07 / Infrastructure</span>
+          <strong>Control Plane</strong>
+          <span>Policy, evidence, and bounded automation that keep a large set of repositories and services in step.</span>
         </a>
         <a href="#sonin" class="work-featured-card" data-domain="audio">
           <span class="work-featured-index">P-03 / Generative audio</span>
@@ -247,10 +252,10 @@
           </div>
           <h2 class="project-title">Ramone — Local AI System</h2>
           <div class="project-role">Architect &amp; Systems Engineer</div>
-          <p class="project-desc">A fully self-hosted private AI infrastructure — zero cloud dependency, zero data egress. Five LLMs served via Ollama on local hardware, wrapped in Docker, accessed through Open WebUI with ten specialised workbots backed by RAG knowledge bases. Everything lives on a dedicated NVMe drive: portable, rebuildable in under 30 minutes.</p>
+          <p class="project-desc">A May 2026 snapshot of the first Ramone build: a self-hosted private AI system with five LLMs served through Ollama, wrapped in Docker, and used through Open WebUI with ten specialised workbots and RAG knowledge bases. It lived on a dedicated NVMe drive and could be rebuilt in under 30 minutes. Since August 2026 the conversation model has been Qwen3.5-9B on llama.cpp; <a href="/writing/ramone-voice-verified-actions/">a later case study</a> covers that rebuild.</p>
           <div class="project-result">
             <span class="project-result-label">Result</span>
-            <p>Five local models and ten specialised workbots run without cloud inference or data egress, and the stack remains portable enough to rebuild in under 30 minutes.</p>
+            <p>Five local models and ten specialised workbots ran without cloud inference or data egress, on a stack that could be rebuilt in under 30 minutes.</p>
           </div>
           <details class="project-disclosure">
             <summary><span>Technical detail</span><span aria-hidden="true">expand</span></summary>
@@ -486,22 +491,22 @@
           <h2 class="project-title">Atlas Systems Infrastructure — Infrastructure Dashboard &amp; Observability</h2>
           <a class="project-series" href="/writing/index.html#series-pipeline-observability"><span>Writing series</span><strong>Pipeline &amp; Observability</strong><span>Part 1 of 3</span></a>
           <div class="project-role">Infrastructure Engineer</div>
-          <p class="project-desc">Atlas Systems&#x27; infrastructure observes itself. A single authenticated event bus accepts pushes, deploys, and alerts from ten repos across three different webhook dialects, formats them into Discord, and persists a rolling history that a live dashboard reads directly. Five Cloudflare Workers and three Cloudflare Pages sites deploy through reusable GitHub Actions workflows defined once and shared across the whole estate; nothing reaches production without passing a real gate first. The Lab page turns that history into something visible: a 90-day commit heatmap, a classified failure log, a live status grid per repo, and a self-documenting map of every public endpoint in the system. All of it runs on free-tier infrastructure.
+          <p class="project-desc">A June 2026 snapshot of the infrastructure behind Atlas Systems, when it covered ten repositories. A single authenticated event bus accepted pushes, deploys, and alerts across three webhook dialects, formatted them into Discord, and kept a rolling history that a live dashboard read directly. Five Cloudflare Workers and three Cloudflare Pages sites deployed through reusable GitHub Actions workflows defined once and shared, with a real gate before production. The Lab page of the time showed a 90-day commit heatmap, a classified failure log, a status grid per repo, and a map of public endpoints. The estate has grown since, and that evidence now lives on the <a href="/systems/evidence/">Evidence page</a>.
 </p>
           <div class="project-result">
             <span class="project-result-label">Result</span>
-            <p>10 repos on consistent, gated CI/CD pipelines, defined once and inherited everywhere</p>
+            <p>10 repos moved onto consistent, gated CI/CD pipelines, defined once and shared</p>
           </div>
           <details class="project-disclosure">
             <summary><span>Technical detail</span><span aria-hidden="true">expand</span></summary>
             <div class="project-disclosure-body">
               <div class="spec-grid">
-            <div class="spec-cell"><div class="spec-label">Estate</div><div class="spec-value">10 repos, 5 Workers, 3 static sites</div></div>
+            <div class="spec-cell"><div class="spec-label">Estate</div><div class="spec-value">10 repos, 5 Workers, 3 static sites (June 2026)</div></div>
             <div class="spec-cell"><div class="spec-label">Platform</div><div class="spec-value">GitHub Actions, Cloudflare Workers + Pages</div></div>
             <div class="spec-cell"><div class="spec-label">Cost</div><div class="spec-value">£0 (free tier)</div></div>
             <div class="spec-cell"><div class="spec-label">Pipelines</div><div class="spec-value">Reusable workflows, gated validate + deploy</div></div>
             <div class="spec-cell"><div class="spec-label">Lab dashboard</div><div class="spec-value">4 live panels, heatmap to API map</div></div>
-            <div class="spec-cell"><div class="spec-label">Discord channels</div><div class="spec-value">7 active, one per signal class</div></div>
+            <div class="spec-cell"><div class="spec-label">Discord channels</div><div class="spec-value">7 at capture, one per signal class</div></div>
               </div>
               <div class="tech-stack">
             <span class="tech-pill">GitHub Actions</span>
@@ -517,7 +522,7 @@
                 <div class="achievement">Event bus accepting three independent webhook auth dialects through one authenticated endpoint</div>
                 <div class="achievement">Lab dashboard surfacing pipeline and runtime events together, the same ring buffer feeding all four panels</div>
                 <div class="achievement">Hard gates on every static site; broken HTML or a dead link cannot reach production</div>
-                <div class="achievement">Zero cost across the entire estate, Workers, Pages, KV, and Actions all on free tier</div>
+                <div class="achievement">Zero cost for this build, with Workers, Pages, KV, and Actions all on free tier</div>
               </div>
             </div>
           </details>
@@ -606,9 +611,6 @@
             <a href="/writing/specular-core-architectural-recovery/" class="proj-link primary">
               <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Case Study
             </a>
-            <a href="https://github.com/AtlasReaper311" class="proj-link" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>GitHub
-            </a>
           </div>
         </div>
       </article>
@@ -688,9 +690,6 @@
           <div class="project-links">
             <a href="/writing/ramone-voice-assistant/" class="proj-link primary">
               <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Case Study
-            </a>
-            <a href="https://github.com/AtlasReaper311" class="proj-link" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>GitHub
             </a>
           </div>
         </div>
@@ -889,7 +888,7 @@
               <div class="spec-grid">
             <div class="spec-cell"><div class="spec-label">RUNTIME</div><div class="spec-value">Browser, Tone.js</div></div>
             <div class="spec-cell"><div class="spec-label">TEMPO</div><div class="spec-value">100 BPM locked</div></div>
-            <div class="spec-cell"><div class="spec-label">FRAME</div><div class="spec-value">21 fixed services</div></div>
+            <div class="spec-cell"><div class="spec-label">FRAME</div><div class="spec-value">22 fixed services</div></div>
             <div class="spec-cell"><div class="spec-label">CHIP</div><div class="spec-value">Fictional 8-bit APU</div></div>
               </div>
               <div class="tech-stack">

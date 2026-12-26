@@ -88,6 +88,10 @@
   padding-left: 20px;
 }
 
+.group-block + .ai-small {
+  margin-top: 20px;
+}
+
 .ai-small {
   color: var(--text-dim);
   font-size: 13px;
