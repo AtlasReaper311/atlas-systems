@@ -155,3 +155,19 @@
   list-style: decimal;
   padding-left: 24px;
 }
+
+/* Ramone's interface (moved here from the Lab page) */
+.ai-ramone-section { padding:42px 0 66px; border-bottom:1px solid var(--border); }
+.ai-ramone-section .ramone-hero { margin:0; padding:0; border-bottom:0; }
+.ai-ramone-section .ramone-card { width:min(100%,880px); margin-inline:auto; }
+.ai-ramone-section .ramone-hero-center { padding:clamp(1.35rem,2.6vw,2.15rem); }
+/* Six boot lines need ~9.5rem; the previous 7.8rem clip cut the final two. */
+.ai-ramone-section .ramone-boot { max-height:9.75rem; overflow:hidden; }
+.ai-ramone-section .ramone-hero-heading { font-size:clamp(2rem,3.6vw,3.05rem); }
+.ai-ramone-section .ramone-hero-suggestions { max-height:8rem; overflow:hidden; }
+@media (max-width:1050px) {
+  .ai-ramone-section .ramone-card { width:min(100%,760px); }
+}
+
+/* Each hub card carries its own picture, so the shared fallback motif box is off here. */
+.ai-page .system-card::before { content: none; }

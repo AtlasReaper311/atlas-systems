@@ -1,7 +1,7 @@
 /* =====================================================================
    live-section.css
    One chassis for the three live feeds: telemetry, estate status, corpus
-   search. The frame is the Ramone monitor pattern from lab-card.css
+   search. The frame is the Ramone monitor pattern from ai/ramone-card.css
    (topbar with lights, 64px grid, CRT scanlines) so the Lab page reads
    as two screens of the same machine, not four unrelated widgets.
 

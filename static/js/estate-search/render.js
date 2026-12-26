@@ -24,7 +24,7 @@ import "../phase-6-footer.js";
 const GITHUB_OWNER = "AtlasReaper311";
 const RAMONE_INPUT_ID = "ramone-mini-input";
 const RAMONE_CARD_ID = "ramone-card";
-const RAMONE_PAGE_PATH = "/lab/";
+const RAMONE_PAGE_PATH = "/ai/";
 const ASK_PARAM = "ask";
 const RAMONE_MAX_CHARS = 2000; /* mirrors the Lab composer's own cap */
 const GENERIC_STEMS = { readme: true, index: true };
@@ -124,7 +124,7 @@ export function buildAskRamoneQuestion(hit) {
 
 /**
  * Pre-fill the Lab composer and hand it focus. Dispatching a real input
- * event lets lab-card.js run its own char count, autosize, and send
+ * event lets ramone-card.js run its own char count, autosize, and send
  * button wiring; this module never reimplements the composer.
  */
 function prefillRamoneInput(input, question) {
@@ -134,8 +134,8 @@ function prefillRamoneInput(input, question) {
 }
 
 /**
- * Take one hit to Ramone. If the Lab composer is on the current page,
- * scroll to it and pre-fill in place; otherwise navigate to the Lab
+ * Take one hit to Ramone. If the Ramone composer is on the current page,
+ * scroll to it and pre-fill in place; otherwise navigate to the AI
  * page with the question carried in the ask query parameter, which
  * installRamonePrefillListener picks up on arrival. Never submits.
  */
@@ -154,7 +154,7 @@ export function askRamone(hit) {
 }
 
 /**
- * Install once on any page that hosts the Ramone composer (the Lab
+ * Install once on any page that hosts the Ramone composer (the AI
  * page). Reads ?ask= from the URL, pre-fills the composer, scrolls to
  * the card, and then strips the parameter from history so a refresh
  * does not re-prefill. Harmless everywhere else.

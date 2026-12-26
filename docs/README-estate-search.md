@@ -51,7 +51,7 @@ The hinge between them is the "ask ramone about this" action on every
 result. It builds a question from the hit (a caching doc in
 specular-edge becomes "explain how caching works in specular-edge"),
 then either pre-fills the Lab composer in place if it is on the current
-page, or navigates to `/lab/?ask=<question>#ramone-card` where the
+page, or navigates to `/ai/?ask=<question>#ramone-card` where the
 prefill listener fills the composer on arrival and strips the parameter
 from history. It never submits; the person always gets to edit the
 question and press send themselves. The bridge dispatches a real

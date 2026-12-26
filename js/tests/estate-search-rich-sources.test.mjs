@@ -5,7 +5,7 @@ import test from "node:test";
 import { normalizeHit } from "../../static/js/estate-search/client.js";
 
 const renderer = fs.readFileSync("static/js/estate-search/render.js", "utf8");
-const labCard = fs.readFileSync("lab/lab-card.js", "utf8");
+const labCard = fs.readFileSync("ai/ramone-card.js", "utf8");
 
 test("estate search preserves rich corpus source metadata", () => {
   const hit = normalizeHit({

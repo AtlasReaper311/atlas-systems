@@ -638,13 +638,12 @@ test("Lab route contract uses the dedicated map and keeps Operations out of the 
   assert.match(shell, /Almost", href: "\/lab\/almost\//);
   const landing = fs.readFileSync("lab/index.html", "utf8");
   assert.match(landing, /<p class="eyebrow">&mdash; Lab \/ directory<\/p>/);
-  assert.match(landing, /<a class="action primary" href="https:\/\/ramone\.atlas-systems\.uk\/">Ask Ramone<\/a>/);
-  assert.doesNotMatch(landing, /<a class="action primary" href="#ramone-card">Ask Ramone<\/a>/);
-  const ramonePosition = landing.indexOf('id="ramone-card"');
+  assert.match(landing, /<a class="action primary" href="\/lab\/failure-trace\/">Enter Failure Trace<\/a>/);
+  assert.match(landing, /<a class="action" href="\/ai\/">Ramone and the AI page<\/a>/);
+  assert.doesNotMatch(landing, /id="ramone-card"/, "Ramone's interface lives on /ai/ now");
   const legendPosition = landing.indexOf('class="interface-legend"');
   const featuredPosition = landing.indexOf('id="featured-title"');
-  assert.ok(ramonePosition < legendPosition, "Ramone must remain directly behind the Lab introduction");
-  assert.ok(legendPosition < featuredPosition, "the semantic key must follow Ramone and precede the directory");
+  assert.ok(legendPosition < featuredPosition, "the semantic key must precede the directory");
   assert.match(landing, /Experience/);
   assert.match(landing, /Observe/);
   assert.match(landing, /Verify/);

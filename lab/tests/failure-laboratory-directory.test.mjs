@@ -34,11 +34,11 @@ const participantRoutes = [
 ];
 
 test("the primary guided directory entry uses the canonical Failure Trace identity", () => {
-  const ramonePosition = landing.indexOf("lab-ramone-section");
   const failurePosition = landing.indexOf('class="content-section lab-failure-laboratory-section"');
   const audioPosition = landing.indexOf('class="lab-audio-flagships"');
 
-  assert.ok(ramonePosition >= 0 && failurePosition > ramonePosition);
+  assert.ok(failurePosition >= 0);
+  assert.ok(!landing.includes("lab-ramone-section"));
   assert.ok(audioPosition > failurePosition);
   assert.match(landing, /<p class="eyebrow">Primary systems-failure journey<\/p>/);
   assert.match(landing, /<h2 id="failure-laboratory-entry-title">Failure Trace\.<\/h2>/);

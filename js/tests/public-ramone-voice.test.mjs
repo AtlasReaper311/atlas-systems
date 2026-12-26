@@ -4,7 +4,7 @@ import test from "node:test";
 
 const home = fs.readFileSync("index.html", "utf8");
 const systems = fs.readFileSync("systems/index.html", "utf8");
-const labCard = fs.readFileSync("lab/lab-card.js", "utf8");
+const labCard = fs.readFileSync("ai/ramone-card.js", "utf8");
 
 test("homepage and systems describe the public site voice", () => {
   assert.match(home, /The public site voice answers from published Atlas Systems material\./);

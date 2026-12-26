@@ -23,12 +23,12 @@
     },
     {
       "route": "/lab/",
-      "html_bytes": 40348,
-      "first_party_request_count": 23,
-      "referenced_asset_bytes": 234949,
-      "total_static_bytes": 275297,
-      "largest_referenced_asset": "lab/lab-card.js",
-      "largest_referenced_asset_bytes": 47662
+      "html_bytes": 36747,
+      "first_party_request_count": 21,
+      "referenced_asset_bytes": 172664,
+      "total_static_bytes": 209411,
+      "largest_referenced_asset": "lab/shared/shell.js",
+      "largest_referenced_asset_bytes": 34898
     },
     {
       "route": "/lab/signal/",
@@ -67,5 +67,5 @@
       "largest_referenced_asset_bytes": 24744
     }
   ],
-  "sha256": "4411635abc3b011bd77ebea2e651c79d9f494390b7d3604a1484798d81b0ebed"
+  "sha256": "a52d47fb2f632b82c04d73058b176e7e715659ba34e0f4f40b4d0f5c9234671d"
 }

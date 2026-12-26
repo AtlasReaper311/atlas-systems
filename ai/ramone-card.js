@@ -1,9 +1,9 @@
 /**
- * Lab page Ramone hero — interactive behaviour.
- * Drives the terminal hero at the top of atlas-systems.uk/lab/.
+ * AI page Ramone interface — interactive behaviour.
+ * Drives the terminal hero at the top of atlas-systems.uk/ai/.
  *
  * Pairs with the markup in index.html (#ramone-card and friends) and
- * the styles in lab-card.css.
+ * the styles in ramone-card.css.
  */
 
 (function () {
@@ -689,7 +689,7 @@
   // Play the cold-start once when the hero is actually on screen. Landing on the
   // Lab header otherwise finishes the sequence before Ramone enters the viewport.
   (function scheduleBoot() {
-    const hero = document.querySelector(".lab-ramone-section .ramone-card")
+    const hero = document.querySelector(".ai-ramone-section .ramone-card")
       || document.querySelector(".ramone-card")
       || bootEl;
     if (!hero || typeof IntersectionObserver !== "function") {
