@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A film of one real training run of a small neural network I wrote from scratch in NumPy, and a pad where you can draw a digit and watch the finished network read it.">
+  <meta name="description" content="A film of one real training run of a small neural network written from scratch in NumPy, and a pad where you can draw a digit and watch the finished network read it.">
   <meta name="theme-color" content="#0a0a0f">
   <title>Watch It Think // Atlas Systems</title>
   <link rel="canonical" href="https://atlas-systems.uk/ai/watch-it-think/">
@@ -59,8 +59,8 @@
     <header class="wit-hero" aria-labelledby="wit-title">
       <p class="eyebrow">AI / a small neural network</p>
       <h1 id="wit-title">Watch it think</h1>
-      <p class="lede">I wrote a small neural network in NumPy, with no machine-learning library, and taught it to read handwritten digits. Below is a 60 second film of one real training run. After that, the finished network runs in your browser so you can draw a number and see what it makes of it.</p>
-      <div class="page-actions"><a class="action primary" href="#film">Watch the film</a><a class="action" href="#draw">Draw a digit</a><a class="action" href="#how">How I built it</a></div>
+      <p class="lede">This is a small neural network, written from scratch in NumPy with no machine-learning library, that learned to read handwritten digits. Below is a 60 second film of one real training run. After that, the finished network runs in your browser so you can draw a number and see what it makes of it.</p>
+      <div class="page-actions"><a class="action primary" href="#film">Watch the film</a><a class="action" href="#draw">Draw a digit</a><a class="action" href="#how">How it was built</a></div>
     </header>
 
     <section id="film" class="content-section wit-section" aria-labelledby="film-title">
@@ -78,7 +78,7 @@
         <ol>
           <li><strong>Before learning.</strong> The network starts with random numbers, so it is basically guessing between ten digits. It gets about 10 percent right.</li>
           <li><strong>Learning.</strong> It takes 17,200 small steps, each one looking at 64 digits. The error falls from 2.37 to about 0.03, and some of the neurons in the first layer go from noise to something like stroke detectors.</li>
-          <li><strong>The test.</strong> Then I show it 10,000 digits it has never seen. It gets 97.47 percent right and 253 wrong.</li>
+          <li><strong>The test.</strong> Then it is shown 10,000 digits it has never seen. It gets 97.47 percent right and 253 wrong.</li>
           <li><strong>The mistakes.</strong> A lot of those 253 are digits a person would squint at too, like a 6 that looks like a 1.</li>
         </ol>
         <p class="wit-small">These figures come from the recorded run behind the film. They are not live.</p>
@@ -113,9 +113,9 @@
     </section>
 
     <section id="how" class="content-section wit-section" aria-labelledby="how-title">
-      <div class="section-head"><div><p class="eyebrow">How I built it</p><h2 id="how-title">What it is, and where it falls short</h2></div><p>I built this to learn how it works, not to beat anyone's score.</p></div>
+      <div class="section-head"><div><p class="eyebrow">How it was built</p><h2 id="how-title">What it is, and where it falls short</h2></div><p>This is a learning project, not an attempt to beat anyone's score.</p></div>
       <div class="wit-facts">
-        <p>The network is three layers of plain arithmetic. 784 pixels go in, there are 128 and then 64 neurons in the middle, and 10 come out, one for each digit. That is 109,386 numbers to learn. I trained it on the MNIST handwritten digits for 20 passes with ordinary gradient descent. It was one run, 28 seconds on a CPU, with no tuning.</p>
+        <p>The network is three layers of plain arithmetic. 784 pixels go in, there are 128 and then 64 neurons in the middle, and 10 come out, one for each digit. That is 109,386 numbers to learn. It was trained on the MNIST handwritten digits for 20 passes with ordinary gradient descent. It was one run, 28 seconds on a CPU, with no tuning.</p>
         <dl class="wit-meta">
           <div><dt>Test score</dt><dd><code>97.47%</code> of 10,000 unseen digits (253 wrong)</dd></div>
           <div><dt>Validation</dt><dd><code>97.10%</code> of 5,000 digits</dd></div>
@@ -132,7 +132,7 @@
           <li>Your drawing is cropped, scaled and centred the way MNIST digits are, so the network gets something it recognises the shape of.</li>
           <li>The film is a recorded run, not a live feed. Nothing on this page says anything about my live systems.</li>
         </ul>
-        <p>Source: <a href="https://github.com/AtlasReaper311/atlas-model-lab">atlas-model-lab</a> (NumPy only). The weights are 437 KB, served from this site and checked by SHA-256 before the page uses them. I have not included MNIST itself. MNIST is by LeCun and Cortes, CC BY-SA 3.0. Exact hashes and sources are in <a href="/static/media/watch-it-think/v1/provenance.json">provenance.json</a>.</p>
+        <p>Source: <a href="https://github.com/AtlasReaper311/atlas-model-lab">atlas-model-lab</a> (NumPy only). The weights are 437 KB, served from this site and checked by SHA-256 before the page uses them. MNIST itself is not included. MNIST is by LeCun and Cortes, CC BY-SA 3.0. Exact hashes and sources are in <a href="/static/media/watch-it-think/v1/provenance.json">provenance.json</a>.</p>
       </aside>
       <p class="wit-small">More on the <a href="/ai/">AI page</a>. The film was cut in <a href="/lab/atlas-motion/">Atlas Motion</a>.</p>
     </section>

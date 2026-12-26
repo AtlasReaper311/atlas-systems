@@ -55,7 +55,7 @@
     <header class="ai-hero" aria-labelledby="ai-title">
       <p class="eyebrow">AI / Dancer</p>
       <h1 id="ai-title">Teach a creature to dance</h1>
-      <p class="lede">Nobody told this creature how to dance. One small network I wrote in NumPy steers its legs, head and tail, and it only gets a score for landing on the beat. A second network listens to the song and tells it where the drums are. Drag through the generations to watch it learn, or drop in a song of your own.</p>
+      <p class="lede">Nobody told this creature how to dance. One small network, written in NumPy, steers its legs, head and tail, and it only gets a score for landing on the beat. A second network listens to the song and tells it where the drums are. Drag through the saved generations to see how it improved, or drop in a song of your own.</p>
       <div class="page-actions"><a class="action primary" href="#toy">Try it</a><a class="action" href="#limits">What it gets wrong</a><a class="action" href="/ai/">All AI</a></div>
     </header>
 
@@ -69,7 +69,7 @@
 
     <section id="how" class="content-section ai-section" aria-labelledby="how-title">
       <div class="section-head"><div><p class="eyebrow">How it works</p><h2 id="how-title">What is going on inside</h2></div></div>
-      <div class="ai-prose"><p>Each generation tries 112 slightly changed copies of the brain on fresh random songs. It is scored for stomping on kicks, nodding on snares, flicking its tail on hats, bouncing on the beat and staying upright, then the brain moves toward the copies that did better. Nobody scripts a move. The creature's physics and brain run in your browser, and I tested that copy against the NumPy original frame by frame.</p><p>Drop in an mp3, m4a or wav of up to 6 minutes. The hearing network finds the drum hits, the whole dance is worked out ahead of time, and then it plays back in time with the audio.</p></div>
+      <div class="ai-prose"><p>Each generation tries 112 slightly changed copies of the brain on fresh random songs. It is scored for stomping on kicks, nodding on snares, flicking its tail on hats, bouncing on the beat and staying upright, then the brain moves toward the copies that did better. Nobody scripts a move. The creature's physics and brain run in your browser, and that copy was tested against the NumPy original frame by frame.</p><p>Drop in an mp3, m4a or wav of up to 6 minutes. The hearing network finds the drum hits, the whole dance is worked out ahead of time, and then it plays back in time with the audio.</p></div>
       <dl class="ai-meta"><div><dt>Creature brain</dt><dd>25 numbers in, 48 and 32 in the middle, 6 out (how hard each joint pushes). Trained for 250 generations by evolution, not gradients.</dd></div><div><dt>Score</dt><dd>Out of 100 on songs it never trained on: untrained brains about 7, a creature with no ears about 24, the one that can hear 57 to 60.</dd></div><div><dt>Ears</dt><dd>The hearing network from the Hearing page, so it works on real songs as well as made-up ones.</dd></div></dl>
     </section>
 

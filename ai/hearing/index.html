@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="A small neural network I wrote in NumPy listens to a sound and says which drums it can hear: kick, snare or hat. Play a sound, record one or open a file.">
+  <meta name="description" content="A small neural network written in NumPy listens to a sound and says which drums it can hear: kick, snare or hat. Play a sound, record one or open a file.">
   <meta name="theme-color" content="#0a0a0f">
   <title>Teach it to hear // Atlas Systems</title>
   <link rel="canonical" href="https://atlas-systems.uk/ai/hearing/">
@@ -14,13 +14,13 @@
   <link rel="manifest" href="/site.webmanifest">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Teach it to hear // Atlas Systems">
-  <meta property="og:description" content="A small neural network I wrote in NumPy listens to a sound and says which drums it can hear: kick, snare or hat. Play a sound, record one or open a file.">
+  <meta property="og:description" content="A small neural network written in NumPy listens to a sound and says which drums it can hear: kick, snare or hat. Play a sound, record one or open a file.">
   <meta property="og:url" content="https://atlas-systems.uk/ai/hearing/">
   <meta property="og:site_name" content="Atlas Systems">
   <meta property="og:image" content="https://atlas-systems.uk/og-default.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Teach it to hear // Atlas Systems">
-  <meta name="twitter:description" content="A small neural network I wrote in NumPy listens to a sound and says which drums it can hear: kick, snare or hat. Play a sound, record one or open a file.">
+  <meta name="twitter:description" content="A small neural network written in NumPy listens to a sound and says which drums it can hear: kick, snare or hat. Play a sound, record one or open a file.">
   <meta name="twitter:image" content="https://atlas-systems.uk/og-default.png">
   <link rel="stylesheet" href="/static/vendor/atlas-interface/v0.2.0/atlas-fonts.css">
   <link rel="stylesheet" href="/static/css/v2-directory-pages.css?v=20260811-explore-chroma">
@@ -55,7 +55,7 @@
     <header class="ai-hero" aria-labelledby="ai-title">
       <p class="eyebrow">AI / Hearing</p>
       <h1 id="ai-title">Teach it to hear</h1>
-      <p class="lede">I wrote a small neural network in NumPy that listens to a sound and says which drums it can hear: a kick, a snare or a hat. Play it a built-in sound, record something with your microphone or open a file, then watch it decide.</p>
+      <p class="lede">This is a small neural network, written in NumPy, that listens to a sound and says which drums it can hear: a kick, a snare or a hat. Play it a built-in sound, record something with your microphone or open a file, then watch it decide.</p>
       <div class="page-actions"><a class="action primary" href="#toy">Try it</a><a class="action" href="#limits">What it gets wrong</a><a class="action" href="/ai/">All AI</a></div>
     </header>
 
@@ -69,7 +69,7 @@
 
     <section id="how" class="content-section ai-section" aria-labelledby="how-title">
       <div class="section-head"><div><p class="eyebrow">How it works</p><h2 id="how-title">What is going on inside</h2></div></div>
-      <div class="ai-prose"><p>The sound is turned into a picture, with time going across, pitch going up and brightness showing loudness. The network looks at a small patch of that picture around each possible hit and gives three scores, one each for kick, snare and hat. You can tap a hit to see the network's layers for it, and tap a unit in the first layer to see the pattern it looks for.</p><p>The 8 test songs were made by a different sound maker from the one that made the training songs. I scored them once, after the model was finished.</p></div>
+      <div class="ai-prose"><p>The sound is turned into a picture, with time going across, pitch going up and brightness showing loudness. The network looks at a small patch of that picture around each possible hit and gives three scores, one each for kick, snare and hat. You can tap a hit to see the network's layers for it, and tap a unit in the first layer to see the pattern it looks for.</p><p>The 8 test songs were made by a different sound maker from the one that made the training songs. They were scored once, after the model was finished.</p></div>
       <dl class="ai-meta"><div><dt>Network</dt><dd>1792 numbers in, two hidden layers of 192 and 96, three answers out. 363,075 numbers learned in total.</dd></div><div><dt>Trained on</dt><dd>Drum sounds made by code only: about 1,000 labelled mini songs and 8,000 single hits.</dd></div><div><dt>Score</dt><dd>On 8 busy songs it had never heard, it scored F1 94% for kicks, 94% for snares and 70% for hats.</dd></div></dl>
     </section>
 

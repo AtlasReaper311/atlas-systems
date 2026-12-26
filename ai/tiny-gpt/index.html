@@ -55,7 +55,7 @@
     <header class="ai-hero" aria-labelledby="ai-title">
       <p class="eyebrow">AI / Tiny GPT</p>
       <h1 id="ai-title">Tiny GPT</h1>
-      <p class="lede">Two tiny GPTs I wrote from scratch in NumPy. The first only ever read my articles. The second learned English from old public domain books first, then read my articles. Type a few words and watch both carry on, one letter at a time. They write nonsense, and this page is honest about how much.</p>
+      <p class="lede">Two tiny GPTs written from scratch in NumPy. The first only ever read my articles. The second learned English from old public domain books first, then read my articles. Type a few words and watch both carry on, one letter at a time. They write nonsense, and this page is honest about how much.</p>
       <div class="page-actions"><a class="action primary" href="#toy">Try it</a><a class="action" href="#limits">What it gets wrong</a><a class="action" href="/ai/">All AI</a></div>
     </header>
 
@@ -69,7 +69,7 @@
 
     <section id="how" class="content-section ai-section" aria-labelledby="how-title">
       <div class="section-head"><div><p class="eyebrow">How it works</p><h2 id="how-title">What is going on inside</h2></div></div>
-      <div class="ai-prose"><p>It is a character level GPT: it predicts the next letter and nothing else. I wrote the layers and the backpropagation by hand and checked them against finite differences. While doing that I found a bug in my own gradient checker, which was not restoring one element after nudging it, and fixed it. The page runs the same arithmetic in JavaScript, within about 1e-5 of the NumPy version because the weights are stored as float16.</p></div>
+      <div class="ai-prose"><p>It is a character level GPT: it predicts the next letter and nothing else. The layers and the backpropagation are hand-written and checked against finite differences. That check turned up a bug in the gradient checker itself, which was not restoring one element after nudging it, and it was fixed. The page runs the same arithmetic in JavaScript, within about 1e-5 of the NumPy version because the weights are stored as float16.</p></div>
       <dl class="ai-meta"><div><dt>Sizes</dt><dd>The first model has 159,552 numbers. The second has 822,016. Real language models have thousands of times more.</dd></div><div><dt>Reading</dt><dd>The first read only the 13 articles published on this site. The second read 5.6 million letters of public domain books first (Austen, Melville, Chesterton and others), then the articles.</dd></div><div><dt>Score</dt><dd>On an article neither model had seen, the second model&#x27;s loss is 1.47 nats per letter against 1.65, which is 11% lower. A letter-pair guesser scores 2.49 and a trigram model 2.10.</dd></div></dl>
     </section>
 
