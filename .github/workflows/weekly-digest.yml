@@ -114,6 +114,18 @@ jobs:
 
           [ -z "$ACTIVE_REPOS" ] && ACTIVE_REPOS="none this week"
 
+          # Discord rejects an embed field value longer than 1024
+          # characters with HTTP 400. On a busy week the repo list is
+          # longer than that (36 repos on 27 Dec 2026), so keep whole
+          # names only and end with a count of the rest.
+          ACTIVE_TOTAL=$(printf '%s' "$ACTIVE_REPOS" | awk -F', ' '{print NF}')
+          if [ "${#ACTIVE_REPOS}" -gt 900 ]; then
+            ACTIVE_SHORT=$(printf '%s' "$ACTIVE_REPOS" | cut -c1-900 | sed 's/, [^,]*$//')
+            ACTIVE_SHOWN=$(printf '%s' "$ACTIVE_SHORT" | awk -F', ' '{print NF}')
+            ACTIVE_REPOS="${ACTIVE_SHORT}, +$((ACTIVE_TOTAL - ACTIVE_SHOWN)) more"
+          fi
+          LATEST_COMMIT_MSG=$(printf '%s' "$LATEST_COMMIT_MSG" | cut -c1-300)
+
           if [ "$MOST_ACTIVE_COUNT" -gt 0 ] 2>/dev/null; then
             MOST_ACTIVE_REPO="${MOST_ACTIVE_REPO} (${MOST_ACTIVE_COUNT} commits)"
           fi
